@@ -1619,8 +1619,12 @@ function exportJSON(){
 }
 function checkBackupNudge(){
   try {
+    const today = new Date().toDateString();
+    if (localStorage.getItem('wasm-nudgeDay') === today) return;
     const last = +localStorage.getItem('wasm-lastBackup') || 0;
-    if (S.animals.size && Date.now() - last > 7 * 86400000) toast('ما أخذت نسخة احتياطية من أكثر من 7 أيام. صدّرها من قائمة الأدوات.', true, 6000);
+    if (!S.animals.size || Date.now() - last <= 7 * 86400000) return;
+    localStorage.setItem('wasm-nudgeDay', today);
+    toast('تذكير: ما أخذت نسخة احتياطية منذ أكثر من أسبوع.', false, 4500);
   } catch (e) {}
 }
 function cleanEvent(e){
