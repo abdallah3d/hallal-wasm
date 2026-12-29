@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>وسم لترقيم الحلال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap">
+<style>
+:root{
+  --bg:#100e0b;
+  --ink:#f3eee4;
+  --ink-2:#b8b0a1;
+  --gold:#e3b75e;
+  --pasture:#3f8f76;
+  --glass:rgba(255,255,255,.055);
+  --font-display:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --font-body:"Tajawal","Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  /* layout: one-column phone app: sticky glass header, ear-tag number rows in a glass list, glass bottom tab bar */
+  --ink-3:#8c8476;
+  --glass-2:rgba(255,255,255,.095);
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.17);
+  --gold-ink:#22180a;
+  --gold-soft:rgba(227,183,94,.15);
+  --ok:#72d3a3;--ok-bg:rgba(114,211,163,.13);
+  --soon:#f6a65f;--soon-bg:rgba(246,166,95,.15);
+  --late:#f37a7a;--late-bg:rgba(243,122,122,.15);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;position:relative;z-index:0;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 540px at 108% -10%,rgba(227,183,94,.17),transparent 62%),radial-gradient(800px 560px at -14% 110%,rgba(63,143,118,.19),transparent 60%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(104px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;margin:0 -16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(16,14,11,.74);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.brand-t{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.1}
+.brand-s{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12.5px;color:var(--ink-2);padding:5px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.sync.ok i{background:var(--ok)}.sync.busy i{background:var(--gold)}.sync.bad i{background:var(--late)}
+h2{font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.35;margin:22px 2px 10px;text-wrap:balance}
+.sec-t{font-size:14px;font-weight:700;color:var(--ink-2);margin:18px 4px 8px}
+.muted{color:var(--ink-3)}
+.banner{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-size:14.5px;background:var(--glass);color:var(--ink-2);border:1px solid var(--line-2)}
+.banner.bad{background:var(--late-bg);color:#ffd0d0;border-color:rgba(243,122,122,.3)}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{display:grid;gap:2px;text-align:right;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.stat:hover{background:var(--glass-2)}
+.stat b{font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:13.5px;color:var(--ink-2)}
+.stat.warn{border-color:rgba(246,166,95,.38);background:var(--soon-bg)}
+.stat.warn b{color:var(--soon)}
+.search{position:relative;margin-top:14px}
+.search input{width:100%;height:52px;padding:0 46px 0 14px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,183,94,.22)}
+.search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;color:var(--ink-2);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.chip small{font-size:12px;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 8px;font-size:13.5px;color:var(--ink-2)}
+.bar select{height:34px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13.5px}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--line);text-align:right}
+.row:last-child{border-bottom:0}
+.row:hover{background:rgba(255,255,255,.04)}
+.row-main{flex:1;min-width:0;display:grid}
+.row-name{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-meta{font-size:13.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{position:relative;flex:none;display:inline-grid;place-items:center;min-width:56px;height:42px;padding:9px 8px 1px;border-radius:9px 9px 15px 15px;background:linear-gradient(180deg,#f2cf82,#d8a548);color:var(--gold-ink);font-family:var(--font-display);font-weight:800;font-size:16px;line-height:1;font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.tag::before{content:"";position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#2a2217;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.tag.off{filter:grayscale(1);opacity:.55}
+.tag.big{min-width:92px;height:70px;font-size:29px;padding-top:17px;border-radius:12px 12px 22px 22px}
+.tag.big::before{width:10px;height:10px;margin-left:-5px;top:6px}
+.pill{flex:none;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-late{background:var(--late-bg);color:var(--late)}
+.p-soon{background:var(--soon-bg);color:var(--soon)}
+.p-ok{background:var(--ok-bg);color:var(--ok)}
+.p-none{background:var(--glass-2);color:var(--ink-2);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:13px;border:1px solid var(--line-2);background:rgba(255,255,255,.06);font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);text-align:center}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn-gold{background:linear-gradient(180deg,#f2cf82,#dba94c);color:var(--gold-ink);border-color:transparent;font-weight:700}
+.btn-gold:hover{background:linear-gradient(180deg,#f5d690,#e0b056)}
+.btn-danger{color:var(--late);border-color:rgba(243,122,122,.35)}
+.btn-sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:11px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;cursor:default}
+.lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:right}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.empty{padding:22px 18px;text-align:center}
+.empty b{font-size:16px}
+.empty p{margin:6px 0 0;color:var(--ink-2)}
+.welcome{padding:18px 16px;margin-top:16px}
+.welcome h2{margin:0 0 6px}
+.hero{display:flex;align-items:center;gap:14px;padding:16px}
+.hero-t{font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.meta-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.mc{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--glass-2);color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.kv>div{padding:10px 16px;border-bottom:1px solid var(--line);min-width:0}
+.kv>div:nth-child(odd){border-left:1px solid var(--line)}
+.kv small{display:block;font-size:12.5px;color:var(--ink-3)}
+.kv span{font-size:15px;overflow-wrap:anywhere}
+.note-box{margin:0;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
+.rem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.rem:last-child{border-bottom:0}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts .btn{min-height:44px;padding:0 6px;font-size:14.5px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--gold)}
+.dot.treat{background:var(--pasture)}.dot.mate{background:#c9a3f2}.dot.weight{background:#86b8e8}.dot.note{background:var(--ink-3)}.dot.birth{background:#e9a0c4}.dot.status{background:var(--late)}
+.tl-t{font-weight:700;overflow-wrap:anywhere}
+.tl-s{font-size:13.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.tl-d{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.x{background:none;border:0;color:var(--ink-3);padding:6px;border-radius:8px;line-height:0}
+.x:hover{color:var(--late);background:var(--late-bg)}
+.qr{display:flex;gap:14px;align-items:center;padding:16px}
+.qr svg{display:block;border-radius:10px;flex:none}
+.grp{padding:14px 16px;border-bottom:1px solid var(--line)}
+.grp:last-child{border-bottom:0}
+.grp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.grp-t{font-weight:700;font-size:16px}
+.grp-d{font-size:13.5px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.num{font-family:var(--font-display);font-weight:700;font-size:13.5px;padding:3px 9px 2px;border-radius:7px 7px 11px 11px;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(227,183,94,.3);font-variant-numeric:tabular-nums}
+.tool{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:right}
+.tool:last-child{border-bottom:0}
+.tool:hover{background:rgba(255,255,255,.04)}
+.tool-i{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--gold-soft);color:var(--gold)}
+.tool b{display:block;font-size:15.5px}
+.tool small{display:block;font-size:13px;color:var(--ink-2)}
+.tool>svg{color:var(--ink-3);flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(18,16,12,.82);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-top:1px solid var(--line)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tab{display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;padding:4px 0;background:none;border:0;border-radius:12px;color:var(--ink-3);font-size:12.5px}
+.tab[aria-current="page"]{color:var(--gold)}
+.tab .plus{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f2cf82,#dba94c);color:var(--gold-ink)}
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet{width:100%;max-width:560px;max-height:92%;overflow-y:auto;overscroll-behavior:contain;background:rgba(30,27,21,.95);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid var(--line-2);border-bottom:0;border-radius:22px 22px 0 0;padding:0 16px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease-out;outline:none}
+.sheet-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 12px;background:rgb(30,27,21)}
+.sheet-h h3{margin:0;font-family:var(--font-display);font-weight:700;font-size:19px}
+.icon-btn{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:640px){.sheet-wrap{align-items:center}.sheet{border-radius:22px;border-bottom:1px solid var(--line-2);max-height:86%}}
+.f{display:grid;gap:6px;margin-bottom:14px;min-width:0}
+.f>label,.f>.lb{font-size:14px;color:var(--ink-2)}
+.f input:not([type=radio]):not([type=checkbox]),.f select,.f textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;background-color:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:16px;outline:none}
+.f textarea{min-height:84px;padding:10px 12px;resize:vertical;line-height:1.5}
+.f select{-webkit-appearance:none;appearance:none;padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8b0a1' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,183,94,.2)}
+option{background:#1e1b15;color:var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hint{font-size:13.5px;color:var(--ink-3);margin:0}
+.err{font-size:13.5px;color:var(--late);margin:0 0 12px}
+.err:empty{display:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1 1 auto;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);font-size:15px;white-space:nowrap;cursor:pointer}
+.seg input:checked+span{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;max-height:280px;overflow-y:auto;padding:2px}
+.pick label{position:relative}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:grid;place-items:center;height:38px;border-radius:9px 9px 13px 13px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);font-family:var(--font-display);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}
+.pick input:checked+span{background:linear-gradient(180deg,#f2cf82,#d8a548);color:var(--gold-ink);border-color:transparent}
+.pick input:focus-visible+span{outline:2px solid var(--gold)}
+.sum{font-size:14px;color:var(--ink-2);margin:0}
+.lamb{padding:12px 12px 0;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035);margin-bottom:12px}
+.lamb-h{font-weight:700;margin-bottom:8px}
+.p-preg{background:rgba(233,160,196,.14);color:#f2b5d2}
+.p-birth{background:rgba(233,160,196,.26);color:#ffc9e1}
+.thumb{flex:none;width:40px;height:40px;border-radius:12px;object-fit:cover;background:var(--glass-2)}
+.photo{display:block;width:100%;height:230px;object-fit:cover;border-top:1px solid var(--line);background:var(--glass-2)}
+.photo-bar{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.photo-bar .btn{flex:1}
+.preg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.preg+.preg{border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.tile b{display:block;font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:13.5px;color:var(--ink-2)}
+.tile small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.barrow{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr) 2.8rem;gap:10px;align-items:center;padding:9px 16px;font-size:14px}
+.barrow b{text-align:left;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:999px;background:var(--glass-2);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(270deg,#d8a548,#f2cf82)}
+.chart{padding:4px 16px 14px}
+.chart svg{display:block;width:100%;height:auto}
+.gain{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px 16px 0;font-size:14px;color:var(--ink-2)}
+.gain b{color:var(--ink)}
+.range{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+.range .f{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);z-index:60;width:max-content;max-width:min(92vw,520px);padding:12px 16px;border-radius:14px;background:rgba(34,31,25,.97);border:1px solid var(--line-2);font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.bad{border-color:rgba(243,122,122,.55);color:#ffd0d0}
+.skel{height:64px;border-radius:14px;margin-top:10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.08),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* desktop / laptop layout: only applies from 900px up, phone layout unchanged */
+@media (min-width:900px){
+  .wrap{max-width:1200px;padding-left:32px;padding-right:32px}
+  .tabs-in{max-width:1200px;padding:0 32px}
+  .sheet{max-width:720px}
+  #rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rows > .row{border-left:1px solid var(--line)}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M10 3h12a3.5 3.5 0 0 1 3.5 3.5V22a9 9 0 0 1-9 9h-1a9 9 0 0 1-9-9V6.5A3.5 3.5 0 0 1 10 3z" fill="#e3b75e"/><circle cx="16" cy="8.6" r="2.3" fill="#100e0b"/><path d="M11.5 17h9M11.5 22.5h6" stroke="#22180a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div style="min-width:0"><div class="brand-t">وسم</div><div class="brand-s" id="herdName">سجل الحلال</div></div>
+    </div>
+    <span class="sync" id="sync"><i></i><span>جاري التحميل</span></span>
+  </header>
+  <div id="banners"></div>
+  <main id="main">
+    <p class="muted" style="margin:18px 2px 0">جاري تحميل الحلال…</p>
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </main>
+</div>
+<nav class="tabs" aria-label="التنقل">
+  <div class="tabs-in">
+    <button class="tab" type="button" data-tab="herd" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>القطيع</span></button>
+    <button class="tab" type="button" data-tab="due"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>المواعيد</span></button>
+    <button class="tab" type="button" data-tab="add"><span class="plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة</span></button>
+    <button class="tab" type="button" data-tab="tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>أدوات</span></button>
+  </div>
+</nav>
+<div class="sheet-wrap" id="sheet" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/qrcode.js"></script>
+<script>
+(() => {
+'use strict';
+const ART_URL = location.origin + location.pathname;
+const JSPDF_URL = 'vendor/jspdf.umd.min.js';
+const DEF_PREFS = {
+  herdName: 'حلال أخوي',
+  vaccines: ['جدري الأغنام','الحمى القلاعية','طاعون المجترات الصغيرة','التسمم المعوي','الباستريلا (الالتهاب الرئوي)','البروسيلا','تجريع الديدان'],
+  breeds: ['نعيمي','نجدي','حري','سواكني','عربي','مهجّن'],
+  window: 14,
+  cal: 'g'
+};
+const SEX = {f:'أنثى', m:'ذكر', u:'غير محدد'};
+const STATUS = {active:'في الحلال', sold:'مباع', dead:'نافق', slaughtered:'مذبوح'};
+const STATUS_DATE = {sold:'تاريخ البيع', dead:'تاريخ النفوق', slaughtered:'تاريخ الذبح'};
+const GEST = 150;
+const S = {
+  db:null, user:null, dl:null, assets:null, dbChecked:false, hasDb:false, canWrite:false, canWriteKnown:false,
+  got:false, conf:false, stale:false, loadErr:'',
+  animals:new Map(), camps:new Map(), campIdx:new Map(), mateIdx:new Map(), kids:new Map(), prefs:{...DEF_PREFS},
+  view:'herd', aid:null, pendingNo:null, q:'', filter:'all', sort:'no',
+  pending:0, mounted:'', herdScroll:0, confirmRes:null, importData:null
+};
+
+const IC = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+  back:'<path d="M9 6l6 6-6 6"/>',
+  chev:'<path d="M15 6l-6 6 6 6"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
+  batch:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M18 14v7M14.5 17.5h7"/>',
+  vax:'<path d="M17 3l4 4M19 5l-9.5 9.5M14 4l6 6M8 12l4 4M5.5 14.5l4 4L4 21l1.5-6.5z"/>',
+  qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/>',
+  export:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
+  backup:'<path d="M4 8l2-4h12l2 4v11H4z"/><path d="M4 8h16M10 12h4"/>',
+  history:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>',
+  prefs:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+  report:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+  mate:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+};
+const svg = (n, s=22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* ---------- helpers ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(3, '0');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const nowISO = () => new Date().toISOString();
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return iso(d); };
+const addMonths = (s, n) => { const d = pd(s); const day = d.getDate(); d.setMonth(d.getMonth()+n); if (d.getDate() !== day) d.setDate(0); return iso(d); };
+const daysBetween = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const digits = s => String(s ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776);
+const num = s => digits(s).replace(/[٫,]/g, '.');
+const int = v => parseInt(digits(v), 10);
+const norm = s => digits(s).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+const val = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; };
+const fmtNum = n => Number(n).toLocaleString('en-US', {maximumFractionDigits:1});
+const cmpNo = (x, y) => x.no - y.no;
+const byDateDesc = (x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0);
+const DRX = /^\d{4}-\d{2}-\d{2}$/;
+const okDate = v => (typeof v === 'string' && DRX.test(v)) ? v : null;
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+const okId = id => typeof id === 'string' && /^[A-Za-z0-9_\-.~:@+]{1,120}$/.test(id) && id !== '.' && id !== '..';
+
+let fmtCache = {};
+function fmtDate(s){
+  if (!s) return '—';
+  const cal = S.prefs.cal === 'h' ? 'islamic-umalqura' : 'gregory';
+  if (!(cal in fmtCache)) {
+    try { fmtCache[cal] = new Intl.DateTimeFormat('ar-SA-u-ca-' + cal + '-nu-latn', {day:'numeric', month:'long', year:'numeric'}); }
+    catch (e) { fmtCache[cal] = null; }
+  }
+  const f = fmtCache[cal];
+  try { return f ? f.format(pd(s)) : s; } catch (e) { return s; }
+}
+const unit = (k, one, two, few, many) => k === 1 ? one : k === 2 ? two : (k >= 3 && k <= 10) ? k + ' ' + few : k + ' ' + many;
+const dayWord = n => unit(n, 'يوم', 'يومين', 'أيام', 'يوم');
+function rel(s){
+  const d = daysBetween(today(), s);
+  if (d === 0) return 'اليوم';
+  if (d === 1) return 'بكرة';
+  if (d === -1) return 'أمس';
+  return d > 0 ? 'بعد ' + dayWord(d) : 'متأخر ' + dayWord(-d);
+}
+function ageMonths(birth){
+  if (!birth) return null;
+  const b = pd(birth), t = pd(today());
+  let m = (t.getFullYear() - b.getFullYear()) * 12 + t.getMonth() - b.getMonth();
+  if (t.getDate() < b.getDate()) m--;
+  return Math.max(0, m);
+}
+function ageText(a){
+  if (!a.birth) return '';
+  const m = ageMonths(a.birth);
+  let s;
+  if (m < 1) { const d = daysBetween(a.birth, today()); s = d <= 0 ? 'مولود اليوم' : dayWord(d); }
+  else if (m < 12) s = unit(m, 'شهر', 'شهرين', 'شهور', 'شهر');
+  else { const y = Math.floor(m / 12), r = m % 12; s = unit(y, 'سنة', 'سنتين', 'سنوات', 'سنة') + (r ? ' و' + unit(r, 'شهر', 'شهرين', 'شهور', 'شهر') : ''); }
+  return (a.birthApprox ? 'حوالي ' : '') + s;
+}
+
+/* ---------- data ---------- */
+const all = () => [...S.animals.values()];
+const isActive = a => (a.status || 'active') === 'active';
+const active = () => all().filter(isActive);
+const byNo = n => all().find(a => a.no === n);
+const nextNo = () => all().reduce((m, a) => Math.max(m, a.no || 0), 0) + 1;
+const labelOf = a => '#' + pad(a.no) + (a.name ? ' ' + a.name : '');
+const deepLink = no => ART_URL + '#s' + pad(no);
+
+function normA(id, x){
+  const a = {...x, id};
+  if (!Number.isInteger(a.no)) a.no = parseInt(a.no, 10) || 0;
+  if (a.sex !== 'm' && a.sex !== 'f') a.sex = 'u';
+  if (!Array.isArray(a.events)) a.events = [];
+  for (const k of ['name','breed','color','official','notes','mother','father','statusNote']) if (typeof a[k] !== 'string') a[k] = '';
+  a.birth = okDate(a.birth);
+  if (!STATUS[a.status]) a.status = 'active';
+  const ph = x.photo;
+  a.photo = (ph && typeof ph === 'object' && okId(ph.id)) ? {id:ph.id, thumb:okId(ph.thumb) ? ph.thumb : ph.id} : null;
+  return a;
+}
+function buildIdx(){
+  const v = new Map(), m = new Map();
+  for (const c of S.camps.values()) {
+    const idx = c.type === 'mate' ? m : v;
+    for (const id of (Array.isArray(c.animals) ? c.animals : [])) { if (!idx.has(id)) idx.set(id, []); idx.get(id).push(c); }
+  }
+  S.campIdx = v; S.mateIdx = m;
+}
+function buildKids(){
+  const k = new Map();
+  for (const a of S.animals.values()) if (a.mother) { if (!k.has(a.mother)) k.set(a.mother, []); k.get(a.mother).push(a); }
+  S.kids = k;
+}
+const kidsOf = id => S.kids.get(id) || [];
+const animalLabel = id => { const x = id && S.animals.get(id); return x ? labelOf(x) : ''; };
+function vaxRecs(a){
+  const own = a.events.filter(e => e && e.type === 'vax' && okDate(e.date)).map(e => ({vaccine:String(e.vaccine||''), date:e.date, next:okDate(e.next), note:String(e.note||''), at:String(e.at||''), src:'own'}));
+  const camp = (S.campIdx.get(a.id) || []).filter(c => okDate(c.date)).map(c => ({vaccine:String(c.vaccine||''), date:c.date, next:okDate(c.next), note:String(c.note||''), at:String(c.createdAt||''), src:'camp'}));
+  return own.concat(camp);
+}
+function reminders(a){
+  const latest = {};
+  for (const r of vaxRecs(a)) {
+    if (!r.next) continue;
+    const L = latest[r.vaccine];
+    if (!L || r.date > L.date || (r.date === L.date && r.at > L.at)) latest[r.vaccine] = r;
+  }
+  const t = today();
+  return Object.values(latest).filter(r => r.next).map(r => {
+    const d = daysBetween(t, r.next);
+    return {vaccine:r.vaccine, next:r.next, days:d, level: d < 0 ? 'late' : d <= S.prefs.window ? 'soon' : 'later'};
+  }).sort((x, y) => (x.next < y.next ? -1 : 1));
+}
+function vaxState(a){
+  const rs = reminders(a);
+  if (rs.some(r => r.level === 'late')) return 'late';
+  if (rs.some(r => r.level === 'soon')) return 'soon';
+  return vaxRecs(a).length ? 'ok' : 'none';
+}
+/* breeding: matings (own or group) and scans; a birth after the last record closes it */
+function pregRecs(a){
+  const own = a.events.filter(e => e && e.type === 'preg' && okDate(e.date)).map(e => ({kind:e.kind === 'scan' ? 'scan' : 'mate', date:e.date, at:String(e.at || ''), ram:typeof e.ram === 'string' ? e.ram : '', result:e.result === 'no' ? 'no' : 'yes', due:okDate(e.due), note:String(e.note || ''), id:e.id}));
+  const camp = (S.mateIdx.get(a.id) || []).filter(c => okDate(c.date)).map(c => ({kind:'mate', date:c.date, at:String(c.createdAt || ''), ram:typeof c.ram === 'string' ? c.ram : '', result:'yes', due:okDate(c.due) || addDays(c.date, GEST), note:String(c.note || ''), camp:true}));
+  return own.concat(camp).sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : x.at < y.at ? -1 : x.at > y.at ? 1 : 0));
+}
+function lastBirthOf(a){ return kidsOf(a.id).reduce((m, k) => (k.birth && k.birth > m ? k.birth : m), ''); }
+function pregOf(a){
+  if (a.sex !== 'f' || !isActive(a)) return null;
+  const recs = pregRecs(a);
+  if (!recs.length) return null;
+  const last = recs[recs.length - 1], lb = lastBirthOf(a);
+  if (lb && lb >= last.date) return null;
+  if (last.kind === 'scan' && last.result === 'no') return {state:'empty', since:last.date};
+  let due = last.due, ram = last.ram;
+  for (let i = recs.length - 1; i >= 0 && (!due || !ram); i--) {
+    const r = recs[i];
+    if (lb && r.date <= lb) break;
+    if (r.kind === 'mate') { if (!due) due = r.due || addDays(r.date, GEST); if (!ram) ram = r.ram; break; }
+  }
+  const days = due ? daysBetween(today(), due) : null;
+  return {state:'preg', conf:last.kind === 'scan', since:last.date, due, ram, days, soon:days != null && days <= 14};
+}
+function infoOf(a){ const act = isActive(a); return {act, vax:act ? vaxState(a) : 'out', preg:pregOf(a)}; }
+function pillFor(a, inf){
+  inf = inf || infoOf(a);
+  if (!inf.act) return `<span class="pill p-none">${esc(STATUS[a.status])}</span>`;
+  if (inf.vax === 'late') return '<span class="pill p-late">تطعيم متأخر</span>';
+  if (inf.vax === 'soon') return '<span class="pill p-soon">تطعيم قريب</span>';
+  if (inf.preg && inf.preg.state === 'preg') return inf.preg.soon ? '<span class="pill p-birth">ولادة قريبة</span>' : '<span class="pill p-preg">عشار</span>';
+  return '';
+}
+const vaxPill = s => s === 'late' ? '<span class="pill p-late">تطعيم متأخر</span>' : s === 'soon' ? '<span class="pill p-soon">تطعيم قريب</span>' : s === 'ok' ? '<span class="pill p-ok">مطعّم</span>' : '<span class="pill p-none">بلا تطعيم</span>';
+function dueText(p){
+  if (!p || !p.due) return 'موعد الولادة غير معروف';
+  return p.days < 0 ? `كان متوقع ${fmtDate(p.due)} (تأخرت ${dayWord(-p.days)})` : `${fmtDate(p.due)} (${rel(p.due)})`;
+}
+function newAnimal(o){
+  return {
+    no:o.no, name:o.name || '', sex:o.sex === 'm' || o.sex === 'f' ? o.sex : 'u', breed:o.breed || '', color:o.color || '',
+    birth:o.birth || null, birthApprox:!!o.birthApprox, mother:o.mother || '', father:o.father || '',
+    official:o.official || '', notes:o.notes || '', status:'active', statusDate:null, statusNote:'', price:null,
+    events:[], createdAt:o.createdAt || nowISO(), updatedAt:nowISO()
+  };
+}
+function mergePrefs(d){
+  const p = {...DEF_PREFS};
+  if (d) {
+    if (typeof d.herdName === 'string' && d.herdName.trim()) p.herdName = d.herdName.trim().slice(0, 40);
+    if (Array.isArray(d.vaccines)) { const v = d.vaccines.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 40)); if (v.length) p.vaccines = v; }
+    if (Array.isArray(d.breeds)) p.breeds = d.breeds.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 30));
+    if ([7, 14, 30].includes(+d.window)) p.window = +d.window;
+    if (d.cal === 'h' || d.cal === 'g') p.cal = d.cal;
+  }
+  return p;
+}
+
+/* ---------- writes ---------- */
+const chains = new Map();
+function serial(key, fn){
+  const p = (chains.get(key) || Promise.resolve()).catch(() => {}).then(fn);
+  chains.set(key, p);
+  return p;
+}
+async function withRetry(fn){
+  let d = 500;
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) {
+      const c = e && e.code;
+      if ((c === 'resource_exhausted' || c === 'unavailable') && i < 5) { await sleep(d + Math.random() * 300); d = Math.min(d * 2, 6000); continue; }
+      throw e;
+    }
+  }
+}
+async function write(fn){
+  S.pending++; renderTop();
+  try { return await withRetry(fn); }
+  catch (e) { onWriteErr(e); throw e; }
+  finally { S.pending--; renderTop(); }
+}
+function onWriteErr(e){
+  const c = e && e.code;
+  if ((c === 'invalid_argument' && !S.canWriteKnown) || c === 'revoked' || c === 'not_granted') { S.canWrite = false; schedule(); }
+}
+function errMsg(e){
+  const c = e && e.code;
+  if (c === 'quota_exceeded') return 'المساحة امتلأت. صدّر نسخة احتياطية واحذف بيانات قديمة.';
+  if (c === 'invalid_argument' || c === 'not_granted') return 'ما انحفظ: ما عندك صلاحية تعديل على هالصفحة.';
+  if (c === 'resource_exhausted') return 'طلبات كثيرة بنفس الوقت. حاول بعد ثواني.';
+  if (c === 'revoked') return 'انتهى الوصول لهالصفحة.';
+  return 'ما انحفظ. تأكد من النت وحاول مرة ثانية.';
+}
+async function pool(items, n, fn){
+  let i = 0;
+  const run = async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } };
+  await Promise.all(Array.from({length: Math.min(n, items.length)}, run));
+}
+function addEvent(id, ev){
+  const e = {id:uid(), ...ev, at:nowISO()};
+  return serial('animals/' + id, () => write(() => {
+    const a = S.animals.get(id);
+    if (!a) throw {code:'invalid_argument', message:'missing'};
+    return S.db.doc('animals/' + id).update({events:[...a.events, e], updatedAt:nowISO()});
+  }));
+}
+function savePrefs(p){ return serial('meta/prefs', () => write(() => S.db.doc('meta/prefs').set(p))); }
+
+/* ---------- top, banners, tabs ---------- */
+function renderTop(){
+  $('#herdName').textContent = S.prefs.herdName || 'سجل الحلال';
+  const el = $('#sync');
+  let cls = '', txt = 'جاري التحميل';
+  if (S.dbChecked && !S.hasDb) { cls = 'bad'; txt = 'غير محفوظ'; }
+  else if (S.pending > 0) { cls = 'busy'; txt = 'جاري الحفظ'; }
+  else if (S.loadErr) { cls = 'bad'; txt = 'تعذر الاتصال'; }
+  else if (S.stale && !S.conf) { cls = 'bad'; txt = 'غير متصل'; }
+  else if (S.got) { cls = 'ok'; txt = S.canWrite ? 'محفوظ' : 'عرض فقط'; }
+  el.className = 'sync ' + cls;
+  el.lastElementChild.textContent = txt;
+}
+function renderBanners(){
+  const b = [];
+  if (S.hasDb && S.stale && !S.conf) b.push(['bad', 'البيانات ما وصلت للحين. تأكد من اتصال النت، والصفحة بتكمل تحاول.']);
+  if (S.loadErr) b.push(['bad', S.loadErr]);
+  if (S.hasDb && S.got && !S.canWrite) b.push(['', 'عندك صلاحية عرض فقط. التعديل لصاحب الصفحة واللي يشاركهم معه كمحررين.']);
+  const key = JSON.stringify(b);
+  const el = $('#banners');
+  if (el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = b.map(([c, t]) => `<p class="banner ${c}">${esc(t)}</p>`).join(''); }
+}
+function renderTabs(){
+  const cur = S.view === 'animal' ? 'herd' : S.view === 'report' ? 'tools' : S.view;
+  document.querySelectorAll('.tab').forEach(t => {
+    if (t.dataset.tab === cur) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+  });
+}
+let rq = 0;
+function schedule(){ if (rq) return; rq = requestAnimationFrame(() => { rq = 0; render(); }); }
+
+/* ---------- render ---------- */
+function mount(key, fn){ if (S.mounted !== key) { $('#main').innerHTML = fn(); S.mounted = key; } }
+function render(){
+  renderTop(); renderBanners(); renderTabs();
+  if (!S.dbChecked || (S.hasDb && !S.got)) { mount('loading', loadingHTML); return; }
+  if (!S.hasDb) { mount('nodb', noDbHTML); return; }
+  const main = $('#main');
+  if (S.view === 'animal') {
+    const a = S.animals.get(S.aid);
+    if (!a) { mount('missing', missingHTML); return; }
+    main.innerHTML = animalHTML(a); S.mounted = 'animal'; return;
+  }
+  if (S.view === 'due') { main.innerHTML = dueHTML(); S.mounted = 'due'; return; }
+  if (S.view === 'tools') { main.innerHTML = toolsHTML(); S.mounted = 'tools'; return; }
+  if (S.view === 'report') { main.innerHTML = reportHTML(); S.mounted = 'report'; return; }
+  if (S.animals.size === 0) { mount('welcome' + (S.canWrite ? 'w' : 'r'), welcomeHTML); return; }
+  if (S.mounted !== 'herd') {
+    main.innerHTML = herdShell(); S.mounted = 'herd';
+    $('#q').value = S.q;
+    if (S.herdScroll) { const y = S.herdScroll; requestAnimationFrame(() => window.scrollTo(0, y)); }
+  }
+  updateHerd();
+}
+const loadingHTML = () => '<p class="muted" style="margin:18px 2px 0">جاري تحميل الحلال…</p><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+const noDbHTML = () => '<section class="panel empty" style="margin-top:18px"><b>الحفظ غير متاح هنا</b><p>افتح الصفحة من رابطها في Claude وأنت مسجل دخولك، عشان تنحفظ بيانات الحلال وتوصل لها من أي جهاز.</p></section>';
+const missingHTML = () => '<section class="panel empty" style="margin-top:18px"><b>الراس هذا مو موجود</b><p>يمكن انحذف أو تغيّر رقمه.</p><button class="btn" type="button" style="margin-top:14px" data-act="back">رجوع للقطيع</button></section>';
+
+function welcomeHTML(){
+  if (!S.canWrite) return '<section class="panel empty" style="margin-top:18px"><b>ما فيه حلال مسجل للحين</b><p>أول ما يضيف صاحب الصفحة الرؤوس بتطلع هنا.</p></section>';
+  return `<section class="panel welcome">
+    <h2>ابدأ بترقيم الحلال</h2>
+    <p class="hint" style="margin:0 0 16px">سوّ أرقام للحلال كله دفعة وحدة، وبعدها افتح كل راس وكمّل بياناته: اللقب، تاريخ الميلاد، التطعيمات.</p>
+    ${batchFormHTML(10, 1)}
+  </section>
+  <p class="hint" style="margin:14px 2px 0;text-align:center">أو <button class="lnk" type="button" data-act="add-one">أضف راس واحد بالتفصيل</button></p>`;
+}
+
+/* herd list */
+function herdShell(){
+  return `<div class="stats" id="stats"></div>
+  <div class="search">${svg('search', 20)}<input id="q" type="search" inputmode="search" enterkeyhint="go" autocomplete="off" placeholder="اكتب رقم الراس أو لقبه" aria-label="ابحث برقم الراس أو لقبه"></div>
+  <div class="chips" id="chips" role="toolbar" aria-label="تصفية القطيع"></div>
+  <div class="bar"><span id="count"></span><label style="display:flex;align-items:center;gap:6px" for="sort">ترتيب <select id="sort"><option value="no">الرقم</option><option value="age">الأكبر عمراً</option><option value="new">آخر المضاف</option></select></label></div>
+  <div class="panel list" id="rows"></div>`;
+}
+function statTile(key, n, label, warn){ return `<button class="stat${warn ? ' warn' : ''}" type="button" data-stat="${key}"><b>${n}</b><span>${label}</span></button>`; }
+function sortList(list){
+  if (S.sort === 'age') list.sort((x, y) => (x.birth && y.birth) ? (x.birth < y.birth ? -1 : x.birth > y.birth ? 1 : x.no - y.no) : x.birth ? -1 : y.birth ? 1 : x.no - y.no);
+  else if (S.sort === 'new') list.sort((x, y) => (String(x.createdAt) < String(y.createdAt) ? 1 : String(x.createdAt) > String(y.createdAt) ? -1 : y.no - x.no));
+  else list.sort(cmpNo);
+  return list;
+}
+function updateHerd(){
+  if (!$('#rows')) return;
+  const A = all(), act = A.filter(isActive);
+  const st = new Map(A.map(a => [a.id, infoOf(a)]));
+  const need = a => ['late', 'soon'].includes(st.get(a.id).vax);
+  const isPreg = a => { const p = st.get(a.id).preg; return !!p && p.state === 'preg'; };
+  const fem = act.filter(a => a.sex === 'f').length, mal = act.filter(a => a.sex === 'm').length, unk = act.length - fem - mal;
+  const nNeed = act.filter(need).length;
+  $('#stats').innerHTML = statTile('active', act.length, 'في الحلال') + statTile('f', fem, 'إناث') + statTile('m', mal, 'ذكور') + statTile('u', unk, 'غير محدد الجنس', unk > 0) + statTile('due', nNeed, 'يحتاج تطعيم', nNeed > 0);
+  const young = act.filter(a => a.birth && ageMonths(a.birth) < 6).length;
+  const novax = act.filter(a => st.get(a.id).vax === 'none').length;
+  const nPreg = act.filter(isPreg).length;
+  const chips = [['all','الكل',act.length],['f','إناث',fem],['m','ذكور',mal],['u','غير محدد',unk],['preg','عشار',nPreg],['young','أقل من 6 شهور',young],['need','يحتاج تطعيم',nNeed],['novax','بلا تطعيم',novax],['out','خارج الحلال',A.length - act.length]];
+  $('#chips').innerHTML = chips.map(([k, l, n]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${!S.q && S.filter === k}">${l} <small>${n}</small></button>`).join('');
+  const q = norm(S.q);
+  let list;
+  if (q) {
+    const isNum = /^\d+$/.test(q);
+    list = A.filter(a => isNum ? (pad(a.no).includes(q) || String(a.no) === String(+q)) : [a.name, a.official, a.color, a.breed].some(v => norm(v).includes(q)));
+    list.sort((x, y) => (isActive(y) - isActive(x)) || (isNum && String(x.no) === String(+q) ? -1 : isNum && String(y.no) === String(+q) ? 1 : x.no - y.no));
+  } else {
+    const f = S.filter;
+    list = f === 'out' ? A.filter(a => !isActive(a)) : act.filter(a => f === 'all' || (f === 'f' && a.sex === 'f') || (f === 'm' && a.sex === 'm') || (f === 'u' && a.sex === 'u') || (f === 'preg' && isPreg(a)) || (f === 'young' && a.birth && ageMonths(a.birth) < 6) || (f === 'need' && need(a)) || (f === 'novax' && st.get(a.id).vax === 'none'));
+    if (f === 'preg') list.sort((x, y) => String(st.get(x.id).preg.due || '9') < String(st.get(y.id).preg.due || '9') ? -1 : 1);
+    else sortList(list);
+  }
+  $('#count').textContent = q ? `${list.length} نتيجة` : `${list.length} راس`;
+  $('#sort').value = S.sort;
+  $('#rows').innerHTML = list.length ? list.map(a => rowHTML(a, st.get(a.id))).join('')
+    : `<div class="empty"><b>ما فيه نتائج</b><p>${q ? 'جرّب رقم ثاني أو امسح البحث.' : 'ما فيه رؤوس في هالتصنيف.'}</p></div>`;
+}
+function rowHTML(a, inf){
+  const top = a.name || [SEX[a.sex], a.breed].filter(Boolean).join(' · ');
+  const meta = (a.name ? [SEX[a.sex], a.breed, ageText(a)] : [ageText(a) || 'العمر غير معروف', a.color]).filter(Boolean).join(' · ');
+  const thumb = a.photo ? `<img class="thumb" src="/_blob/${esc(a.photo.thumb)}" alt="" loading="lazy" decoding="async">` : '';
+  return `<button class="row" type="button" data-open="${esc(a.id)}"><span class="tag${isActive(a) ? '' : ' off'}">${pad(a.no)}</span>${thumb}<span class="row-main"><span class="row-name">${esc(top)}</span><span class="row-meta">${esc(meta)}</span></span>${pillFor(a, inf)}</button>`;
+}
+
+/* animal profile */
+const kv = (label, value) => `<div><small>${label}</small><span>${value}</span></div>`;
+const linkTo = x => `<button class="lnk" type="button" data-open="${esc(x.id)}">${esc(labelOf(x))}</button>`;
+function photoBlock(a){
+  const can = !!(S.assets && S.canWrite);
+  const input = can ? '<input id="ph-file" type="file" accept="image/*" hidden>' : '';
+  if (!a.photo) return can ? `<div class="photo-bar"><label class="btn btn-sm" for="ph-file" id="ph-label">إضافة صورة للراس</label>${input}</div>` : (S.assets ? '' : '<div class="photo-bar"><small class="hint">رفع الصور متاح في نسخة Claude فقط، وهذي النسخة ما تدعمه حالياً.</small></div>');
+  return `<img class="photo" src="/_blob/${esc(a.photo.id)}" alt="صورة الراس ${pad(a.no)}" decoding="async">${can ? `<div class="photo-bar"><label class="btn btn-sm" for="ph-file" id="ph-label">تغيير الصورة</label><button class="btn btn-sm btn-danger" type="button" data-act="del-photo">حذف الصورة</button>${input}</div>` : ''}`;
+}
+function pregBlock(a){
+  if (a.sex !== 'f' || !isActive(a)) return '';
+  const p = pregOf(a), lb = lastBirthOf(a);
+  let body;
+  if (p && p.state === 'preg') {
+    const ram = p.ram && S.animals.get(p.ram);
+    body = `<div class="preg"><div style="min-width:0"><b>${p.conf ? 'عشار، مؤكد بالسونار' : 'ملقّحة، والمتوقع إنها عشار'}</b><div class="tl-s">الولادة المتوقعة: ${esc(dueText(p))}</div>${ram ? `<div class="tl-s">الفحل: ${linkTo(ram)}</div>` : ''}</div><span class="pill ${p.soon ? 'p-birth' : 'p-preg'}">${p.soon ? 'ولادة قريبة' : 'عشار'}</span></div>`;
+  } else if (p && p.state === 'empty') {
+    body = `<div class="preg"><div><b>فاضية</b><div class="tl-s">حسب فحص السونار ${esc(fmtDate(p.since))}</div></div></div>`;
+  } else {
+    body = `<div class="preg"><div><b>مو عشار حسب السجل</b><div class="tl-s">${lb ? 'آخر ولادة ' + esc(fmtDate(lb)) : 'ما فيه ولادات مسجلة لها'}</div></div></div>`;
+  }
+  const btns = S.canWrite ? `<div class="photo-bar"><button class="btn btn-sm" type="button" data-act="preg">${p && p.state === 'preg' ? 'فحص سونار' : 'تسجيل تلقيح'}</button><button class="btn btn-sm" type="button" data-act="birth">تسجيل ولادة</button></div>` : '';
+  return `<h2>الحمل والولادة</h2><section class="panel">${body}${btns}</section>`;
+}
+function weightBlock(a){
+  const ws = a.events.filter(e => e && e.type === 'weight' && okDate(e.date) && Number(e.kg) > 0).slice()
+    .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : String(x.at) < String(y.at) ? -1 : 1));
+  if (ws.length < 2) return '';
+  const first = ws[0], last = ws[ws.length - 1];
+  const span = daysBetween(first.date, last.date);
+  const gain = span > 0 ? Math.round((last.kg - first.kg) * 1000 / span) : null;
+  const W = 320, H = 110, px = 10, py = 12;
+  const t0 = pd(first.date).getTime(), t1 = pd(last.date).getTime();
+  const kgs = ws.map(w => Number(w.kg)), lo = Math.min(...kgs), hi = Math.max(...kgs), r = (hi - lo) || 1;
+  const X = w => W - px - ((pd(w.date).getTime() - t0) / ((t1 - t0) || 1)) * (W - 2 * px);
+  const Y = w => H - py - ((Number(w.kg) - lo) / r) * (H - 2 * py);
+  const pts = ws.map(w => X(w).toFixed(1) + ',' + Y(w).toFixed(1));
+  const area = `M${X(first).toFixed(1)},${H - py} L${pts.join(' L')} L${X(last).toFixed(1)},${H - py} Z`;
+  return `<h2>الوزن</h2><section class="panel">
+    <div class="gain"><span>آخر وزن <b>${fmtNum(last.kg)} كجم</b></span>${gain != null ? `<span>معدل الزيادة <b>${gain < 0 ? '−' : ''}${Math.abs(gain)} جم باليوم</b></span>` : ''}</div>
+    <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="منحنى الوزن من ${esc(fmtDate(first.date))} إلى ${esc(fmtDate(last.date))}، من ${fmtNum(first.kg)} إلى ${fmtNum(last.kg)} كجم">
+      <line x1="${px}" x2="${W - px}" y1="${H - py}" y2="${H - py}" stroke="rgba(255,255,255,.12)"/>
+      <line x1="${px}" x2="${W - px}" y1="${py}" y2="${py}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/>
+      <path d="${area}" fill="rgba(227,183,94,.14)"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#e3b75e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${ws.map((w, i) => `<circle cx="${X(w).toFixed(1)}" cy="${Y(w).toFixed(1)}" r="${i === ws.length - 1 ? 4.5 : 2.6}" fill="${i === ws.length - 1 ? '#f2cf82' : '#c9973d'}"/>`).join('')}
+      <text x="${(X(first) - 6).toFixed(1)}" y="${(Y(first) > H / 2 ? Y(first) - 8 : Y(first) + 16).toFixed(1)}" fill="#b8b0a1" font-size="11" text-anchor="end" direction="ltr">${fmtNum(first.kg)}</text>
+      <text x="${(X(last) + 6).toFixed(1)}" y="${(Y(last) > H / 2 ? Y(last) - 8 : Y(last) + 16).toFixed(1)}" fill="#f2cf82" font-size="11" font-weight="700" text-anchor="start" direction="ltr">${fmtNum(last.kg)}</text>
+    </svg>
+    <div class="bar" style="margin:4px 0 0;font-size:12.5px"><span>${esc(fmtDate(first.date))} · ${fmtNum(first.kg)} كجم</span><span>${esc(fmtDate(last.date))}</span></div></div>
+  </section>`;
+}
+function shareText(a){
+  const vr = vaxRecs(a).sort(byDateDesc).slice(0, 3);
+  const mom = a.mother && S.animals.get(a.mother);
+  const w = a.events.filter(e => e && e.type === 'weight' && okDate(e.date)).sort(byDateDesc)[0];
+  return [
+    `الراس ${pad(a.no)}${a.name ? ' «' + a.name + '»' : ''}`,
+    [SEX[a.sex], a.breed, a.color].filter(Boolean).join('، '),
+    a.birth ? 'العمر: ' + ageText(a) : '',
+    mom ? 'الأم: ' + labelOf(mom) : '',
+    w ? `آخر وزن: ${fmtNum(w.kg)} كجم` : '',
+    vr.length ? 'التطعيمات: ' + vr.map(v => `${v.vaccine} (${fmtDate(v.date)})`).join('، ') : 'التطعيمات: ما فيه تطعيمات مسجلة',
+    a.official ? 'رقم الوزارة: ' + a.official : '',
+    S.prefs.herdName
+  ].filter(Boolean).join('\n');
+}
+function animalHTML(a){
+  const act = isActive(a), ro = !S.canWrite;
+  const rs = act ? reminders(a) : [];
+  const kids = kidsOf(a.id).slice().sort((x, y) => (String(x.birth) < String(y.birth) ? 1 : -1));
+  const sired = a.sex === 'm' ? all().filter(x => x.father === a.id).length : 0;
+  const mom = a.mother ? S.animals.get(a.mother) : null, dad = a.father ? S.animals.get(a.father) : null;
+  const lastW = a.events.filter(e => e && e.type === 'weight' && okDate(e.date)).sort(byDateDesc)[0];
+  const lvl = r => r.level === 'late' ? ['p-late', 'متأخر'] : r.level === 'soon' ? ['p-soon', 'قريب'] : ['p-ok', 'مجدول'];
+  return `
+  <div class="bar" style="margin-top:14px"><button class="btn btn-sm" type="button" data-act="back">${svg('back', 18)} رجوع للقطيع</button></div>
+  <section class="panel">
+    <div class="hero"><span class="tag big${act ? '' : ' off'}">${pad(a.no)}</span>
+      <div style="min-width:0;flex:1"><div class="hero-t">${a.name ? esc(a.name) : '<span class="muted">بدون لقب</span>'}</div>
+      <div class="meta-chips">${[SEX[a.sex], a.breed, a.color].filter(Boolean).map(x => `<span class="mc">${esc(x)}</span>`).join('')}${act ? vaxPill(vaxState(a)) : pillFor(a)}</div></div>
+    </div>
+    ${photoBlock(a)}
+    <div class="kv">
+      ${kv('تاريخ الميلاد', a.birth ? esc(fmtDate(a.birth)) + (a.birthApprox ? '<small>تقريبي</small>' : '') : 'غير معروف')}
+      ${kv('العمر', a.birth ? esc(ageText(a)) : '—')}
+      ${kv('الأم', mom ? linkTo(mom) : (a.mother ? 'محذوفة من السجل' : 'غير مسجلة'))}
+      ${kv('الأب', dad ? linkTo(dad) : (a.father ? 'محذوف من السجل' : 'غير مسجل'))}
+      ${kv('رقم الوزارة', a.official ? esc(a.official) : '—')}
+      ${kv('آخر وزن', lastW ? `${fmtNum(lastW.kg)} كجم<small>${esc(fmtDate(lastW.date))}</small>` : '—')}
+      ${a.sex === 'f' ? kv('مواليدها', kids.length ? String(kids.length) : 'لا يوجد') : kv('مواليده', sired ? String(sired) : 'لا يوجد')}
+      ${!act ? kv(STATUS_DATE[a.status] || 'التاريخ', a.statusDate ? esc(fmtDate(a.statusDate)) : '—') : ''}
+      ${a.status === 'sold' && a.price != null ? kv('سعر البيع', fmtNum(a.price) + ' ريال') : ''}
+    </div>
+    ${a.notes ? `<p class="note-box">${esc(a.notes)}</p>` : ''}
+  </section>
+  ${ro ? '' : `<div class="acts">
+    <button class="btn" type="button" data-act="vax">تطعيم</button>
+    <button class="btn" type="button" data-act="treat">علاج</button>
+    <button class="btn" type="button" data-act="weight">وزن</button>
+    <button class="btn" type="button" data-act="note">ملاحظة</button>
+    <button class="btn" type="button" data-act="edit">تعديل</button>
+    <button class="btn" type="button" data-act="status">الحالة</button>
+  </div>`}
+  ${rs.length ? `<h2>التذكيرات</h2><section class="panel">${rs.map(r => `<div class="rem"><div style="min-width:0"><b>${esc(r.vaccine)}</b><div class="tl-s">${esc(fmtDate(r.next))} · ${rel(r.next)}</div></div><span class="pill ${lvl(r)[0]}">${lvl(r)[1]}</span></div>`).join('')}</section>` : ''}
+  ${pregBlock(a)}
+  ${weightBlock(a)}
+  <h2>السجل</h2>
+  <section class="panel">${timelineHTML(a, kids, mom)}</section>
+  <h2>رمز QR والمشاركة</h2>
+  <section class="panel qr">${qrSVG(deepLink(a.no), 124)}
+    <div style="display:grid;gap:8px;min-width:0;flex:1"><p class="hint">امسحه بكاميرا الجوال يفتح ملف الراس ${pad(a.no)} على طول.</p>
+    <button class="btn btn-sm" type="button" data-act="label">تحميل الملصق</button>
+    <button class="btn btn-sm" type="button" data-act="copylink">نسخ الرابط</button>
+    <a class="btn btn-sm" href="https://wa.me/?text=${encodeURIComponent(shareText(a))}" target="_blank" rel="noopener">إرسال بياناته واتساب</a></div>
+  </section>
+  ${ro ? '' : '<button class="btn btn-danger btn-block" type="button" style="margin-top:16px" data-act="del">حذف الراس</button>'}`;
+}
+function timelineHTML(a, kids, mom){
+  const items = [];
+  for (const e of a.events) {
+    if (!e || !okDate(e.date)) continue;
+    if (e.type === 'vax') items.push({d:e.date, cls:'vax', t:'تطعيم: ' + e.vaccine, s:[e.next ? 'الجرعة الجاية ' + fmtDate(e.next) : '', e.note].filter(Boolean).join(' · '), del:e.id});
+    else if (e.type === 'treat') items.push({d:e.date, cls:'treat', t:'علاج: ' + e.title, s:e.note || '', del:e.id});
+    else if (e.type === 'weight') items.push({d:e.date, cls:'weight', t:'الوزن: ' + fmtNum(e.kg) + ' كجم', s:'', del:e.id});
+    else if (e.type === 'note') items.push({d:e.date, cls:'note', t:'ملاحظة', s:e.text || '', del:e.id});
+    else if (e.type === 'preg') {
+      const due = e.result !== 'no' && okDate(e.due) ? 'الولادة المتوقعة ' + fmtDate(e.due) : '';
+      const t = e.kind === 'scan' ? 'فحص سونار: ' + (e.result === 'no' ? 'فاضية' : 'عشار') : 'تلقيح' + (animalLabel(e.ram) ? ' من ' + animalLabel(e.ram) : '');
+      items.push({d:e.date, cls:'mate', t, s:[due, e.note].filter(Boolean).join(' · '), del:e.id});
+    }
+  }
+  for (const c of (S.campIdx.get(a.id) || [])) if (okDate(c.date)) items.push({d:c.date, cls:'vax', t:'تطعيم: ' + c.vaccine, s:['تطعيم جماعي', c.next ? 'الجرعة الجاية ' + fmtDate(c.next) : ''].filter(Boolean).join(' · ')});
+  for (const c of (S.mateIdx.get(a.id) || [])) if (okDate(c.date)) items.push({d:c.date, cls:'mate', t:'تلقيح جماعي' + (animalLabel(c.ram) ? ' من ' + animalLabel(c.ram) : ''), s:'الولادة المتوقعة ' + fmtDate(okDate(c.due) || addDays(c.date, GEST))});
+  for (const k of kids) items.push({d:k.birth, cls:'birth', t:'ولادة: ' + labelOf(k), s:SEX[k.sex], open:k.id});
+  if (!isActive(a)) items.push({d:okDate(a.statusDate), cls:'status', t:STATUS[a.status], s:[a.status === 'sold' && a.price != null ? fmtNum(a.price) + ' ريال' : '', a.statusNote].filter(Boolean).join(' · ')});
+  if (a.birth && !a.birthApprox) items.push({d:a.birth, cls:'birth', t:'الميلاد', s:mom ? 'أمه ' + labelOf(mom) : ''});
+  items.sort((x, y) => (String(x.d || '') < String(y.d || '') ? 1 : String(x.d || '') > String(y.d || '') ? -1 : 0));
+  if (!items.length) return '<div class="empty"><b>ما فيه سجل للحين</b><p>سجّل أول تطعيم أو وزن من الأزرار فوق.</p></div>';
+  return '<ul class="tl">' + items.map(it => `<li><span class="dot ${it.cls}"></span><div style="min-width:0">${it.open ? `<button class="lnk" type="button" data-open="${esc(it.open)}">${esc(it.t)}</button>` : `<div class="tl-t">${esc(it.t)}</div>`}${it.s ? `<div class="tl-s">${esc(it.s)}</div>` : ''}</div><div style="display:grid;justify-items:end;gap:2px"><span class="tl-d">${it.d ? esc(fmtDate(it.d)) : ''}</span>${it.del && S.canWrite ? `<button class="x" type="button" data-delev="${esc(it.del)}" aria-label="حذف من السجل">${svg('trash', 16)}</button>` : ''}</div></li>`).join('') + '</ul>';
+}
+
+/* QR */
+function makeQR(text){
+  if (typeof qrcode !== 'function') return null;
+  const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+  return qr;
+}
+function qrSVG(text, px){
+  let qr; try { qr = makeQR(text); } catch (e) { qr = null; }
+  if (!qr) return '<p class="hint" style="width:124px">رمز QR ما تحمّل. تأكد من النت.</p>';
+  const n = qr.getModuleCount();
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" width="${px}" height="${px}" role="img" aria-label="رمز QR لملف الراس" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+}
+function drawQR(ctx, text, x, y, size){
+  const qr = makeQR(text);
+  if (!qr) throw new Error('qr');
+  const n = qr.getModuleCount(), cell = size / (n + 2);
+  ctx.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(Math.floor(x + (c + 1) * cell), Math.floor(y + (r + 1) * cell), Math.ceil(cell), Math.ceil(cell));
+}
+function fitFont(ctx, text, weight, size, family, maxW){
+  let fs = size;
+  ctx.font = `${weight} ${fs}px ${family}`;
+  while (ctx.measureText(text).width > maxW && fs > 8) { fs *= 0.92; ctx.font = `${weight} ${fs}px ${family}`; }
+}
+function drawLabel(ctx, x, y, w, h, a, cut){
+  if (cut) {
+    ctx.save(); ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = Math.max(1, h * 0.006); ctx.setLineDash([h * 0.04, h * 0.03]);
+    ctx.strokeRect(x + h * 0.02, y + h * 0.02, w - h * 0.04, h - h * 0.04); ctx.restore();
+  }
+  const m = h * 0.1, qs = h - 2 * m;
+  drawQR(ctx, deepLink(a.no), x + m, y + m, qs);
+  const left = x + m + qs + m * 0.5, right = x + w - m;
+  const cx = (left + right) / 2, maxW = right - left;
+  const t = pad(a.no);
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.direction = 'ltr';
+  fitFont(ctx, t, 800, h * 0.46, 'Cairo, Tajawal, sans-serif', maxW);
+  ctx.fillText(t, cx, y + h * 0.6);
+  const sub = (a.name ? a.name + ' · ' : '') + (S.prefs.herdName || '');
+  ctx.direction = 'rtl'; ctx.fillStyle = '#444';
+  fitFont(ctx, sub, 500, h * 0.11, 'Tajawal, Cairo, sans-serif', maxW);
+  ctx.fillText(sub, cx, y + h * 0.82);
+  ctx.direction = 'ltr';
+}
+async function fontsReady(){
+  try { await Promise.race([Promise.all([document.fonts.load('800 40px Cairo'), document.fonts.load('500 20px Tajawal')]), sleep(2500)]); } catch (e) {}
+}
+let jspdfP = null;
+function loadJsPDF(){
+  if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if (!jspdfP) jspdfP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = JSPDF_URL;
+    s.onload = () => (window.jspdf && window.jspdf.jsPDF) ? res(window.jspdf.jsPDF) : rej(new Error('jspdf'));
+    s.onerror = () => { jspdfP = null; rej(new Error('jspdf')); };
+    document.head.appendChild(s);
+  });
+  return jspdfP;
+}
+async function labelsPDF(list, per, onPage){
+  const J = await loadJsPDF();
+  await fontsReady();
+  const k = 8, W = 210 * k, H = 297 * k;
+  const cols = per === 24 ? 3 : 2, rows = per === 24 ? 8 : 6;
+  const mx = 8 * k, my = 12 * k, cw = (W - 2 * mx) / cols, ch = (H - 2 * my) / rows;
+  const pdf = new J({unit:'mm', format:'a4', orientation:'portrait', compress:true});
+  const pages = Math.ceil(list.length / per);
+  for (let p = 0; p < pages; p++) {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    list.slice(p * per, (p + 1) * per).forEach((a, i) => {
+      const c = i % cols, r = Math.floor(i / cols);
+      drawLabel(ctx, W - mx - (c + 1) * cw, my + r * ch, cw, ch, a, true);
+    });
+    if (p) pdf.addPage();
+    pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    if (onPage) onPage(p + 1, pages);
+    await sleep(0);
+  }
+  return pdf.output('blob');
+}
+async function labelPNG(a){
+  await fontsReady();
+  const W = 1000, H = 500, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  try { drawLabel(ctx, 0, 0, W, H, a, false); } catch (e) { toast('رمز QR ما تحمّل. تأكد من النت.', true); return; }
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  if (blob) saveFile(`wasm-${pad(a.no)}.png`, blob);
+}
+
+/* due list */
+function dueGroups(){
+  const groups = new Map();
+  for (const a of active()) for (const r of reminders(a)) {
+    if (r.days > 90) continue;
+    const k = r.vaccine + '|' + r.next;
+    if (!groups.has(k)) groups.set(k, {vaccine:r.vaccine, next:r.next, days:r.days, level:r.level, ids:[]});
+    groups.get(k).ids.push(a.id);
+  }
+  return [...groups.values()].sort((x, y) => (x.next < y.next ? -1 : x.next > y.next ? 1 : 0));
+}
+function waText(g, list){
+  return `تذكير تطعيم: ${S.prefs.herdName}\n${g.vaccine}، ${fmtDate(g.next)} (${rel(g.next)})\nعدد الرؤوس: ${list.length}\nالأرقام: ${list.map(a => pad(a.no)).join('، ')}`;
+}
+function groupHTML(g){
+  const list = g.ids.map(id => S.animals.get(id)).filter(Boolean).sort(cmpNo);
+  const shown = list.slice(0, 40);
+  const cls = g.level === 'late' ? 'p-late' : g.level === 'soon' ? 'p-soon' : 'p-ok';
+  return `<div class="grp"><div class="grp-h"><div style="min-width:0"><div class="grp-t">${esc(g.vaccine)}</div><div class="grp-d">${esc(fmtDate(g.next))} · ${rel(g.next)}</div></div><span class="pill ${cls}">${list.length} راس</span></div>
+  <div class="nums">${shown.map(a => `<button class="num" type="button" data-open="${esc(a.id)}">${pad(a.no)}</button>`).join('')}${list.length > 40 ? `<span class="muted">+${list.length - 40}</span>` : ''}</div>
+  <div class="actions">${S.canWrite ? `<button class="btn btn-sm btn-gold" type="button" data-act="bulk-group" data-vax="${esc(g.vaccine)}" data-ids="${esc(g.ids.join(','))}">سجّل التطعيم لهم</button>` : ''}<a class="btn btn-sm" href="https://wa.me/?text=${encodeURIComponent(waText(g, list))}" target="_blank" rel="noopener">إرسال واتساب</a></div></div>`;
+}
+function birthsDue(){
+  return active().map(a => [a, pregOf(a)]).filter(([, p]) => p && p.state === 'preg' && p.due && p.days <= 60).sort((x, y) => (x[1].due < y[1].due ? -1 : x[1].due > y[1].due ? 1 : x[0].no - y[0].no));
+}
+function birthsHTML(){
+  const L = birthsDue();
+  if (!L.length) return '';
+  const msg = `ولادات متوقعة: ${S.prefs.herdName}\n` + L.map(([a, p]) => `${pad(a.no)}${a.name ? ' ' + a.name : ''}: ${fmtDate(p.due)} (${rel(p.due)})`).join('\n');
+  return `<h2>الولادات المتوقعة</h2><section class="panel list">${L.map(([a, p]) => `<button class="row" type="button" data-open="${esc(a.id)}"><span class="tag">${pad(a.no)}</span><span class="row-main"><span class="row-name">${esc(a.name || [SEX[a.sex], a.breed].filter(Boolean).join(' · '))}</span><span class="row-meta">${esc(dueText(p))}</span></span><span class="pill ${p.soon ? 'p-birth' : 'p-preg'}">${p.days < 0 ? 'متأخرة' : p.soon ? 'قريب' : 'عشار'}</span></button>`).join('')}<div class="photo-bar" style="border-top:0"><a class="btn btn-sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">إرسال القائمة واتساب</a></div></section>`;
+}
+function dueHTML(){
+  const gs = dueGroups();
+  let h = '<h2 style="margin-top:18px">مواعيد التطعيم</h2>';
+  if (!gs.length) h += `<section class="panel empty"><b>ما فيه مواعيد تطعيم خلال 3 شهور</b><p>لما تسجّل تطعيم وتحدد موعد الجرعة الجاية، بيطلع هنا قبل موعده.</p>${S.canWrite && S.animals.size ? '<button class="btn btn-gold" type="button" style="margin-top:14px" data-act="bulk">تسجيل تطعيم جماعي</button>' : ''}</section>`;
+  else {
+    const sec = (title, arr) => arr.length ? `<h3 class="sec-t">${title}</h3><section class="panel">${arr.map(groupHTML).join('')}</section>` : '';
+    h += sec('متأخر', gs.filter(g => g.level === 'late')) + sec('خلال ' + dayWord(S.prefs.window), gs.filter(g => g.level === 'soon')) + sec('بعدها (خلال 3 شهور)', gs.filter(g => g.level === 'later'));
+  }
+  return h + birthsHTML();
+}
+
+/* report */
+function reportHTML(){
+  const A = all(), act = A.filter(isActive), y1 = addMonths(today(), -12);
+  const born = A.filter(a => a.birth && !a.birthApprox && a.birth >= y1);
+  const lambings = new Map();
+  for (const k of born) if (k.mother) { const key = k.mother + '|' + k.birth; lambings.set(key, (lambings.get(key) || 0) + 1); }
+  const twins = [...lambings.values()].filter(n => n >= 2).length;
+  const inYear = st => A.filter(a => a.status === st && okDate(a.statusDate) && a.statusDate >= y1);
+  const sold = inYear('sold'), revenue = sold.reduce((s, a) => s + (Number(a.price) || 0), 0);
+  const ewes = act.filter(a => a.sex === 'f');
+  const preg = ewes.map(a => pregOf(a)).filter(p => p && p.state === 'preg');
+  const due30 = preg.filter(p => p.days != null && p.days <= 30).length;
+  const ages = [['أقل من 6 شهور', 0], ['6 إلى 12 شهر', 0], ['سنة إلى سنتين', 0], ['أكبر من سنتين', 0], ['غير معروف', 0]];
+  for (const a of act) { const m = ageMonths(a.birth); ages[m == null ? 4 : m < 6 ? 0 : m < 12 ? 1 : m < 24 ? 2 : 3][1]++; }
+  const perVax = new Map(); let covered = 0;
+  for (const a of act) {
+    const rs = vaxRecs(a).filter(r => r.date >= y1);
+    if (rs.length) covered++;
+    for (const v of new Set(rs.map(r => r.vaccine))) perVax.set(v, (perVax.get(v) || 0) + 1);
+  }
+  const top = ewes.map(a => [a, kidsOf(a.id).length]).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1] || x[0].no - y[0].no).slice(0, 5);
+  const idle = ewes.filter(a => { const m = ageMonths(a.birth); if (m == null || m < 18) return false; const p = pregOf(a); if (p && p.state === 'preg') return false; const lb = lastBirthOf(a); return !lb || lb < y1; }).sort(cmpNo);
+  const rams = act.filter(a => a.sex === 'm').map(a => [a, A.filter(x => x.father === a.id).length]).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1] || x[0].no - y[0].no).slice(0, 5);
+  const bar = (label, n, total) => `<div class="barrow"><span>${label}</span><div class="track"><div class="fill" style="width:${total && n ? Math.max(3, Math.round(n * 100 / total)) : 0}%"></div></div><b>${n}</b></div>`;
+  const tile = (n, label, sub) => `<div class="tile"><b>${n}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const kidsWord = n => unit(n, 'مولود', 'مولودين', 'مواليد', 'مولود');
+  const ranked = list => list.map(([a, n]) => `<button class="row" type="button" data-open="${esc(a.id)}"><span class="tag">${pad(a.no)}</span><span class="row-main"><span class="row-name">${esc(a.name || [SEX[a.sex], a.breed].filter(Boolean).join(' · '))}</span><span class="row-meta">${esc(ageText(a) || 'العمر غير معروف')}</span></span><span class="pill p-preg">${kidsWord(n)}</span></button>`).join('');
+  const pct = act.length ? Math.round(covered * 100 / act.length) : 0;
+  return `<div class="bar" style="margin-top:14px"><button class="btn btn-sm" type="button" data-act="to-tools">${svg('back', 18)} الأدوات</button></div>
+  <h2 style="margin-top:8px">تقرير الحلال</h2>
+  <p class="hint" style="margin:-4px 2px 12px">آخر 12 شهر: من ${esc(fmtDate(y1))} إلى اليوم.</p>
+  <div class="tiles">
+    ${tile(act.length, 'في الحلال', `${ewes.length} إناث و${act.length - ewes.length} ذكور`)}
+    ${tile(born.length, 'مولود', lambings.size ? unit(lambings.size, 'ولادة وحدة', 'ولادتين', 'ولادات', 'ولادة') + (twins ? `، منها ${unit(twins, 'توأم واحد', 'توأمين', 'توائم', 'توأم')}` : '') : 'ما فيه ولادات مسجلة')}
+    ${tile(preg.length, 'عشار', due30 ? `${due30} يولدن خلال شهر` : '')}
+    ${tile(sold.length, 'مباع', revenue ? fmtNum(revenue) + ' ريال' : '')}
+    ${tile(inYear('dead').length, 'نافق', '')}
+    ${tile(inYear('slaughtered').length, 'مذبوح', '')}
+  </div>
+  <h2>الأعمار</h2><section class="panel" style="padding:6px 0">${ages.filter((g, i) => i < 4 || g[1]).map(g => bar(g[0], g[1], act.length)).join('')}</section>
+  <h2>التطعيم</h2><section class="panel" style="padding:6px 0">${bar('أي تطعيم', covered, act.length)}${[...perVax.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6).map(([v, n]) => bar(esc(v), n, act.length)).join('')}<p class="hint" style="padding:6px 16px 8px">${pct}% من الحلال تطعّم خلال آخر 12 شهر.</p></section>
+  ${top.length ? `<h2>أكثر النعاج ولادة</h2><section class="panel list">${ranked(top)}</section>` : ''}
+  ${idle.length ? `<h2>نعاج ما ولدت من سنة</h2><section class="panel" style="padding:12px 0 6px"><p class="hint" style="padding:0 16px 8px">عمرها سنة ونص أو أكثر، ما ولدت خلال 12 شهر، ومو عشار حسب السجل. تستاهل فحص أو مراجعة.</p><div class="nums" style="padding:0 16px;margin-top:0">${idle.map(a => `<button class="num" type="button" data-open="${esc(a.id)}">${pad(a.no)}</button>`).join('')}</div></section>` : ''}
+  ${rams.length ? `<h2>الفحول</h2><section class="panel list">${ranked(rams)}</section>` : ''}`;
+}
+
+/* tools */
+function tool(act, title, sub, icon){ return `<button class="tool" type="button" data-act="${act}"><span class="tool-i">${svg(icon, 22)}</span><span style="flex:1;min-width:0"><b>${title}</b><small>${sub}</small></span>${svg('chev', 18)}</button>`; }
+function toolsHTML(){
+  const ro = !S.canWrite, n = S.animals.size;
+  const ewes = active().some(a => a.sex === 'f');
+  return `<h2 style="margin-top:18px">أدوات</h2><section class="panel">
+    ${n ? tool('report', 'تقرير الحلال', 'المواليد، البيع، الأعمار، التطعيم، وأكثر النعاج ولادة', 'report') : ''}
+    ${ro ? '' : tool('batch', 'إضافة أرقام دفعة وحدة', 'مثلاً 100 راس من 001 إلى 100', 'batch')}
+    ${ro || !n ? '' : tool('bulkedit', 'تعديل جماعي', 'غيّر الجنس أو السلالة أو العمر لمجموعة أرقام مرة وحدة', 'edit')}
+    ${ro || !n ? '' : tool('bulk', 'تطعيم جماعي', 'سجّل تطعيم لكل الحلال أو لمجموعة منه', 'vax')}
+    ${ro || !ewes ? '' : tool('bulkmate', 'تلقيح جماعي', 'سجّل إطلاق الفحل مع مجموعة نعاج، والولادة تنحسب تلقائياً', 'mate')}
+    ${n ? tool('labels', 'ملصقات الأرقام مع QR', 'ملف PDF جاهز للطباعة', 'qr') : ''}
+    ${n ? tool('csv', 'تصدير Excel', 'جدول بكل الرؤوس وبياناتها (CSV)', 'export') : ''}
+    ${tool('backup', 'نسخة احتياطية', 'حفظ كل البيانات في ملف واسترجاعها', 'backup')}
+    ${S.camps.size ? tool('camps', 'السجلات الجماعية السابقة', S.camps.size + ' تسجيل: تطعيم وتلقيح', 'history') : ''}
+    ${ro ? '' : tool('prefs', 'الإعدادات', 'اسم الحلال، التطعيمات، السلالات، التقويم', 'prefs')}
+  </section>
+  <h2>المشاركة مع أخوك</h2>
+  <section class="panel" style="padding:14px 16px"><p style="margin:0">البيانات محفوظة مع الصفحة نفسها. عشان أخوك يشوفها ويعدّل عليها، شاركها معه من زر المشاركة في Claude كمحرر (لازم يكون عنده حساب Claude). أي تعديل منك أو منه يظهر عند الثاني على طول.</p></section>`;
+}
+
+/* ---------- forms ---------- */
+const radio = (name, value, label, checked) => `<label><input type="radio" id="${name}-${value}" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
+function breedOptions(sel){
+  const L = S.prefs.breeds.slice();
+  if (sel && !L.includes(sel)) L.push(sel);
+  return '<option value="">غير محدد</option>' + L.map(b => `<option value="${esc(b)}"${b === sel ? ' selected' : ''}>${esc(b)}</option>`).join('');
+}
+function batchFormHTML(count, start){
+  return `<form id="batchForm" novalidate>
+    <div class="row2"><div class="f"><label for="b-count">كم راس؟</label><input id="b-count" type="number" inputmode="numeric" min="1" max="500" value="${count}"></div>
+    <div class="f"><label for="b-start">يبدأ من الرقم</label><input id="b-start" type="number" inputmode="numeric" min="1" value="${start}"></div></div>
+    <p class="hint" id="b-range" style="margin:-6px 0 12px">${rangeText(count, start)}</p>
+    <div class="f"><span class="lb">الجنس</span><div class="seg">${radio('b-sex', 'u', 'غير محدد', true)}${radio('b-sex', 'f', 'إناث')}${radio('b-sex', 'm', 'ذكور')}</div></div>
+    <div class="f"><label for="b-breed">السلالة</label><select id="b-breed">${breedOptions('')}</select></div>
+    <div class="f"><span class="lb">العمر</span><div class="seg">${radio('b-age', 'u', 'غير معروف', true)}${radio('b-age', 'a', 'تقريبي')}</div></div>
+    <div class="row2" id="b-agebox" hidden><div class="f"><label for="b-ay">سنوات</label><input id="b-ay" type="number" inputmode="numeric" min="0" max="20" value="1"></div><div class="f"><label for="b-am">شهور</label><input id="b-am" type="number" inputmode="numeric" min="0" max="11" value="0"></div></div>
+    <p class="err" id="b-err"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="b-go">إضافة الأرقام</button>
+    <p class="hint" style="margin-top:10px">تقدر تضيف الإناث دفعة والذكور دفعة ثانية، وتعدّل أي راس بعدين.</p>
+  </form>`;
+}
+function rangeText(count, start){
+  const c = int(count), s = int(start);
+  if (!(c >= 1 && s >= 1)) return '';
+  return c === 1 ? `بيضيف الرقم ${pad(s)}` : `بيضيف الأرقام من ${pad(s)} إلى ${pad(s + c - 1)}`;
+}
+function animalFormHTML(a){
+  const e = !!a, no = e ? a.no : nextNo();
+  const bm = e ? (a.birth ? (a.birthApprox ? 'a' : 'k') : 'u') : 'u';
+  let ay = 1, am = 0;
+  if (e && a.birth && a.birthApprox) { const m = ageMonths(a.birth); ay = Math.floor(m / 12); am = m % 12; }
+  const others = all().filter(x => !e || x.id !== a.id).sort(cmpNo);
+  const opt = (x, sel) => `<option value="${esc(x.id)}"${sel === x.id ? ' selected' : ''}>${esc(labelOf(x))}</option>`;
+  return `<form id="animalForm" data-id="${e ? esc(a.id) : ''}" novalidate>
+    ${e ? '' : '<p class="hint" style="margin:0 0 14px">تضيف حلال كثير؟ <button class="lnk" type="button" data-act="batch">أضف أرقام دفعة وحدة</button></p>'}
+    <div class="row2"><div class="f"><label for="a-no">رقم الراس</label><input id="a-no" type="number" inputmode="numeric" min="1" value="${no}"></div>
+    <div class="f"><label for="a-name">اللقب أو الاسم</label><input id="a-name" type="text" maxlength="40" value="${e ? esc(a.name) : ''}" placeholder="اختياري"></div></div>
+    <p class="err" id="a-no-err"></p>
+    <div class="f"><span class="lb">الجنس</span><div class="seg">${radio('a-sex', 'u', 'غير محدد', !e || a.sex === 'u')}${radio('a-sex', 'f', 'أنثى', e && a.sex === 'f')}${radio('a-sex', 'm', 'ذكر', e && a.sex === 'm')}</div></div>
+    <div class="row2"><div class="f"><label for="a-breed">السلالة</label><select id="a-breed">${breedOptions(e ? a.breed : '')}</select></div>
+    <div class="f"><label for="a-color">اللون</label><input id="a-color" type="text" maxlength="30" list="colors" value="${e ? esc(a.color) : ''}" placeholder="مثلاً: أبيض"></div></div>
+    <datalist id="colors">${['أبيض', 'أسود', 'بني', 'أحمر', 'أبيض برأس بني', 'أسود برأس أبيض', 'أشقر', 'مبقّع'].map(c => `<option value="${c}"></option>`).join('')}</datalist>
+    <div class="f"><span class="lb">تاريخ الميلاد</span><div class="seg">${radio('a-bm', 'k', 'معروف', bm === 'k')}${radio('a-bm', 'a', 'تقريبي', bm === 'a')}${radio('a-bm', 'u', 'غير معروف', bm === 'u')}</div></div>
+    <div class="f" id="a-bk"${bm === 'k' ? '' : ' hidden'}><label for="a-birth">التاريخ</label><input id="a-birth" type="date" max="${today()}" value="${e && a.birth && !a.birthApprox ? a.birth : ''}"></div>
+    <div class="row2" id="a-ba"${bm === 'a' ? '' : ' hidden'}><div class="f"><label for="a-ay">العمر بالسنوات</label><input id="a-ay" type="number" inputmode="numeric" min="0" max="20" value="${ay}"></div><div class="f"><label for="a-am">وشهور</label><input id="a-am" type="number" inputmode="numeric" min="0" max="11" value="${am}"></div></div>
+    <p class="err" id="a-birth-err"></p>
+    <div class="row2"><div class="f"><label for="a-mother">الأم</label><select id="a-mother"><option value="">غير مسجلة</option>${others.filter(x => x.sex === 'f').map(x => opt(x, e ? a.mother : '')).join('')}</select></div>
+    <div class="f"><label for="a-father">الأب</label><select id="a-father"><option value="">غير مسجل</option>${others.filter(x => x.sex === 'm').map(x => opt(x, e ? a.father : '')).join('')}</select></div></div>
+    <div class="f"><label for="a-off">رقم الوزارة (إذا مرقّم رسمياً)</label><input id="a-off" type="text" inputmode="numeric" maxlength="20" value="${e ? esc(a.official) : ''}" placeholder="اختياري"></div>
+    <div class="f"><label for="a-notes">ملاحظات</label><textarea id="a-notes" maxlength="500" placeholder="اختياري">${e ? esc(a.notes) : ''}</textarea></div>
+    ${e ? '<div class="actions"><button class="btn btn-gold" type="submit">حفظ التعديل</button><button class="btn" type="button" data-act="save-next">حفظ والتالي</button></div>' : '<button class="btn btn-gold btn-block" type="submit">إضافة الراس</button>'}
+  </form>`;
+}
+function vaxFormHTML(o){
+  const vx = S.prefs.vaccines, sel = o.vaccine || '';
+  return `<form id="vaxForm" data-mode="${o.mode}" data-aid="${esc(o.aid || '')}" novalidate>
+    <div class="f"><label for="v-name">التطعيم</label><select id="v-name">${vx.map(v => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(v)}</option>`).join('')}${sel && !vx.includes(sel) ? `<option value="${esc(sel)}" selected>${esc(sel)}</option>` : ''}<option value="__other">تطعيم ثاني…</option></select></div>
+    <div class="f" id="v-other-box" hidden><label for="v-other">اسم التطعيم</label><input id="v-other" type="text" maxlength="40"></div>
+    <div class="row2"><div class="f"><label for="v-date">تاريخ التطعيم</label><input id="v-date" type="date" max="${today()}" value="${today()}"></div>
+    <div class="f"><label for="v-next">الجرعة الجاية</label><input id="v-next" type="date" min="${addDays(today(), 1)}"></div></div>
+    <div class="quick" role="group" aria-label="تحديد سريع لموعد الجرعة الجاية">${[['3', 'بعد 3 شهور'], ['6', 'بعد 6 شهور'], ['12', 'بعد سنة'], ['0', 'بدون موعد']].map(([m, l]) => `<button type="button" class="btn btn-sm" data-next="${m}">${l}</button>`).join('')}</div>
+    <p class="hint" style="margin-top:8px">حدد موعد الجرعة الجاية حسب كلام البيطري، والموقع يذكّرك فيه.</p>
+    ${o.mode === 'bulk' ? targetHTML(o) : ''}
+    <div class="f" style="margin-top:14px"><label for="v-note">ملاحظة</label><input id="v-note" type="text" maxlength="120" placeholder="اختياري: اسم اللقاح التجاري، البيطري"></div>
+    <p class="err" id="v-err"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="v-go">${o.mode === 'bulk' ? 'تسجيل التطعيم' : 'حفظ التطعيم'}</button>
+  </form>`;
+}
+function targetHTML(o){
+  const act = active().sort(cmpNo), pre = o.ids ? new Set(o.ids) : null, mode = pre ? 'c' : 'all';
+  return `<div class="f" style="margin-top:14px"><span class="lb">لمين؟</span><div class="seg">${radio('v-t', 'all', 'كل الحلال', mode === 'all')}${radio('v-t', 'f', 'الإناث')}${radio('v-t', 'm', 'الذكور')}${radio('v-t', 'c', 'تحديد', mode === 'c')}</div></div>
+  <div id="v-pickbox"${mode === 'c' ? '' : ' hidden'}>${pickBlock('v-pick', act, pre)}</div>
+  <p class="sum" id="v-count" style="margin-top:10px"></p>`;
+}
+function pickBlock(id, list, pre){
+  return `<div class="range"><div class="f"><label for="${id}-from">من رقم</label><input id="${id}-from" type="number" inputmode="numeric" min="1"></div><div class="f"><label for="${id}-to">إلى رقم</label><input id="${id}-to" type="number" inputmode="numeric" min="1"></div><button type="button" class="btn btn-sm" style="min-height:48px" data-act="pick-range" data-for="${id}">حدّد</button></div>
+  <div class="bar" style="margin:0 0 8px"><span class="sum" id="${id}-sel"></span><span style="display:flex;gap:6px"><button type="button" class="btn btn-sm" data-pick="all" data-for="${id}">الكل</button><button type="button" class="btn btn-sm" data-pick="none" data-for="${id}">إلغاء</button></span></div>
+  <div class="pick" id="${id}">${list.map(a => `<label><input type="checkbox" id="pk-${id}-${esc(a.id)}" value="${esc(a.id)}" data-no="${a.no}"${pre && pre.has(a.id) ? ' checked' : ''}><span>${pad(a.no)}</span></label>`).join('')}</div>`;
+}
+const picked = id => [...document.querySelectorAll('#' + id + ' input:checked')].map(i => i.value);
+function pickCount(id){ const el = $('#' + id + '-sel'); if (el) el.textContent = `محدد ${picked(id).length}`; if (id === 'v-pick') updateTargetCount(); }
+function pregFormHTML(a){
+  const p = pregOf(a), kind = p && p.state === 'preg' ? 'scan' : 'mate', d = today();
+  const rams = active().filter(x => x.sex === 'm' && matureEnough(x)).sort(cmpNo);
+  const due0 = kind === 'mate' ? addDays(d, GEST) : (p && p.due ? p.due : '');
+  return `<form id="pregForm" data-id="${esc(a.id)}" novalidate>
+    <div class="f"><span class="lb">النوع</span><div class="seg">${radio('pg-k', 'mate', 'تلقيح', kind === 'mate')}${radio('pg-k', 'scan', 'فحص سونار', kind === 'scan')}</div></div>
+    <div class="f"><label for="pg-date">التاريخ</label><input id="pg-date" type="date" max="${d}" value="${d}"></div>
+    <div class="f" id="pg-rambox"${kind === 'mate' ? '' : ' hidden'}><label for="pg-ram">الفحل</label><select id="pg-ram"><option value="">غير محدد</option>${rams.map(x => `<option value="${esc(x.id)}">${esc(labelOf(x))}</option>`).join('')}</select></div>
+    <div class="f" id="pg-resbox"${kind === 'scan' ? '' : ' hidden'}><span class="lb">النتيجة</span><div class="seg">${radio('pg-r', 'yes', 'عشار', true)}${radio('pg-r', 'no', 'فاضية')}</div></div>
+    <div class="f" id="pg-duebox"><label for="pg-due">الولادة المتوقعة</label><input id="pg-due" type="date" value="${due0}"><p class="hint" id="pg-hint">${kind === 'mate' ? 'تنحسب بعد 150 يوم من التلقيح تقريباً، وتقدر تعدلها.' : 'اختياري: الموعد اللي قاله البيطري.'}</p></div>
+    <div class="f"><label for="pg-note">ملاحظة</label><input id="pg-note" type="text" maxlength="120" placeholder="اختياري"></div>
+    <p class="err" id="pg-err"></p>
+    <button class="btn btn-gold btn-block" type="submit">حفظ</button>
+  </form>`;
+}
+const matureEnough = a => { const m = ageMonths(a.birth); return m == null || m >= 6; };
+function mateFormHTML(){
+  const ewes = active().filter(x => x.sex === 'f' && matureEnough(x)).sort(cmpNo), rams = active().filter(x => x.sex === 'm' && matureEnough(x)).sort(cmpNo), d = today();
+  return `<form id="mateForm" novalidate>
+    <p class="hint" style="margin:0 0 14px">لما ينطلق الفحل مع مجموعة نعاج، سجّلها هنا مرة وحدة. الولادة المتوقعة تنحسب بعد 150 يوم تقريباً.</p>
+    <div class="row2"><div class="f"><label for="mt-date">تاريخ التلقيح</label><input id="mt-date" type="date" max="${d}" value="${d}"></div>
+    <div class="f"><label for="mt-ram">الفحل</label><select id="mt-ram"><option value="">غير محدد</option>${rams.map(x => `<option value="${esc(x.id)}">${esc(labelOf(x))}</option>`).join('')}</select></div></div>
+    <p class="lb" style="margin:0 0 8px;font-size:14px;color:var(--ink-2)">النعاج</p>
+    ${pickBlock('mt-pick', ewes, null)}
+    <div class="f" style="margin-top:14px"><label for="mt-note">ملاحظة</label><input id="mt-note" type="text" maxlength="120" placeholder="اختياري"></div>
+    <p class="err" id="mt-err"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="mt-go">تسجيل التلقيح</button>
+  </form>`;
+}
+function bulkEditHTML(){
+  return `<form id="beForm" novalidate>
+    <p class="hint" style="margin:0 0 14px">حدد الأرقام، وغيّر اللي تبيه بس. اللي تخليه «بدون تغيير» ما ينمس.</p>
+    ${pickBlock('be-pick', active().sort(cmpNo), null)}
+    <div class="f" style="margin-top:14px"><span class="lb">الجنس</span><div class="seg">${radio('be-sex', 'keep', 'بدون تغيير', true)}${radio('be-sex', 'f', 'أنثى')}${radio('be-sex', 'm', 'ذكر')}${radio('be-sex', 'u', 'غير محدد')}</div></div>
+    <div class="f"><label for="be-breed">السلالة</label><select id="be-breed"><option value="__keep">بدون تغيير</option>${breedOptions('')}</select></div>
+    <div class="f"><span class="lb">العمر</span><div class="seg">${radio('be-age', 'keep', 'بدون تغيير', true)}${radio('be-age', 'a', 'تقريبي')}${radio('be-age', 'u', 'غير معروف')}</div></div>
+    <div class="row2" id="be-agebox" hidden><div class="f"><label for="be-ay">سنوات</label><input id="be-ay" type="number" inputmode="numeric" min="0" max="20" value="1"></div><div class="f"><label for="be-am">شهور</label><input id="be-am" type="number" inputmode="numeric" min="0" max="11" value="0"></div></div>
+    <div class="f"><label for="be-color">اللون</label><input id="be-color" type="text" maxlength="30" list="colors-be" placeholder="خلّه فاضي إذا ما تبي تغيّره"></div>
+    <datalist id="colors-be">${['أبيض', 'أسود', 'بني', 'أحمر', 'أبيض برأس بني', 'أسود برأس أبيض', 'أشقر', 'مبقّع'].map(c => `<option value="${c}"></option>`).join('')}</datalist>
+    <p class="err" id="be-err"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="be-go">تطبيق التعديل</button>
+  </form>`;
+}
+function targetIds(){
+  const m = val('v-t'), act = active();
+  if (m === 'f') return act.filter(a => a.sex === 'f').map(a => a.id);
+  if (m === 'm') return act.filter(a => a.sex === 'm').map(a => a.id);
+  if (m === 'c') return [...document.querySelectorAll('#v-pick input:checked')].map(i => i.value);
+  return act.map(a => a.id);
+}
+function updateTargetCount(){
+  const el = $('#v-count'); if (!el) return;
+  el.textContent = `بيتسجل لـ ${targetIds().length} راس`;
+  const s = $('#v-pick-sel'); if (s) s.textContent = `محدد ${picked('v-pick').length}`;
+}
+function evFormHTML(type){
+  const d = today();
+  const dateF = `<div class="f"><label for="e-date">التاريخ</label><input id="e-date" type="date" max="${d}" value="${d}"></div>`;
+  const end = label => `<p class="err" id="e-err"></p><button class="btn btn-gold btn-block" type="submit">${label}</button></form>`;
+  if (type === 'treat') return `<form id="evForm" data-type="treat" novalidate><div class="f"><label for="e-title">العلاج أو الدواء</label><input id="e-title" type="text" maxlength="60" placeholder="مثلاً: مضاد حيوي، علاج عرج"></div>${dateF}<div class="f"><label for="e-note">ملاحظة</label><input id="e-note" type="text" maxlength="120" placeholder="اختياري: الجرعة، المدة، البيطري"></div>${end('حفظ العلاج')}`;
+  if (type === 'weight') return `<form id="evForm" data-type="weight" novalidate><div class="row2"><div class="f"><label for="e-kg">الوزن (كجم)</label><input id="e-kg" type="number" inputmode="decimal" min="0.5" max="300" step="0.1" placeholder="مثلاً 42.5"></div>${dateF}</div>${end('حفظ الوزن')}`;
+  return `<form id="evForm" data-type="note" novalidate><div class="f"><label for="e-text">الملاحظة</label><textarea id="e-text" maxlength="500" placeholder="مثلاً: فيها عرج خفيف في الرجل اليمنى"></textarea></div>${dateF}${end('حفظ الملاحظة')}`;
+}
+function lambsHTML(n, n0){
+  let h = '';
+  for (let i = 0; i < n; i++) h += `<div class="lamb"><div class="lamb-h">${n > 1 ? 'المولود ' + (i + 1) : 'المولود'}</div>
+    <div class="f"><span class="lb">الجنس</span><div class="seg">${radio('bi-sex' + i, 'f', 'أنثى', true)}${radio('bi-sex' + i, 'm', 'ذكر')}</div></div>
+    <div class="row2"><div class="f"><label for="bi-no${i}">الرقم</label><input id="bi-no${i}" type="number" inputmode="numeric" min="1" value="${n0 + i}"></div><div class="f"><label for="bi-name${i}">اللقب</label><input id="bi-name${i}" type="text" maxlength="40" placeholder="اختياري"></div></div></div>`;
+  return h;
+}
+function birthFormHTML(mom){
+  const males = active().filter(x => x.sex === 'm').sort(cmpNo);
+  const pg = pregOf(mom), ramId = pg && pg.state === 'preg' ? pg.ram : '';
+  return `<form id="birthForm" data-mom="${esc(mom.id)}" novalidate>
+    <p class="hint" style="margin:0 0 14px">الأم: ${esc(labelOf(mom))}. المواليد ياخذون أرقام جديدة وينربطون بأمهم.</p>
+    <div class="f"><label for="bi-date">تاريخ الولادة</label><input id="bi-date" type="date" max="${today()}" value="${today()}"></div>
+    <div class="f"><span class="lb">العدد</span><div class="seg">${radio('bi-n', '1', 'واحد', true)}${radio('bi-n', '2', 'توأم')}${radio('bi-n', '3', 'ثلاثة')}</div></div>
+    <div id="bi-lambs">${lambsHTML(1, nextNo())}</div>
+    <div class="f"><label for="bi-father">الأب</label><select id="bi-father"><option value="">غير مسجل</option>${males.map(x => `<option value="${esc(x.id)}"${x.id === ramId ? ' selected' : ''}>${esc(labelOf(x))}</option>`).join('')}</select></div>
+    <p class="err" id="bi-err"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="bi-go">إضافة المواليد</button>
+  </form>`;
+}
+function statusFormHTML(a){
+  const s = a.status || 'active';
+  return `<form id="statusForm" data-id="${esc(a.id)}" novalidate>
+    <div class="f"><span class="lb">الحالة</span><div class="seg">${radio('st-s', 'active', 'في الحلال', s === 'active')}${radio('st-s', 'sold', 'مباع', s === 'sold')}${radio('st-s', 'dead', 'نافق', s === 'dead')}${radio('st-s', 'slaughtered', 'مذبوح', s === 'slaughtered')}</div></div>
+    <div id="st-more"${s === 'active' ? ' hidden' : ''}>
+      <div class="row2"><div class="f"><label for="st-date">التاريخ</label><input id="st-date" type="date" max="${today()}" value="${okDate(a.statusDate) || today()}"></div>
+      <div class="f" id="st-pricebox"${s === 'sold' ? '' : ' hidden'}><label for="st-price">سعر البيع (ريال)</label><input id="st-price" type="number" inputmode="decimal" min="0" step="1" value="${a.price != null ? esc(a.price) : ''}" placeholder="اختياري"></div></div>
+      <div class="f"><label for="st-note">ملاحظة</label><input id="st-note" type="text" maxlength="120" value="${esc(a.statusNote || '')}" placeholder="اختياري: لمين انباع، السبب"></div>
+    </div>
+    <p class="hint" style="margin:0 0 12px">الراس يطلع من عدد الحلال، وسجله يبقى محفوظ.</p>
+    <p class="err" id="st-err"></p>
+    <button class="btn btn-gold btn-block" type="submit">حفظ الحالة</button>
+  </form>`;
+}
+function labelsFormHTML(){
+  const act = active().sort(cmpNo);
+  const lo = act.length ? act[0].no : 1, hi = act.length ? act[act.length - 1].no : 1;
+  return `<form id="labelsForm" novalidate>
+    <p class="hint" style="margin:0 0 14px">كل ملصق فيه رقم الراس ورمز QR يفتح ملفه. اطبعه على ورق ملصقات A4، أو أرسل الملف لمحل طباعة.</p>
+    <div class="row2"><div class="f"><label for="l-from">من الرقم</label><input id="l-from" type="number" inputmode="numeric" min="1" value="${lo}"></div><div class="f"><label for="l-to">إلى الرقم</label><input id="l-to" type="number" inputmode="numeric" min="1" value="${hi}"></div></div>
+    <div class="f"><span class="lb">حجم الملصق</span><div class="seg">${radio('l-size', '24', 'صغير: 24 بالصفحة', true)}${radio('l-size', '12', 'كبير: 12 بالصفحة')}</div></div>
+    <p class="sum" id="l-sum" style="margin-bottom:12px"></p>
+    <p class="err" id="l-err"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="l-go">تحميل ملف PDF</button>
+  </form>`;
+}
+function labelsSum(){
+  const el = $('#l-sum'); if (!el) return;
+  const a = int($('#l-from').value), b = int($('#l-to').value), per = +val('l-size') || 24;
+  const n = active().filter(x => x.no >= a && x.no <= b).length;
+  el.textContent = n ? `بيطلع ${n} ملصق في ${unit(Math.ceil(n / per), 'صفحة', 'صفحتين', 'صفحات', 'صفحة')}` : 'ما فيه رؤوس في الحلال بهالأرقام.';
+}
+function prefsHTML(){
+  const p = S.prefs;
+  return `<form id="prefsForm" novalidate>
+    <div class="f"><label for="p-name">اسم الحلال</label><input id="p-name" type="text" maxlength="40" value="${esc(p.herdName)}"></div>
+    <div class="f"><span class="lb">التقويم في عرض التواريخ</span><div class="seg">${radio('p-cal', 'g', 'ميلادي', p.cal !== 'h')}${radio('p-cal', 'h', 'هجري', p.cal === 'h')}</div></div>
+    <div class="f"><span class="lb">نبّهني بـ«تطعيم قريب» قبل الموعد بـ</span><div class="seg">${[7, 14, 30].map(d => radio('p-win', String(d), dayWord(d), +p.window === d)).join('')}</div></div>
+    <div class="f"><label for="p-vax">قائمة التطعيمات (كل تطعيم في سطر)</label><textarea id="p-vax" rows="7">${esc(p.vaccines.join('\n'))}</textarea></div>
+    <div class="f"><label for="p-breeds">السلالات (كل سلالة في سطر)</label><textarea id="p-breeds" rows="5">${esc(p.breeds.join('\n'))}</textarea></div>
+    <p class="err" id="p-err"></p>
+    <button class="btn btn-gold btn-block" type="submit">حفظ الإعدادات</button>
+  </form>`;
+}
+function backupHTML(){
+  return `<div style="display:grid;gap:10px">
+    <p class="hint">احفظ نسخة من كل البيانات في ملف عندك. تقدر ترجعها هنا لو احتجت، والاسترجاع يضيف الناقص بس وما يمسح شي.</p>
+    <button class="btn btn-gold" type="button" data-act="export-json">تحميل نسخة احتياطية</button>
+    ${S.canWrite ? '<label class="btn" for="imp-file">استرجاع من ملف</label><input id="imp-file" type="file" accept=".json,application/json" hidden>' : ''}
+    <p class="sum" id="imp-sum"></p><p class="err" id="imp-err"></p><div id="imp-go"></div>
+  </div>`;
+}
+function campsHTML(){
+  const cs = [...S.camps.values()].sort(byDateDesc);
+  if (!cs.length) return '<p class="hint">ما فيه سجلات جماعية.</p>';
+  return `<div class="panel">${cs.map(c => {
+    const n = Array.isArray(c.animals) ? c.animals.length : 0, mate = c.type === 'mate';
+    const title = mate ? 'تلقيح جماعي' + (animalLabel(c.ram) ? ' من ' + animalLabel(c.ram) : '') : 'تطعيم: ' + c.vaccine;
+    const sub = mate ? 'الولادة المتوقعة ' + fmtDate(okDate(c.due) || addDays(c.date, GEST)) : (c.next ? 'الجرعة الجاية ' + fmtDate(c.next) : '');
+    return `<div class="rem"><div style="min-width:0"><b>${esc(title)}</b><div class="tl-s">${esc(fmtDate(c.date))} · ${n} راس${sub ? ' · ' + esc(sub) : ''}</div></div>${S.canWrite ? `<button class="x" type="button" data-act="delcamp" data-id="${esc(c.id)}" aria-label="حذف السجل الجماعي">${svg('trash', 18)}</button>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+
+/* sheet + toast */
+function openSheet(title, html){
+  if (S.confirmRes) { const r = S.confirmRes; S.confirmRes = null; r(false); }
+  const w = $('#sheet');
+  w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1"><div class="sheet-h"><h3 id="sh-t">${esc(title)}</h3><button class="icon-btn" type="button" data-act="close" aria-label="إغلاق">${svg('close', 18)}</button></div>${html}</div>`;
+  w.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const s = w.querySelector('.sheet'); if (s) s.focus({preventScroll:true});
+}
+function closeSheet(){
+  const w = $('#sheet');
+  if (!w.hidden) { w.hidden = true; w.innerHTML = ''; document.body.style.overflow = ''; }
+  if (S.confirmRes) { const r = S.confirmRes; S.confirmRes = null; r(false); }
+}
+function confirmSheet(title, text, ok){
+  return new Promise(res => {
+    openSheet(title, `<p style="margin:0 0 18px">${esc(text)}</p><div class="actions"><button class="btn" type="button" data-act="cf-no">إلغاء</button><button class="btn btn-danger" type="button" data-act="cf-yes">${esc(ok)}</button></div>`);
+    S.confirmRes = res;
+  });
+}
+let tt = 0;
+function toast(msg, bad, ms){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (bad ? ' bad' : '');
+  clearTimeout(tt);
+  if (ms !== 0) tt = setTimeout(() => { el.className = 'toast' + (bad ? ' bad' : ''); }, ms || 3200);
+}
+async function saveFile(name, data){
+  if (!S.dl) {
+    try {
+      const type = /\.csv$/i.test(name) ? 'text/csv;charset=utf-8' : /\.json$/i.test(name) ? 'application/json' : 'application/octet-stream';
+      const blob = data instanceof Blob ? data : new Blob([data], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('بدأ تحميل الملف');
+      return true;
+    } catch (e) { toast('ما قدرنا نحمّل الملف هنا.', true); return false; }
+  }
+  try {
+    const r = await S.dl.save({filename:name, data});
+    if (r && r.status === 'saved') toast('انحفظ الملف');
+    return true;
+  } catch (e) {
+    const c = e && e.code;
+    if (c === 'declined') return false;
+    if (c === 'rate_limited') { toast('فيه تحميل ينتظر موافقتك. حاول بعد شوي.', true); return false; }
+    toast('ما قدرنا نحمّل الملف هنا.', true);
+    return false;
+  }
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast('انتسخ الرابط'); }
+  catch (e) {
+    openSheet('رابط الراس', `<div class="f"><label for="cp">انسخ الرابط</label><input id="cp" type="text" readonly value="${esc(t)}" dir="ltr"></div>`);
+    setTimeout(() => { const i = $('#cp'); if (i) i.select(); }, 60);
+  }
+}
+
+/* ---------- submits ---------- */
+async function submitBatch(){
+  const err = $('#b-err'); err.textContent = '';
+  const count = int($('#b-count').value), start = int($('#b-start').value);
+  if (!(count >= 1 && count <= 500)) { err.textContent = 'اكتب عدد من 1 إلى 500.'; return; }
+  if (!(start >= 1 && start + count - 1 <= 99999)) { err.textContent = 'رقم البداية لازم يكون 1 أو أكثر.'; return; }
+  const taken = [];
+  for (let n = start; n < start + count; n++) if (byNo(n)) taken.push(pad(n));
+  if (taken.length) { err.textContent = `الأرقام ${taken.slice(0, 6).join('، ')}${taken.length > 6 ? ' وغيرها' : ''} مستخدمة. خلّ البداية من ${pad(nextNo())}.`; return; }
+  let birth = null, approx = false;
+  if (val('b-age') === 'a') {
+    const y = int($('#b-ay').value) || 0, m = int($('#b-am').value) || 0;
+    if (y < 0 || y > 20 || m < 0 || m > 11 || (y === 0 && m === 0)) { err.textContent = 'اكتب عمر تقريبي صحيح بالسنوات والشهور.'; return; }
+    birth = addMonths(today(), -(y * 12 + m)); approx = true;
+  }
+  const sex = ['f','m'].includes(val('b-sex')) ? val('b-sex') : 'u', breed = $('#b-breed').value, createdAt = nowISO();
+  const btn = $('#b-go'); btn.disabled = true;
+  const nums = Array.from({length:count}, (_, i) => start + i);
+  let done = 0, failed = 0, lastErr = null;
+  closeSheet();
+  toast(`جاري إضافة ${count} راس…`, false, 0);
+  await pool(nums, 3, async n => {
+    const ref = S.db.collection('animals').doc();
+    try { await write(() => ref.set(newAnimal({no:n, sex, breed, birth, birthApprox:approx, createdAt}))); done++; }
+    catch (e) { failed++; lastErr = e; }
+    if ((done + failed) % 5 === 0 || done + failed === count) toast(`جاري الإضافة ${done + failed} من ${count}…`, false, 0);
+  });
+  if (btn.isConnected) btn.disabled = false;
+  if (failed) toast(`انضاف ${done} وما انحفظ ${failed}. ${errMsg(lastErr)}`, true, 6000);
+  else toast(`انضاف ${done} راس، من ${pad(start)} إلى ${pad(start + count - 1)}`);
+  if (S.view !== 'herd') go('herd');
+}
+async function submitAnimal(form, next){
+  if (!form) return;
+  const id = form.dataset.id, ex = id ? S.animals.get(id) : null;
+  const ne = $('#a-no-err'), be = $('#a-birth-err');
+  ne.textContent = ''; be.textContent = '';
+  const no = int($('#a-no').value);
+  if (!(no >= 1 && no <= 99999)) { ne.textContent = 'اكتب رقم صحيح للراس.'; return; }
+  const dup = byNo(no);
+  if (dup && dup.id !== id) { ne.textContent = `الرقم ${pad(no)} مستخدم${dup.name ? ' (' + dup.name + ')' : ''}. الرقم المتاح: ${pad(nextNo())}.`; return; }
+  const bm = val('a-bm');
+  let birth = null, approx = false;
+  if (bm === 'k') {
+    birth = $('#a-birth').value || null;
+    if (!birth) { be.textContent = 'اختر تاريخ الميلاد، أو اختر «تقريبي» أو «غير معروف».'; return; }
+    if (birth > today()) { be.textContent = 'تاريخ الميلاد ما يكون بعد اليوم.'; return; }
+  } else if (bm === 'a') {
+    const y = int($('#a-ay').value) || 0, m = int($('#a-am').value) || 0;
+    if (y < 0 || y > 20 || m < 0 || m > 11 || (y === 0 && m === 0)) { be.textContent = 'اكتب العمر التقريبي بالسنوات والشهور.'; return; }
+    const months = y * 12 + m;
+    birth = (ex && ex.birthApprox && ex.birth && ageMonths(ex.birth) === months) ? ex.birth : addMonths(today(), -months);
+    approx = true;
+  }
+  const f = {
+    no, name:$('#a-name').value.trim(), sex:['f','m'].includes(val('a-sex')) ? val('a-sex') : 'u', breed:$('#a-breed').value,
+    color:$('#a-color').value.trim(), birth, birthApprox:approx, mother:$('#a-mother').value, father:$('#a-father').value,
+    official:digits($('#a-off').value.trim()), notes:$('#a-notes').value.trim(), updatedAt:nowISO()
+  };
+  const btns = form.querySelectorAll('button'); btns.forEach(b => { b.disabled = true; });
+  try {
+    if (ex) {
+      await serial('animals/' + id, () => write(() => S.db.doc('animals/' + id).update(f)));
+      const nx = next ? active().sort(cmpNo).find(x => x.no > no) : null;
+      if (nx) { openSheet('تعديل الراس ' + pad(nx.no), animalFormHTML(nx)); toast(`انحفظ ${pad(no)}. هذا ${pad(nx.no)}`); }
+      else { closeSheet(); toast(next ? 'انحفظ، وهذا آخر راس' : 'انحفظ التعديل'); }
+    } else {
+      const ref = S.db.collection('animals').doc();
+      await write(() => ref.set(newAnimal(f)));
+      closeSheet(); toast(`انضاف الراس ${pad(no)}`);
+      go('s' + pad(no));
+    }
+  } catch (e) { btns.forEach(b => { b.disabled = false; }); toast(errMsg(e), true); }
+}
+async function submitPreg(form){
+  const id = form.dataset.id, err = $('#pg-err'); err.textContent = '';
+  const kind = val('pg-k') === 'scan' ? 'scan' : 'mate', date = $('#pg-date').value;
+  if (!date || date > today()) { err.textContent = 'اختر تاريخ اليوم أو قبله.'; return; }
+  const result = kind === 'scan' && val('pg-r') === 'no' ? 'no' : 'yes';
+  let due = result === 'yes' ? ($('#pg-due').value || null) : null;
+  if (kind === 'mate' && !due) due = addDays(date, GEST);
+  if (due && due <= date) { err.textContent = 'موعد الولادة المتوقع لازم يكون بعد التاريخ.'; return; }
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+  try {
+    await addEvent(id, {type:'preg', kind, date, ram:kind === 'mate' ? $('#pg-ram').value : '', result, due, note:$('#pg-note').value.trim()});
+    closeSheet();
+    toast(kind === 'mate' ? `انسجّل التلقيح، والولادة المتوقعة ${fmtDate(due)}` : result === 'no' ? 'انسجّلت فاضية' : 'انسجّلت عشار');
+  } catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+async function submitMate(){
+  const err = $('#mt-err'); err.textContent = '';
+  const date = $('#mt-date').value;
+  if (!date || date > today()) { err.textContent = 'اختر تاريخ اليوم أو قبله.'; return; }
+  const ids = picked('mt-pick');
+  if (!ids.length) { err.textContent = 'اختر نعجة وحدة على الأقل.'; return; }
+  const due = addDays(date, GEST), btn = $('#mt-go'); btn.disabled = true;
+  try {
+    const ref = S.db.collection('campaigns').doc();
+    await write(() => ref.set({type:'mate', date, ram:$('#mt-ram').value, due, note:$('#mt-note').value.trim(), animals:ids, createdAt:nowISO()}));
+    closeSheet();
+    toast(`انسجّل تلقيح ${unit(ids.length, 'نعجة وحدة', 'نعجتين', 'نعاج', 'نعجة')}، والولادة المتوقعة حوالي ${fmtDate(due)}`);
+  } catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+async function submitBulkEdit(){
+  const err = $('#be-err'); err.textContent = '';
+  const ids = picked('be-pick');
+  if (!ids.length) { err.textContent = 'حدد راس واحد على الأقل.'; return; }
+  const f = {};
+  const sx = val('be-sex'); if (sx === 'f' || sx === 'm' || sx === 'u') f.sex = sx;
+  const br = $('#be-breed').value; if (br !== '__keep') f.breed = br;
+  const ag = val('be-age');
+  if (ag === 'u') { f.birth = null; f.birthApprox = false; }
+  else if (ag === 'a') {
+    const y = int($('#be-ay').value) || 0, m = int($('#be-am').value) || 0;
+    if (y < 0 || y > 20 || m < 0 || m > 11 || (y === 0 && m === 0)) { err.textContent = 'اكتب العمر التقريبي بالسنوات والشهور.'; return; }
+    f.birth = addMonths(today(), -(y * 12 + m)); f.birthApprox = true;
+  }
+  const color = $('#be-color').value.trim(); if (color) f.color = color;
+  if (!Object.keys(f).length) { err.textContent = 'ما اخترت أي تعديل.'; return; }
+  f.updatedAt = nowISO();
+  const btn = $('#be-go'); btn.disabled = true;
+  let done = 0, failed = 0, lastErr = null;
+  await pool(ids, 3, async id => {
+    try { await serial('animals/' + id, () => write(() => S.db.doc('animals/' + id).update(f))); done++; }
+    catch (e) { failed++; lastErr = e; }
+    btn.textContent = `جاري التعديل ${done + failed} من ${ids.length}…`;
+  });
+  closeSheet();
+  if (failed) toast(`انعدّل ${done} وما انحفظ ${failed}. ${errMsg(lastErr)}`, true, 6000);
+  else toast(`انعدّل ${done} راس`);
+}
+
+/* photos */
+function loadImage(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { res(im); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej({code:'decode'}); };
+    im.src = url;
+  });
+}
+function toJpeg(img, max, square){
+  const w0 = img.naturalWidth, h0 = img.naturalHeight;
+  let sx = 0, sy = 0, sw = w0, sh = h0;
+  if (square) { const s = Math.min(w0, h0); sx = (w0 - s) / 2; sy = (h0 - s) / 2; sw = sh = s; }
+  const k = Math.min(1, max / Math.max(sw, sh));
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(sw * k)); cv.height = Math.max(1, Math.round(sh * k));
+  cv.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  return new Promise((res, rej) => cv.toBlob(b => (b ? res(b) : rej({code:'decode'})), 'image/jpeg', square ? 0.8 : 0.85));
+}
+function photoErr(e){
+  const c = e && e.code;
+  if (c === 'decode') return 'ما قدرنا نقرأ الصورة. جرّب صورة ثانية بصيغة JPG.';
+  if (c === 'too_large') return 'الصورة كبيرة. جرّب صورة أصغر.';
+  if (c === 'quota_or_state') return 'مساحة الصور امتلأت.';
+  if (c === 'rate_limited') return 'طلبات كثيرة. حاول بعد شوي.';
+  if (c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed') return 'رفع الصور غير متاح هنا.';
+  if (c === 'invalid_argument') return errMsg(e);
+  return 'ما انرفعت الصورة. تأكد من النت وحاول مرة ثانية.';
+}
+async function uploadPhoto(file){
+  const a = S.animals.get(S.aid);
+  if (!a || !file) return;
+  if (!S.assets) { toast('رفع الصور لصاحب الصفحة والمحررين.', true); return; }
+  const lab = $('#ph-label'); if (lab) lab.textContent = 'جاري رفع الصورة…';
+  try {
+    const img = await loadImage(file);
+    const full = await toJpeg(img, 1280, false), thumb = await toJpeg(img, 240, true);
+    const u1 = await S.assets.upload(full, {type:'image/jpeg'});
+    const u2 = await S.assets.upload(thumb, {type:'image/jpeg'});
+    const old = a.photo;
+    await serial('animals/' + a.id, () => write(() => S.db.doc('animals/' + a.id).update({photo:{id:u1.id, thumb:u2.id}, updatedAt:nowISO()})));
+    toast('انحفظت الصورة');
+    if (old) for (const x of new Set([old.id, old.thumb])) S.assets.delete(x).catch(() => {});
+  } catch (e) {
+    const l = $('#ph-label'); if (l) l.textContent = a.photo ? 'تغيير الصورة' : 'إضافة صورة للراس';
+    toast(photoErr(e), true);
+  }
+}
+async function delPhotoFlow(){
+  const a = S.animals.get(S.aid);
+  if (!a || !a.photo) return;
+  const ok = await confirmSheet('حذف الصورة', 'بتنحذف صورة الراس ' + pad(a.no) + ' نهائياً.', 'حذف');
+  if (!ok) return;
+  const old = a.photo;
+  try {
+    await serial('animals/' + a.id, () => write(() => S.db.doc('animals/' + a.id).update({photo:null, updatedAt:nowISO()})));
+    toast('انحذفت الصورة');
+    if (S.assets) for (const x of new Set([old.id, old.thumb])) S.assets.delete(x).catch(() => {});
+  } catch (e) { toast(errMsg(e), true); }
+}
+async function submitVax(form){
+  const err = $('#v-err'); err.textContent = '';
+  let name = $('#v-name').value;
+  if (name === '__other') { name = $('#v-other').value.trim(); if (!name) { err.textContent = 'اكتب اسم التطعيم.'; return; } }
+  const date = $('#v-date').value, next = $('#v-next').value || null;
+  if (!date) { err.textContent = 'اختر تاريخ التطعيم.'; return; }
+  if (date > today()) { err.textContent = 'تاريخ التطعيم ما يكون بعد اليوم. للموعد الجاي استخدم «الجرعة الجاية».'; return; }
+  if (next && next <= date) { err.textContent = 'موعد الجرعة الجاية لازم يكون بعد تاريخ التطعيم.'; return; }
+  const note = $('#v-note').value.trim();
+  const btn = $('#v-go'); btn.disabled = true;
+  try {
+    if (form.dataset.mode === 'bulk') {
+      const ids = targetIds();
+      if (!ids.length) { err.textContent = 'اختر راس واحد على الأقل.'; btn.disabled = false; return; }
+      const ref = S.db.collection('campaigns').doc();
+      await write(() => ref.set({vaccine:name, date, next, note, animals:ids, createdAt:nowISO()}));
+      closeSheet(); toast(`تسجّل «${name}» لـ ${ids.length} راس`);
+    } else {
+      await addEvent(form.dataset.aid, {type:'vax', vaccine:name, date, next, note});
+      closeSheet(); toast(`تسجّل تطعيم ${name}`);
+    }
+    if (!S.prefs.vaccines.includes(name)) savePrefs({...S.prefs, vaccines:[...S.prefs.vaccines, name]}).catch(() => {});
+  } catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+async function submitEv(form){
+  const type = form.dataset.type, err = $('#e-err'); err.textContent = '';
+  const date = $('#e-date').value;
+  if (!date || date > today()) { err.textContent = 'اختر تاريخ اليوم أو قبله.'; return; }
+  const ev = {type, date};
+  if (type === 'treat') {
+    const t = $('#e-title').value.trim();
+    if (!t) { err.textContent = 'اكتب اسم العلاج.'; return; }
+    ev.title = t; ev.note = $('#e-note').value.trim();
+  } else if (type === 'weight') {
+    const kg = parseFloat(num($('#e-kg').value));
+    if (!(kg >= 0.5 && kg <= 300)) { err.textContent = 'اكتب الوزن بالكيلو، مثلاً 42.5'; return; }
+    ev.kg = Math.round(kg * 10) / 10;
+  } else {
+    const t = $('#e-text').value.trim();
+    if (!t) { err.textContent = 'اكتب الملاحظة.'; return; }
+    ev.text = t;
+  }
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+  try { await addEvent(S.aid, ev); closeSheet(); toast({treat:'انحفظ العلاج', weight:'انحفظ الوزن', note:'انحفظت الملاحظة'}[type]); }
+  catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+async function submitBirth(form){
+  const mom = S.animals.get(form.dataset.mom), err = $('#bi-err'); err.textContent = '';
+  if (!mom) return;
+  const date = $('#bi-date').value;
+  if (!date || date > today()) { err.textContent = 'اختر تاريخ الولادة (اليوم أو قبله).'; return; }
+  if (mom.birth && !mom.birthApprox && date <= mom.birth) { err.textContent = 'تاريخ الولادة لازم يكون بعد ميلاد الأم.'; return; }
+  const n = +val('bi-n') || 1, lambs = [], seen = new Set();
+  for (let i = 0; i < n; i++) {
+    const no = int($('#bi-no' + i).value);
+    if (!(no >= 1 && no <= 99999)) { err.textContent = 'اكتب رقم لكل مولود.'; return; }
+    if (byNo(no) || seen.has(no)) { err.textContent = `الرقم ${pad(no)} مستخدم. الرقم المتاح: ${pad(nextNo())}.`; return; }
+    seen.add(no);
+    lambs.push({no, sex:val('bi-sex' + i) === 'm' ? 'm' : 'f', name:$('#bi-name' + i).value.trim()});
+  }
+  const father = $('#bi-father').value;
+  const btn = $('#bi-go'); btn.disabled = true;
+  try {
+    for (const l of lambs) {
+      const ref = S.db.collection('animals').doc();
+      await write(() => ref.set(newAnimal({...l, breed:mom.breed || '', birth:date, birthApprox:false, mother:mom.id, father})));
+    }
+    closeSheet();
+    const nums = lambs.map(l => pad(l.no)).join(' و');
+    toast(lambs.length === 1 ? `انضاف المولود ${nums} ومربوط بأمه` : lambs.length === 2 ? `انضاف التوأم: ${nums}` : `انضافوا الثلاثة: ${nums}`);
+  } catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+async function submitStatus(form){
+  const id = form.dataset.id, s = val('st-s'), err = $('#st-err'); err.textContent = '';
+  const f = {status:s, updatedAt:nowISO()};
+  if (s === 'active') { f.statusDate = null; f.statusNote = ''; f.price = null; }
+  else {
+    const d = $('#st-date').value;
+    if (!d || d > today()) { err.textContent = 'اختر التاريخ (اليوم أو قبله).'; return; }
+    f.statusDate = d; f.statusNote = $('#st-note').value.trim();
+    const p = $('#st-price').value;
+    f.price = (s === 'sold' && p !== '' && isFinite(parseFloat(num(p)))) ? Math.max(0, parseFloat(num(p))) : null;
+  }
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+  try {
+    await serial('animals/' + id, () => write(() => S.db.doc('animals/' + id).update(f)));
+    closeSheet(); toast(s === 'active' ? 'رجع للحلال' : 'انحفظت الحالة: ' + STATUS[s]);
+  } catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+async function submitLabels(){
+  const err = $('#l-err'); err.textContent = '';
+  const a = int($('#l-from').value), b = int($('#l-to').value);
+  if (!(a >= 1 && b >= a)) { err.textContent = 'اكتب نطاق أرقام صحيح.'; return; }
+  const list = active().filter(x => x.no >= a && x.no <= b).sort(cmpNo);
+  if (!list.length) { err.textContent = 'ما فيه رؤوس في الحلال بهالأرقام.'; return; }
+  if (typeof qrcode !== 'function') { err.textContent = 'مكتبة رمز QR ما تحمّلت. تأكد من النت وحاول مرة ثانية.'; return; }
+  const btn = $('#l-go'); btn.disabled = true; btn.textContent = 'جاري تجهيز الملف…';
+  try {
+    const blob = await labelsPDF(list, +val('l-size') || 24, (p, t) => { btn.textContent = `جاري تجهيز الصفحة ${p} من ${t}…`; });
+    btn.disabled = false; btn.textContent = 'تحميل ملف PDF';
+    await saveFile(`wasm-labels-${pad(list[0].no)}-${pad(list[list.length - 1].no)}.pdf`, blob);
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'تحميل ملف PDF';
+    err.textContent = (e && e.message === 'jspdf') ? 'مكتبة PDF ما تحمّلت. تأكد من النت وحاول مرة ثانية.' : 'ما قدرنا نجهز الملف. حاول مرة ثانية.';
+  }
+}
+async function submitPrefs(form){
+  const err = $('#p-err'); err.textContent = '';
+  const name = $('#p-name').value.trim();
+  if (!name) { err.textContent = 'اكتب اسم الحلال.'; return; }
+  const lines = s => [...new Set(s.split('\n').map(x => x.trim()).filter(Boolean))];
+  const vax = lines($('#p-vax').value).map(x => x.slice(0, 40));
+  if (!vax.length) { err.textContent = 'خلّ تطعيم واحد على الأقل في القائمة.'; return; }
+  const p = {herdName:name.slice(0, 40), cal:val('p-cal') === 'h' ? 'h' : 'g', window:+val('p-win') || 14, vaccines:vax, breeds:lines($('#p-breeds').value).map(x => x.slice(0, 30))};
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+  try { await savePrefs(p); closeSheet(); toast('انحفظت الإعدادات'); }
+  catch (e) { btn.disabled = false; toast(errMsg(e), true); }
+}
+
+/* ---------- export / import ---------- */
+const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function exportCSV(){
+  const rows = [['الرقم','اللقب','الجنس','السلالة','اللون','تاريخ الميلاد','الميلاد تقريبي','العمر','الأم','الأب','رقم الوزارة','الحالة','تاريخ الحالة','سعر البيع','آخر تطعيم','تاريخ آخر تطعيم','التذكير الجاي','الحمل','الولادة المتوقعة','عدد المواليد','آخر وزن (كجم)','ملاحظات']];
+  for (const a of all().sort(cmpNo)) {
+    const vr = vaxRecs(a).sort(byDateDesc)[0], rm = reminders(a)[0], pg = pregOf(a);
+    const w = a.events.filter(e => e && e.type === 'weight' && okDate(e.date)).sort(byDateDesc)[0];
+    const mom = a.mother && S.animals.get(a.mother), dad = a.father && S.animals.get(a.father);
+    const nKids = a.sex === 'f' ? kidsOf(a.id).length : all().filter(x => x.father === a.id).length;
+    rows.push([pad(a.no), a.name, SEX[a.sex], a.breed, a.color, a.birth || '', a.birthApprox ? 'نعم' : '', ageText({...a, birthApprox:false}), mom ? pad(mom.no) : '', dad ? pad(dad.no) : '', a.official, STATUS[a.status], okDate(a.statusDate) || '', a.price ?? '', vr ? vr.vaccine : '', vr ? vr.date : '', rm ? rm.vaccine + ' ' + rm.next : '', pg ? (pg.state === 'preg' ? 'عشار' : 'فاضية') : '', pg && pg.due ? pg.due : '', nKids || '', w ? w.kg : '', a.notes]);
+  }
+  saveFile(`wasm-halal-${today()}.csv`, '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+}
+function exportJSON(){
+  const data = {app:'wasm', version:1, exportedAt:nowISO(), prefs:S.prefs, animals:all().sort(cmpNo), campaigns:[...S.camps.values()]};
+  saveFile(`wasm-backup-${today()}.json`, JSON.stringify(data, null, 1));
+}
+function cleanEvent(e){
+  if (!e || typeof e !== 'object') return null;
+  const date = okDate(e.date); if (!date) return null;
+  const id = typeof e.id === 'string' && e.id ? e.id.slice(0, 40) : uid(), at = str(e.at, 40);
+  if (e.type === 'vax') return {id, type:'vax', date, vaccine:str(e.vaccine, 40) || 'تطعيم', next:okDate(e.next), note:str(e.note, 120), at};
+  if (e.type === 'treat') return {id, type:'treat', date, title:str(e.title, 60) || 'علاج', note:str(e.note, 120), at};
+  if (e.type === 'weight') { const kg = Number(e.kg); return (kg > 0 && kg < 1000) ? {id, type:'weight', date, kg, at} : null; }
+  if (e.type === 'note') return {id, type:'note', date, text:str(e.text, 500), at};
+  if (e.type === 'preg') return {id, type:'preg', date, kind:e.kind === 'scan' ? 'scan' : 'mate', ram:str(e.ram, 120), result:e.result === 'no' ? 'no' : 'yes', due:okDate(e.due), note:str(e.note, 120), at};
+  return null;
+}
+function cleanAnimal(a){
+  if (!a || typeof a !== 'object') return null;
+  const no = Number(a.no);
+  if (!Number.isInteger(no) || no < 1) return null;
+  const price = (a.price === null || a.price === '' || a.price === undefined || !isFinite(Number(a.price))) ? null : Number(a.price);
+  return {no, name:str(a.name, 40), sex:['m','f'].includes(a.sex) ? a.sex : 'u', breed:str(a.breed, 30), color:str(a.color, 30), birth:okDate(a.birth), birthApprox:!!a.birthApprox,
+    mother:str(a.mother, 120), father:str(a.father, 120), official:str(a.official, 20), notes:str(a.notes, 500),
+    status:STATUS[a.status] ? a.status : 'active', statusDate:okDate(a.statusDate), statusNote:str(a.statusNote, 120), price,
+    events:(Array.isArray(a.events) ? a.events : []).slice(0, 1000).map(cleanEvent).filter(Boolean), createdAt:str(a.createdAt, 40) || nowISO(), updatedAt:nowISO(),
+    photo:(a.photo && okId(a.photo.id)) ? {id:a.photo.id, thumb:okId(a.photo.thumb) ? a.photo.thumb : a.photo.id} : null};
+}
+function cleanCamp(c){
+  if (!c || typeof c !== 'object' || !Array.isArray(c.animals)) return null;
+  const date = okDate(c.date); if (!date) return null;
+  const animals = c.animals.filter(x => typeof x === 'string').slice(0, 2000), createdAt = str(c.createdAt, 40) || nowISO();
+  if (c.type === 'mate') return {type:'mate', date, ram:str(c.ram, 120), due:okDate(c.due) || addDays(date, GEST), note:str(c.note, 120), animals, createdAt};
+  return {vaccine:str(c.vaccine, 40) || 'تطعيم', date, next:okDate(c.next), note:str(c.note, 120), animals, createdAt};
+}
+function readImport(file){
+  const err = $('#imp-err'), sum = $('#imp-sum'), goEl = $('#imp-go');
+  err.textContent = ''; sum.textContent = ''; goEl.innerHTML = ''; S.importData = null;
+  if (!file) return;
+  if (file.size > 8e6) { err.textContent = 'الملف كبير. اختر ملف النسخة الاحتياطية من وسم.'; return; }
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d || d.app !== 'wasm' || !Array.isArray(d.animals)) throw new Error('bad');
+      const nos = new Set();
+      const newA = d.animals.filter(a => { const c = cleanAnimal(a); if (!c || S.animals.has(a.id) || byNo(c.no) || nos.has(c.no)) return false; nos.add(c.no); return true; });
+      const newC = (Array.isArray(d.campaigns) ? d.campaigns : []).filter(c => cleanCamp(c) && !S.camps.has(c.id));
+      S.importData = {animals:newA, campaigns:newC};
+      sum.textContent = `في الملف ${d.animals.length} راس. الجديد منها ${newA.length}، والتطعيمات الجماعية الجديدة ${newC.length}.`;
+      if (newA.length || newC.length) goEl.innerHTML = '<button class="btn btn-gold btn-block" type="button" data-act="do-import">استرجاع الناقص</button>';
+      else sum.textContent += ' كل شي موجود.';
+    } catch (e) { err.textContent = 'الملف هذا مو نسخة احتياطية من وسم.'; }
+  };
+  r.onerror = () => { err.textContent = 'ما قدرنا نقرأ الملف.'; };
+  r.readAsText(file);
+}
+async function doImport(){
+  const d = S.importData; if (!d) return;
+  const btn = document.querySelector('[data-act="do-import"]'); if (btn) btn.disabled = true;
+  let n = 0, m = 0, fail = 0;
+  for (const a of d.animals) {
+    const c = cleanAnimal(a); if (!c || byNo(c.no)) continue;
+    const ref = okId(a.id) ? S.db.doc('animals/' + a.id) : S.db.collection('animals').doc();
+    try { await write(() => ref.set(c)); n++; if (btn) btn.textContent = `جاري الاسترجاع ${n}…`; } catch (e) { fail++; }
+  }
+  for (const c of d.campaigns) {
+    const x = cleanCamp(c); if (!x) continue;
+    const ref = okId(c.id) ? S.db.doc('campaigns/' + c.id) : S.db.collection('campaigns').doc();
+    try { await write(() => ref.set(x)); m++; } catch (e) { fail++; }
+  }
+  S.importData = null; closeSheet();
+  toast(`انسترجع ${n} راس و${m} تطعيم جماعي${fail ? '، وما انحفظ ' + fail : ''}`, !!fail);
+}
+
+/* ---------- flows ---------- */
+function openAdd(){
+  if (!S.hasDb) return toast('الحفظ غير متاح هنا.', true);
+  if (!S.canWrite) return toast('عندك صلاحية عرض فقط.', true);
+  openSheet('إضافة راس', animalFormHTML(null));
+}
+function openBatch(){
+  if (!S.canWrite) return toast('عندك صلاحية عرض فقط.', true);
+  openSheet('إضافة أرقام دفعة وحدة', batchFormHTML(10, nextNo()));
+}
+function openBulk(o){
+  if (!S.canWrite) return toast('عندك صلاحية عرض فقط.', true);
+  if (!active().length) return toast('أضف الحلال أول.', true);
+  openSheet('تطعيم جماعي', vaxFormHTML({mode:'bulk', vaccine:o && o.vaccine, ids:o && o.ids}));
+  updateTargetCount();
+}
+function openCamps(){ openSheet('السجلات الجماعية السابقة', campsHTML()); }
+async function delAnimalFlow(a){
+  const ok = await confirmSheet('حذف الراس ' + pad(a.no), 'بيتحذف الراس وسجله نهائياً. إذا انباع أو نفق استخدم زر «الحالة» بدال الحذف عشان يبقى سجله.', 'حذف نهائي');
+  if (!ok) return;
+  try {
+    await serial('animals/' + a.id, () => write(() => S.db.doc('animals/' + a.id).delete()));
+    toast('انحذف الراس ' + pad(a.no)); go('herd');
+    if (a.photo && S.assets) for (const x of new Set([a.photo.id, a.photo.thumb])) S.assets.delete(x).catch(() => {});
+  }
+  catch (e) { toast(errMsg(e), true); }
+}
+async function delEventFlow(evId){
+  const id = S.aid;
+  const ok = await confirmSheet('حذف من السجل', 'بيتحذف هذا السطر من سجل الراس.', 'حذف');
+  if (!ok) return;
+  try {
+    await serial('animals/' + id, () => write(() => { const a = S.animals.get(id); return S.db.doc('animals/' + id).update({events:a.events.filter(e => e.id !== evId), updatedAt:nowISO()}); }));
+    toast('انحذف من السجل');
+  } catch (e) { toast(errMsg(e), true); }
+}
+async function delCampFlow(cid){
+  const c = S.camps.get(cid); if (!c) return;
+  const n = Array.isArray(c.animals) ? c.animals.length : 0;
+  const what = c.type === 'mate' ? 'التلقيح الجماعي' : `تطعيم «${c.vaccine}»`;
+  const ok = await confirmSheet('حذف سجل جماعي', `بينحذف ${what} بتاريخ ${fmtDate(c.date)} من ${n} راس.`, 'حذف');
+  if (!ok) { openCamps(); return; }
+  try { await write(() => S.db.doc('campaigns/' + cid).delete()); toast('انحذف السجل الجماعي'); }
+  catch (e) { toast(errMsg(e), true); }
+}
+function openExact(){
+  const q = norm(S.q); if (!q) return;
+  if (/^\d+$/.test(q)) { const a = byNo(+q); if (a) { go('s' + pad(a.no)); return; } }
+  const rows = document.querySelectorAll('#rows [data-open]');
+  if (rows.length === 1) { const a = S.animals.get(rows[0].dataset.open); if (a) go('s' + pad(a.no)); }
+}
+
+/* ---------- routing ---------- */
+function go(h){ if (location.hash.slice(1) === h) route(); else location.hash = h; }
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (S.mounted === 'herd') S.herdScroll = window.scrollY;
+  const m = /^s(\d+)$/.exec(h);
+  if (m) {
+    const n = +m[1], a = byNo(n);
+    if (a) { S.view = 'animal'; S.aid = a.id; S.pendingNo = null; }
+    else if (!S.conf) { S.view = 'animal'; S.aid = null; S.pendingNo = n; }
+    else { S.view = 'herd'; S.pendingNo = null; toast(`ما فيه راس برقم ${pad(n)}`, true); }
+  } else if (h === 'due') S.view = 'due';
+  else if (h === 'tools') S.view = 'tools';
+  else if (h === 'report') S.view = 'report';
+  else S.view = 'herd';
+  closeSheet();
+  render();
+  if (S.view !== 'herd') window.scrollTo(0, 0);
+}
+function onData(){
+  if (S.pendingNo != null) {
+    const a = byNo(S.pendingNo);
+    if (a) { S.view = 'animal'; S.aid = a.id; S.pendingNo = null; }
+    else if (S.conf) { S.pendingNo = null; S.view = 'herd'; }
+  }
+  schedule();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act],[data-open],[data-filter],[data-stat],[data-tab],[data-delev],[data-next],[data-pick]');
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.open !== undefined) { const a = S.animals.get(ds.open); if (a) go('s' + pad(a.no)); return; }
+  if (ds.filter) { S.filter = ds.filter; S.q = ''; const q = $('#q'); if (q) q.value = ''; updateHerd(); return; }
+  if (ds.stat) {
+    if (ds.stat === 'due') { go('due'); return; }
+    S.filter = ds.stat === 'active' ? 'all' : ds.stat; S.q = ''; const q = $('#q'); if (q) q.value = ''; updateHerd(); return;
+  }
+  if (ds.tab) { if (ds.tab === 'add') openAdd(); else go(ds.tab); return; }
+  if (ds.delev) { delEventFlow(ds.delev); return; }
+  if (ds.next !== undefined) { const mo = +ds.next, d = $('#v-date').value || today(); $('#v-next').value = mo ? addMonths(d, mo) : ''; return; }
+  if (ds.pick) { const id = ds.for || 'v-pick', on = ds.pick === 'all'; document.querySelectorAll('#' + id + ' input').forEach(i => { i.checked = on; }); pickCount(id); return; }
+  const a = S.view === 'animal' ? S.animals.get(S.aid) : null;
+  switch (ds.act) {
+    case 'close': closeSheet(); break;
+    case 'cf-yes': { const r = S.confirmRes; S.confirmRes = null; closeSheet(); if (r) r(true); break; }
+    case 'cf-no': closeSheet(); break;
+    case 'back': go('herd'); break;
+    case 'add-one': openAdd(); break;
+    case 'batch': openBatch(); break;
+    case 'bulk': openBulk(); break;
+    case 'bulk-group': openBulk({vaccine:ds.vax, ids:(ds.ids || '').split(',').filter(Boolean)}); break;
+    case 'labels': openSheet('ملصقات الأرقام', labelsFormHTML()); labelsSum(); break;
+    case 'csv': exportCSV(); break;
+    case 'backup': openSheet('نسخة احتياطية', backupHTML()); break;
+    case 'export-json': exportJSON(); break;
+    case 'do-import': doImport(); break;
+    case 'camps': openCamps(); break;
+    case 'delcamp': delCampFlow(ds.id); break;
+    case 'prefs': openSheet('الإعدادات', prefsHTML()); break;
+    case 'vax': if (a) openSheet('تطعيم الراس ' + pad(a.no), vaxFormHTML({mode:'one', aid:a.id})); break;
+    case 'treat': if (a) openSheet('علاج الراس ' + pad(a.no), evFormHTML('treat')); break;
+    case 'weight': if (a) openSheet('وزن الراس ' + pad(a.no), evFormHTML('weight')); break;
+    case 'note': if (a) openSheet('ملاحظة على الراس ' + pad(a.no), evFormHTML('note')); break;
+    case 'birth': if (a) openSheet('ولادة للراس ' + pad(a.no), birthFormHTML(a)); break;
+    case 'status': if (a) openSheet('حالة الراس ' + pad(a.no), statusFormHTML(a)); break;
+    case 'edit': if (a) openSheet('تعديل الراس ' + pad(a.no), animalFormHTML(a)); break;
+    case 'del': if (a) delAnimalFlow(a); break;
+    case 'label': if (a) labelPNG(a); break;
+    case 'copylink': if (a) copyText(deepLink(a.no)); break;
+    case 'report': go('report'); break;
+    case 'to-tools': go('tools'); break;
+    case 'bulkedit': if (S.canWrite) { openSheet('تعديل جماعي', bulkEditHTML()); pickCount('be-pick'); } break;
+    case 'bulkmate': if (S.canWrite) { openSheet('تلقيح جماعي', mateFormHTML()); pickCount('mt-pick'); } break;
+    case 'preg': if (a) { const p = pregOf(a); openSheet((p && p.state === 'preg' ? 'فحص سونار' : 'تلقيح') + ' للراس ' + pad(a.no), pregFormHTML(a)); } break;
+    case 'save-next': if (S.canWrite) submitAnimal($('#animalForm'), true); else toast('عندك صلاحية عرض فقط.', true); break;
+    case 'del-photo': delPhotoFlow(); break;
+    case 'pick-range': {
+      const id = ds.for, x1 = int($('#' + id + '-from').value), x2 = int($('#' + id + '-to').value);
+      if (!(x1 >= 1 && x2 >= x1)) { toast('اكتب نطاق أرقام صحيح.', true); break; }
+      let n = 0;
+      document.querySelectorAll('#' + id + ' input').forEach(i => { const k = +i.dataset.no; if (k >= x1 && k <= x2) { i.checked = true; n++; } });
+      pickCount(id);
+      if (!n) toast('ما فيه أرقام بهالنطاق في القائمة.', true);
+      break;
+    }
+  }
+});
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.broken) { t.dataset.broken = '1'; if (t.classList.contains('photo')) t.style.display = 'none'; else t.style.visibility = 'hidden'; }
+}, true);
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+  if (e.key === 'Enter' && e.target.id === 'q') { e.preventDefault(); openExact(); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'labelsForm') { submitLabels(); return; }
+  if (!S.canWrite) { toast('عندك صلاحية عرض فقط.', true); return; }
+  const fn = {batchForm:submitBatch, animalForm:submitAnimal, vaxForm:submitVax, evForm:submitEv, birthForm:submitBirth, statusForm:submitStatus, prefsForm:submitPrefs, pregForm:submitPreg, mateForm:submitMate, beForm:submitBulkEdit}[f.id];
+  if (fn) fn(f);
+});
+function clearErrs(form){ form.querySelectorAll('.err').forEach(x => { if (x.textContent) x.textContent = ''; }); }
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { S.q = t.value; updateHerd(); return; }
+  const form = t.closest && t.closest('form');
+  if (!form) return;
+  clearErrs(form);
+  if (form.id === 'batchForm') $('#b-range').textContent = rangeText($('#b-count').value, $('#b-start').value);
+  if (form.id === 'labelsForm') labelsSum();
+  if (t.id === 'pg-due') t.dataset.touched = '1';
+  if (t.id === 'pg-date' && val('pg-k') === 'mate' && t.value) { const due = $('#pg-due'); if (!due.dataset.touched) due.value = addDays(t.value, GEST); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'sort') { S.sort = t.value; updateHerd(); return; }
+  if (t.id === 'imp-file') { readImport(t.files && t.files[0]); return; }
+  if (t.id === 'ph-file') { const file = t.files && t.files[0]; t.value = ''; uploadPhoto(file); return; }
+  if (t.name === 'pg-k') {
+    const m = t.value === 'mate', due = $('#pg-due');
+    $('#pg-rambox').hidden = !m; $('#pg-resbox').hidden = m;
+    $('#pg-duebox').hidden = !m && val('pg-r') === 'no';
+    if (m && !due.dataset.touched) due.value = addDays($('#pg-date').value || today(), GEST);
+    $('#pg-hint').textContent = m ? 'تنحسب بعد 150 يوم من التلقيح تقريباً، وتقدر تعدلها.' : 'اختياري: الموعد اللي قاله البيطري.';
+  }
+  if (t.name === 'pg-r') $('#pg-duebox').hidden = t.value === 'no';
+  if (t.name === 'be-age') $('#be-agebox').hidden = t.value !== 'a';
+  if (t.name === 'b-age') $('#b-agebox').hidden = t.value !== 'a';
+  if (t.name === 'a-bm') { $('#a-bk').hidden = t.value !== 'k'; $('#a-ba').hidden = t.value !== 'a'; }
+  if (t.id === 'v-name') $('#v-other-box').hidden = t.value !== '__other';
+  if (t.name === 'v-t') { $('#v-pickbox').hidden = t.value !== 'c'; updateTargetCount(); }
+  if (t.closest && t.closest('.pick')) pickCount(t.closest('.pick').id);
+  if (t.name === 'bi-n') $('#bi-lambs').innerHTML = lambsHTML(+t.value, nextNo());
+  if (t.name === 'st-s') { $('#st-more').hidden = t.value === 'active'; $('#st-pricebox').hidden = t.value !== 'sold'; }
+  if (t.name === 'l-size') labelsSum();
+  const form = t.closest && t.closest('form');
+  if (form) clearErrs(form);
+});
+window.addEventListener('hashchange', route);
+
+/* ---------- start ---------- */
+function subscribe(){
+  const timer = setTimeout(() => { if (!S.conf) { S.stale = true; schedule(); } }, 10000);
+  const confirmed = () => { if (!S.conf) { S.conf = true; S.stale = false; clearTimeout(timer); } };
+  S.db.collection('animals').onSnapshot(snap => {
+    const m = new Map();
+    for (const d of snap.docs) { const x = d.data(); if (x) m.set(d.id, normA(d.id, x)); }
+    S.animals = m; buildKids(); S.got = true;
+    if (!snap.metadata || !snap.metadata.fromCache) confirmed();
+    onData();
+  }, err => { clearTimeout(timer); S.got = true; S.conf = true; S.loadErr = (err && err.code === 'revoked') ? 'انتهى الوصول لهالصفحة.' : 'ما قدرنا نقرأ البيانات. حدّث الصفحة بعد شوي.'; onData(); });
+  S.db.collection('campaigns').onSnapshot(snap => {
+    const m = new Map();
+    for (const d of snap.docs) { const x = d.data(); if (x) m.set(d.id, {...x, id:d.id}); }
+    S.camps = m; buildIdx(); schedule();
+  }, () => {});
+  S.db.doc('meta/prefs').onSnapshot(snap => {
+    S.prefs = mergePrefs(snap.exists ? snap.data() : null); fmtCache = {}; schedule();
+  }, () => {});
+}
+/* ---------- local storage backend (GitHub Pages / standalone) ---------- */
+const LocalDB = (() => {
+  const PFX = 'hallal:';
+  const mem = new Map();
+  const subs = new Set();
+  const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+  const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PFX)) mem.set(k.slice(PFX.length), JSON.parse(localStorage.getItem(k))); } } catch (e) {}
+  function persist(path){
+    try { const v = mem.get(path); if (v === undefined) localStorage.removeItem(PFX + path); else localStorage.setItem(PFX + path, JSON.stringify(v)); }
+    catch (e) { toast('المساحة المحلية امتلأت. صدّر نسخة احتياطية.', true); }
+  }
+  function snapshotFor(s){
+    if (s.kind === 'col') {
+      const docs = [];
+      for (const [p, v] of mem) { const i = p.indexOf('/'); if (i > 0 && p.slice(0, i) === s.name) docs.push({ id: p.slice(i + 1), data: () => clone(v) }); }
+      return { docs, metadata: { fromCache: false } };
+    }
+    const v = mem.get(s.path);
+    return { exists: v !== undefined, data: () => clone(v), metadata: { fromCache: false } };
+  }
+  function notify(){ for (const s of subs) { try { s.cb(snapshotFor(s)); } catch (e) {} } }
+  function docRef(path){
+    return {
+      id: path.slice(path.lastIndexOf('/') + 1), path,
+      set(d){ mem.set(path, clone(d)); persist(path); notify(); return Promise.resolve(); },
+      update(f){ mem.set(path, { ...(mem.get(path) || {}), ...clone(f) }); persist(path); notify(); return Promise.resolve(); },
+      delete(){ mem.delete(path); persist(path); notify(); return Promise.resolve(); },
+      onSnapshot(cb){ const s = { kind: 'doc', path, cb }; subs.add(s); setTimeout(() => cb(snapshotFor(s)), 0); return () => subs.delete(s); }
+    };
+  }
+  function colRef(name){
+    return {
+      doc(id){ return docRef(name + '/' + (id || newId())); },
+      onSnapshot(cb){ const s = { kind: 'col', name, cb }; subs.add(s); setTimeout(() => cb(snapshotFor(s)), 0); return () => subs.delete(s); }
+    };
+  }
+  const db = { collection: colRef, doc: docRef };
+  return { use: n => Promise.resolve(n === 'db' ? db : null) };
+})();
+async function init(){
+  route();
+  const C = window.claude || LocalDB;
+  if (!C || typeof C.use !== 'function') { S.dbChecked = true; render(); return; }
+  const [db0, user, dl, assets] = await Promise.all(['db', 'user', 'downloads', 'assets'].map(n => Promise.resolve().then(() => C.use(n)).catch(() => null)));
+  const db = db0 || await LocalDB.use('db');
+  S.dbChecked = true; S.user = user; S.dl = dl; S.assets = assets;
+  if (!db) { render(); return; }
+  S.db = db; S.hasDb = true; S.canWrite = true;
+  if (user && typeof user.can === 'function') {
+    try { const v = await user.can('data.write'); if (v === false) S.canWrite = false; else if (v === true) S.canWriteKnown = true; } catch (e) {}
+  }
+  subscribe();
+  render();
+}
+init();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

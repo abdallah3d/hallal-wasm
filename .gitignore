@@ -1,0 +1,22 @@
+# Data and export files
+*.json
+!manifest.json
+*.csv
+*.pdf
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*password*
+*credentials*
+.ftp*
+ftpconfig*
+sftp-config*
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
