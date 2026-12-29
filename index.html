@@ -1617,6 +1617,13 @@ function exportAnimalJSON(a){
 function exportJSON(){
   const data = {app:'wasm', version:1, exportedAt:nowISO(), prefs:S.prefs, animals:all().sort(cmpNo), campaigns:[...S.camps.values()]};
   saveFile(`wasm-backup-${today()}.json`, JSON.stringify(data, null, 1));
+  try { localStorage.setItem('wasm-lastBackup', String(Date.now())); } catch (e) {}
+}
+function checkBackupNudge(){
+  try {
+    const last = +localStorage.getItem('wasm-lastBackup') || 0;
+    if (S.animals.size && Date.now() - last > 7 * 86400000) toast('ما أخذت نسخة احتياطية من أكثر من 7 أيام. صدّرها من قائمة الأدوات.', true, 6000);
+  } catch (e) {}
 }
 function cleanEvent(e){
   if (!e || typeof e !== 'object') return null;
@@ -1905,17 +1912,48 @@ function subscribe(){
     S.prefs = mergePrefs(snap.exists ? snap.data() : null); fmtCache = {}; schedule();
   }, () => {});
 }
-/* ---------- local storage backend (GitHub Pages / standalone) ---------- */
+/* ---------- local backend: IndexedDB (offline-first), sync-ready API ---------- */
 const LocalDB = (() => {
   const PFX = 'hallal:';
+  const DBNAME = 'hallal-db', STORE = 'docs';
   const mem = new Map();
   const subs = new Set();
   const clone = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
   const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PFX)) mem.set(k.slice(PFX.length), JSON.parse(localStorage.getItem(k))); } } catch (e) {}
+  let idb = null;
+  const openIDB = () => new Promise((res, rej) => {
+    const r = indexedDB.open(DBNAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  const idbPut = (path, v) => new Promise((res, rej) => {
+    const tx = idb.transaction(STORE, 'readwrite');
+    if (v === undefined) tx.objectStore(STORE).delete(path); else tx.objectStore(STORE).put(v, path);
+    tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+  });
+  const loadAll = () => new Promise((res, rej) => {
+    const out = new Map();
+    const tx = idb.transaction(STORE, 'readonly');
+    const cur = tx.objectStore(STORE).openCursor();
+    cur.onsuccess = () => { const c = cur.result; if (c) { out.set(String(c.key), c.value); c.continue(); } else res(out); };
+    cur.onerror = () => rej(cur.error);
+  });
+  // one-time move of data from the older localStorage version
+  async function migrateLocalStorage(){
+    try {
+      const keys = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(PFX)) keys.push(k); }
+      for (const k of keys) { const path = k.slice(PFX.length); if (!mem.has(path)) { const v = JSON.parse(localStorage.getItem(k)); mem.set(path, v); await idbPut(path, v); } localStorage.removeItem(k); }
+    } catch (e) {}
+  }
+  const ready = (async () => {
+    try { idb = await openIDB(); const all = await loadAll(); for (const [k, v] of all) mem.set(k, v); await migrateLocalStorage(); }
+    catch (e) { idb = null; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PFX)) mem.set(k.slice(PFX.length), JSON.parse(localStorage.getItem(k))); } } catch (_) {} }
+  })();
   function persist(path){
-    try { const v = mem.get(path); if (v === undefined) localStorage.removeItem(PFX + path); else localStorage.setItem(PFX + path, JSON.stringify(v)); }
-    catch (e) { toast('المساحة المحلية امتلأت. صدّر نسخة احتياطية.', true); }
+    const v = mem.get(path);
+    const job = idb ? idbPut(path, v) : Promise.resolve().then(() => { if (v === undefined) localStorage.removeItem(PFX + path); else localStorage.setItem(PFX + path, JSON.stringify(v)); });
+    job.catch(() => toast('المساحة المحلية امتلأت أو المتصفح منع الحفظ. صدّر نسخة احتياطية الآن.', true));
   }
   function snapshotFor(s){
     if (s.kind === 'col') {
@@ -1943,7 +1981,7 @@ const LocalDB = (() => {
     };
   }
   const db = { collection: colRef, doc: docRef };
-  return { use: n => Promise.resolve(n === 'db' ? db : null) };
+  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage' };
 })();
 async function init(){
   route();
@@ -1959,6 +1997,7 @@ async function init(){
   }
   subscribe();
   render();
+  setTimeout(checkBackupNudge, 2500);
 }
 init();
 })();
