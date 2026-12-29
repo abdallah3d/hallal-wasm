@@ -644,7 +644,8 @@ function updateHerd(){
 }
 function rowHTML(a, inf){
   const top = a.name || [SEX[a.sex], a.breed].filter(Boolean).join(' · ');
-  const meta = (a.name ? [SEX[a.sex], a.breed, ageText(a)] : [ageText(a) || 'العمر غير معروف', a.color]).filter(Boolean).join(' · ');
+  const sired = a.sex === 'm' ? all().filter(x => x.father === a.id).length : 0;
+  const meta = (a.name ? [SEX[a.sex], a.breed, ageText(a)] : [ageText(a) || 'العمر غير معروف', a.color]).concat(a.sex === 'm' ? ['أبناء: ' + sired] : []).filter(Boolean).join(' · ');
   const thumb = a.photo ? `<img class="thumb" src="/_blob/${esc(a.photo.thumb)}" alt="" loading="lazy" decoding="async">` : '';
   return `<button class="row" type="button" data-open="${esc(a.id)}"><span class="tag${isActive(a) ? '' : ' off'}">${pad(a.no)}</span>${thumb}<span class="row-main"><span class="row-name">${esc(top)}</span><span class="row-meta">${esc(meta)}</span></span>${pillFor(a, inf)}</button>`;
 }
@@ -765,7 +766,8 @@ function animalHTML(a){
     <button class="btn btn-sm" type="button" data-act="copylink">نسخ الرابط</button>
     <a class="btn btn-sm" href="https://wa.me/?text=${encodeURIComponent(shareText(a))}" target="_blank" rel="noopener">إرسال بياناته واتساب</a></div>
   </section>
-  ${ro ? '' : '<button class="btn btn-danger btn-block" type="button" style="margin-top:16px" data-act="del">حذف الراس</button>'}`;
+  <button class="btn btn-block" type="button" style="margin-top:16px" data-act="export-one">تصدير الراس مع سجله (للبيع أو النقل)</button>
+  ${ro ? '' : '<button class="btn btn-danger btn-block" type="button" style="margin-top:12px" data-act="del">حذف الراس</button>'}`;
 }
 function timelineHTML(a, kids, mom){
   const items = [];
@@ -1607,6 +1609,11 @@ function exportCSV(){
   }
   saveFile(`wasm-halal-${today()}.csv`, '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
 }
+function exportAnimalJSON(a){
+  const camps = [...S.camps.values()].filter(c => Array.isArray(c.animals) && c.animals.includes(a.id)).map(c => ({...c, animals:[a.id]}));
+  const data = {app:'wasm', version:1, exportedAt:nowISO(), scope:'animal', animals:[a], campaigns:camps};
+  saveFile(`wasm-${pad(a.no)}-${today()}.json`, JSON.stringify(data, null, 1));
+}
 function exportJSON(){
   const data = {app:'wasm', version:1, exportedAt:nowISO(), prefs:S.prefs, animals:all().sort(cmpNo), campaigns:[...S.camps.values()]};
   saveFile(`wasm-backup-${today()}.json`, JSON.stringify(data, null, 1));
@@ -1801,6 +1808,7 @@ document.addEventListener('click', e => {
     case 'status': if (a) openSheet('حالة الراس ' + pad(a.no), statusFormHTML(a)); break;
     case 'edit': if (a) openSheet('تعديل الراس ' + pad(a.no), animalFormHTML(a)); break;
     case 'del': if (a) delAnimalFlow(a); break;
+    case 'export-one': if (a) exportAnimalJSON(a); break;
     case 'label': if (a) labelPNG(a); break;
     case 'copylink': if (a) copyText(deepLink(a.no)); break;
     case 'report': go('report'); break;
