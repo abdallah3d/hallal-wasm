@@ -254,6 +254,12 @@ option{background:#1e1b15;color:var(--ink)}
 <div class="sheet-wrap" id="sheet" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/qrcode.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+// Supabase: المفتاح العام آمن هنا لأن الحماية في قاعدة البيانات (RLS)
+const SB_URL = 'https://ckjetalnjyqgxedoyczf.supabase.co';
+const SB_KEY = 'sb_publishable_YyOjI98Nm80yp6cpdoUqbw_NVphdH1T';
+</script>
 <script>
 (() => {
 'use strict';
@@ -1956,7 +1962,69 @@ const LocalDB = (() => {
     const v = mem.get(path);
     const job = idb ? idbPut(path, v) : Promise.resolve().then(() => { if (v === undefined) localStorage.removeItem(PFX + path); else localStorage.setItem(PFX + path, JSON.stringify(v)); });
     job.catch(() => toast('المساحة المحلية امتلأت أو المتصفح منع الحفظ. صدّر نسخة احتياطية الآن.', true));
+    outbox.push({ path, v: clone(v) }); saveOutbox(); flush();
   }
+  // ---- مزامنة Supabase: الكاش المحلي أولاً، والرفع يصير تلقائياً عند توفر النت ----
+  const OUT_KEY = 'hallal-outbox';
+  let outbox = [];
+  try { outbox = JSON.parse(localStorage.getItem(OUT_KEY) || '[]'); } catch (e) { outbox = []; }
+  const saveOutbox = () => { try { localStorage.setItem(OUT_KEY, JSON.stringify(outbox)); } catch (e) {} };
+  const splitPath = p => { const i = p.indexOf('/'); return { coll: p.slice(0, i), id: p.slice(i + 1) }; };
+  let sb = null, sbUser = null, flushing = false;
+  async function flush(){
+    if (flushing || !sb || !sbUser || !navigator.onLine) return;
+    flushing = true;
+    try {
+      while (outbox.length) {
+        const op = outbox[0];
+        const { coll, id } = splitPath(op.path);
+        const r = op.v === undefined
+          ? await sb.from('hallal_docs').delete().eq('coll', coll).eq('id', id)
+          : await sb.from('hallal_docs').upsert({ coll, id, data: op.v, updated_at: new Date().toISOString() }, { onConflict: 'user_id,coll,id' });
+        if (r.error) break;
+        outbox.shift(); saveOutbox();
+      }
+    } catch (e) {} finally { flushing = false; }
+  }
+  async function pull(){
+    if (!sb || !sbUser) return;
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from('hallal_docs').select('coll,id,data').range(from, from + 999);
+      if (error) throw error;
+      rows.push(...data);
+      if (data.length < 1000) break;
+    }
+    const remote = new Set();
+    for (const r of rows) {
+      const p = r.coll + '/' + r.id; remote.add(p); mem.set(p, r.data);
+      if (idb) await idbPut(p, r.data).catch(() => {});
+    }
+    // ما هو موجود في السيرفر (مثلاً بيانات محلية قبل الدخول) يترفع
+    for (const [p, v] of mem) if (!remote.has(p) && !outbox.some(o => o.path === p)) outbox.push({ path: p, v: clone(v) });
+    saveOutbox(); notify(); await flush();
+  }
+  async function connect(){
+    if (!window.supabase || !SB_URL || !SB_KEY) return null;
+    sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
+    sb.auth.onAuthStateChange((evt, session) => {
+      sbUser = session ? session.user : null;
+      if (evt === 'SIGNED_IN') { pull().catch(() => {}); }
+      if (typeof window.onAuthChanged === 'function') window.onAuthChanged();
+    });
+    const { data } = await sb.auth.getSession();
+    sbUser = data.session ? data.session.user : null;
+    if (sbUser) pull().catch(() => {});
+    window.addEventListener('online', () => flush());
+    return sbUser;
+  }
+  async function signIn(email){
+    if (!sb) throw new Error('المزامنة غير متاحة الحين');
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) throw error;
+  }
+  async function signOut(){ if (sb) await sb.auth.signOut(); sbUser = null; }
+  const account = () => sbUser ? (sbUser.email || 'حساب') : null;
   function snapshotFor(s){
     if (s.kind === 'col') {
       const docs = [];
@@ -1983,8 +2051,32 @@ const LocalDB = (() => {
     };
   }
   const db = { collection: colRef, doc: docRef };
-  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage' };
+  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signOut, account };
 })();
+function authBar(){
+  if (window.claude) return;
+  let bar = document.getElementById('authBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'authBar';
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:80;background:#221f19;border-bottom:1px solid #3a342a;padding:8px 12px;display:flex;gap:8px;align-items:center;font-size:14px';
+    document.body.appendChild(bar);
+  }
+  document.body.style.paddingTop = '52px';
+  const acc = LocalDB.account();
+  if (acc) {
+    bar.innerHTML = '<span style="flex:1">المزامنة مفعّلة: ' + acc.replace(/</g, '') + '</span><button id="authOut" style="padding:6px 10px;border-radius:10px;background:none;border:1px solid #3a342a;color:inherit">خروج</button>';
+    bar.querySelector('#authOut').onclick = async () => { await LocalDB.signOut(); authBar(); toast('طلعت من المزامنة'); };
+  } else {
+    bar.innerHTML = '<input id="authMail" type="email" placeholder="بريدك للمزامنة بين الأجهزة" style="flex:1;min-width:0;padding:8px;border-radius:10px;border:1px solid #3a342a;background:#15130f;color:inherit"><button id="authGo" style="padding:8px 12px;border-radius:10px;background:#c9a24a;border:none;color:#111">أرسل الرابط</button>';
+    bar.querySelector('#authGo').onclick = async () => {
+      const m = bar.querySelector('#authMail').value.trim();
+      if (!m) return toast('اكتب البريد أولاً', true);
+      try { await LocalDB.signIn(m); toast('أرسلنا رابط الدخول على بريدك'); }
+      catch (e) { toast(errMsg(e), true); }
+    };
+  }
+}
 async function init(){
   route();
   const C = window.claude || LocalDB;
@@ -1994,6 +2086,11 @@ async function init(){
   S.dbChecked = true; S.user = user; S.dl = dl; S.assets = assets;
   if (!db) { render(); return; }
   S.db = db; S.hasDb = true; S.canWrite = true;
+  if (!window.claude) {
+    try { await LocalDB.connect(); } catch (e) {}
+    window.onAuthChanged = authBar;
+    authBar();
+  }
   if (user && typeof user.can === 'function') {
     try { const v = await user.can('data.write'); if (v === false) S.canWrite = false; else if (v === true) S.canWriteKnown = true; } catch (e) {}
   }
