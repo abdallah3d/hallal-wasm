@@ -372,7 +372,7 @@ h2{font-weight:800;letter-spacing:.1px}
 .seg input:checked+span{background:linear-gradient(180deg,rgba(232,189,106,.3),rgba(232,189,106,.12));box-shadow:0 6px 16px -8px rgba(232,189,106,.6)}
 /* شريط التنقل: كبسولة عائمة بمؤشر ذهبي للشاشة الحالية */
 .tabs{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;background:rgba(20,18,14,.82);border:1px solid var(--line-2);box-shadow:0 18px 40px -14px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05)}
-.tabs-in{max-width:none;gap:4px}
+.tabs-in{max-width:none;gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tab{min-height:54px;border-radius:18px;font-weight:600;color:var(--ink-3);transition:background .2s ease,color .2s ease}
 .tab[aria-current="page"]{background:var(--gold-soft);color:var(--gold)}
 .tab[aria-current="page"] svg{filter:drop-shadow(0 2px 6px rgba(232,189,106,.4))}
@@ -403,6 +403,9 @@ h2{font-weight:800;letter-spacing:.1px}
 @media (min-width:900px){.tabs{left:0;right:0;width:auto;transform:none}}
 @media (max-height:520px){.tabs{padding:4px 8px calc(4px + env(safe-area-inset-bottom))}}
 .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* خمسة تبويبات */
+.tabs-in{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.tab{font-size:12px}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1412">
@@ -430,6 +433,7 @@ h2{font-weight:800;letter-spacing:.1px}
     <button class="tab" type="button" data-tab="herd" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>القطيع</span></button>
     <button class="tab" type="button" data-tab="due"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>المواعيد</span></button>
     <button class="tab" type="button" data-tab="add"><span class="plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة</span></button>
+    <button class="tab" type="button" data-tab="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>الحساب</span></button>
     <button class="tab" type="button" data-tab="tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>أدوات</span></button>
   </div>
 </nav>
@@ -779,6 +783,7 @@ function render(){
   }
   if (S.view === 'due') { main.innerHTML = dueHTML(); S.mounted = 'due'; return; }
   if (S.view === 'tools') { main.innerHTML = toolsHTML(); S.mounted = 'tools'; return; }
+  if (S.view === 'account') { main.innerHTML = accountHTML(); S.mounted = 'account'; return; }
   if (S.view === 'report') { main.innerHTML = reportHTML(); S.mounted = 'report'; return; }
   if (S.animals.size === 0) { mount('welcome' + (S.canWrite ? 'w' : 'r'), welcomeHTML); return; }
   if (S.mounted !== 'herd') {
@@ -1194,7 +1199,6 @@ function toolsHTML(){
     ${ro || !ewes ? '' : tool('bulkmate', 'تلقيح جماعي', 'سجّل إطلاق الفحل مع مجموعة نعاج، والولادة تنحسب تلقائياً', 'mate')}
     ${n ? tool('labels', 'ملصقات الأرقام مع QR', 'ملف PDF جاهز للطباعة', 'qr') : ''}
     ${n ? tool('csv', 'تصدير Excel', 'جدول بكل الرؤوس وبياناتها (CSV)', 'export') : ''}
-    ${LocalDB.account() ? tool('account', 'الحساب', 'الإيميل، المزامنة، كلمة المرور، وتسجيل الخروج', 'user') : ''}
     ${tool('backup', 'نسخة احتياطية', 'حفظ كل البيانات في ملف واسترجاعها', 'backup')}
     ${S.camps.size ? tool('camps', 'السجلات الجماعية السابقة', S.camps.size + ' تسجيل: تطعيم وتلقيح', 'history') : ''}
     ${ro ? '' : tool('prefs', 'الإعدادات', 'اسم الحلال، التطعيمات، السلالات، التقويم', 'prefs')}
@@ -1400,24 +1404,32 @@ function labelsSum(){
 function accountHTML(){
   const acc = LocalDB.account();
   const pend = LocalDB.pending();
-  if (!acc) return `<div style="display:grid;gap:12px">
-    <p class="hint">أنت تستخدم التطبيق بدون حساب. البيانات تبقى على هذا الجهاز فقط.</p>
+  const head = '<h2 style="margin-top:14px">الحساب</h2>';
+  if (!acc) return head + `<div class="panel" style="padding:18px;display:grid;gap:12px;margin-top:10px">
+    <b style="font-size:16px">أنت تستخدم التطبيق بدون حساب</b>
+    <p class="hint" style="line-height:1.7">البيانات تبقى على هذا الجهاز فقط. سجّل دخول عشان تنحفظ في السحابة وتقدر تستخدمها من أي جهاز.</p>
     <button class="btn btn-gold btn-block" type="button" data-act="login">تسجيل الدخول أو إنشاء حساب</button>
   </div>`;
-  const initial = esc(acc.trim().charAt(0).toUpperCase() || '?');
-  const row = (k, v) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)"><span style="color:var(--ink-2)">${k}</span><span style="text-align:left;overflow-wrap:anywhere">${v}</span></div>`;
-  return `<div style="display:grid;gap:14px">
-    <div style="display:flex;align-items:center;gap:14px;padding:6px 2px">
-      <span style="flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#f7d98e,#d9a449);color:#1d1407;font-family:var(--font-display);font-weight:800;font-size:22px">${initial}</span>
-      <div style="min-width:0"><b style="display:block;font-size:16px;overflow-wrap:anywhere">${esc(acc)}</b><span class="hint">حسابك في وسم</span></div>
-    </div>
-    <div class="panel" style="overflow:hidden">
-      ${row('المزامنة', '<span style="color:var(--ok)">● مفعلة</span>')}
-      ${row('تغييرات بانتظار الرفع', pend ? esc(pend) : 'ما فيه')}
-    </div>
-    <p class="hint" style="line-height:1.7">بياناتك تُحفظ على هذا الجهاز أولاً، وترفع للسحابة تلقائياً عند توفر النت، فتقدر تستخدمها من أي جهاز تسجل فيه بنفس الإيميل.</p>
-    <button class="btn btn-block" type="button" data-act="setpw">تعيين أو تغيير كلمة المرور</button>
-    <button class="btn btn-danger btn-block" type="button" data-act="logout">تسجيل الخروج</button>
+  const initial = esc(String(acc).trim().charAt(0).toUpperCase() || '?');
+  const row = (ic, k, v) => `<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)"><span class="tool-i" style="width:36px;height:36px;border-radius:12px">${svg(ic, 18)}</span><span style="flex:1;color:var(--ink-2)">${k}</span><span style="text-align:left;overflow-wrap:anywhere;font-weight:600">${v}</span></div>`;
+  return head + `
+  <div class="panel" style="padding:18px;display:flex;align-items:center;gap:14px;margin-top:10px">
+    <span style="flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(180deg,#f7d98e,#d9a449);color:#1d1407;font-family:var(--font-display);font-weight:800;font-size:24px;box-shadow:0 10px 22px -12px rgba(232,189,106,.8)">${initial}</span>
+    <div style="min-width:0"><b style="display:block;font-size:16px;overflow-wrap:anywhere">${esc(acc)}</b><span class="hint">الحساب الرئيسي لوسم</span></div>
+  </div>
+  <div class="panel" style="margin-top:12px;overflow:hidden">
+    ${row('search', 'المزامنة', '<span style="color:var(--ok)">● مفعلة</span>')}
+    ${row('batch', 'تغييرات بانتظار الرفع', pend ? esc(String(pend)) : 'ما فيه')}
+  </div>
+  <p class="hint" style="line-height:1.8;margin:14px 4px 0">بياناتك تُحفظ على هذا الجهاز أولاً، وترفع للسحابة تلقائياً عند توفر النت، فتقدر تستخدمها من أي جهاز تسجل فيه بنفس الإيميل.</p>
+  <div class="sec-t">الأمان</div>
+  <div class="panel" style="overflow:hidden">
+    <button class="tool" type="button" data-act="setpw"><span class="tool-i">${svg('vax', 22)}</span><span style="flex:1;min-width:0"><b>تعيين أو تغيير كلمة المرور</b><small>تقدر تدخل بالإيميل وكلمة المرور بدون رابط</small></span>${svg('chev', 18)}</button>
+  </div>
+  <div class="sec-t">منطقة الخطر</div>
+  <div class="panel" style="overflow:hidden">
+    <button class="tool" type="button" data-act="logout"><span class="tool-i" style="background:var(--late-bg);color:var(--late)">${svg('logout', 22)}</span><span style="flex:1;min-width:0"><b>تسجيل الخروج</b><small>يطلعك من هذا الجهاز ويمسح بياناته المحلية</small></span>${svg('chev', 18)}</button>
+    <button class="tool" type="button" data-act="wipe-1"><span class="tool-i" style="background:var(--late-bg);color:var(--late)">${svg('trash', 22)}</span><span style="flex:1;min-width:0"><b>مسح البيانات</b><small>من هذا الجهاز أو من السحابة نهائياً</small></span>${svg('chev', 18)}</button>
   </div>`;
 }
 function prefsHTML(){
@@ -2038,6 +2050,7 @@ function route(){
     else { S.view = 'herd'; S.pendingNo = null; toast(`ما فيه راس برقم ${pad(n)}`, true); }
   } else if (h === 'due') S.view = 'due';
   else if (h === 'tools') S.view = 'tools';
+  else if (h === 'account') S.view = 'account';
   else if (h === 'report') S.view = 'report';
   else S.view = 'herd';
   closeSheet();
@@ -2086,8 +2099,9 @@ document.addEventListener('click', e => {
     case 'camps': openCamps(); break;
     case 'delcamp': delCampFlow(ds.id); break;
     case 'prefs': openSheet('الإعدادات', prefsHTML()); loadWhatsNew(); break;
-    case 'account': openSheet('الحساب', accountHTML()); break;
     case 'logout': signOutFlow(); break;
+    case 'logout-yes': doSignOut(); break;
+    case 'close-sheet': closeSheet(); break;
     case 'login': closeSheet(); showWelcome(); break;
     case 'setpw': openSheet('كلمة المرور', `<div style="display:grid;gap:10px">
       <p class="hint">بعد ما تعيّنها تقدر تدخل بالإيميل وكلمة المرور بدون ما تنتظر الرابط.</p>
@@ -2426,14 +2440,25 @@ function authBar(){
   document.getElementById('authBar')?.remove();
   document.body.style.paddingTop = '';
 }
-// تسجيل الخروج (يُستدعى من قسم الحساب)
-async function signOutFlow(){
-  const msg = 'عند تسجيل الخروج:\n• يُرفع أي تغيير ما انحفظ في السحابة.\n• يُمسح الحلال المحفوظ على هذا الجهاز.\n• بياناتك تبقى في حسابك، وترجع تشوفها لما تسجل دخول بنفس البريد.\n\nتبي تطلع؟';
-  if (!confirm(msg)) return;
+// تسجيل الخروج: تأكيد مرتب داخل التطبيق
+function signOutFlow(){
+  openSheet('تسجيل الخروج', `<div style="display:grid;gap:14px">
+    <p style="margin:0;font-weight:600">عند تسجيل الخروج:</p>
+    <ul style="margin:0;padding-right:20px;color:var(--ink-2);line-height:1.9">
+      <li>يُرفع أي تغيير ما انحفظ في السحابة.</li>
+      <li>يُمسح الحلال المحفوظ على هذا الجهاز.</li>
+      <li>بياناتك تبقى في حسابك، وترجع لما تسجل دخول بنفس البريد.</li>
+    </ul>
+    <p style="margin:0">تبي تطلع؟</p>
+    <div class="actions"><button class="btn" type="button" data-act="close-sheet">إلغاء</button><button class="btn btn-danger" type="button" data-act="logout-yes">تسجيل الخروج</button></div>
+  </div>`);
+}
+async function doSignOut(){
   try {
     const done = await LocalDB.signOut();
-    if (!done) toast('فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.', true);
-    else { closeSheet(); toast('طلعت، وتم مسح البيانات من هذا الجهاز'); }
+    if (!done) { toast('فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.', true); return; }
+    closeSheet(); toast('طلعت، وتم مسح البيانات من هذا الجهاز');
+    render();
   } catch (e) { toast(errMsg(e), true); }
 }
 function hideWelcome(){
@@ -2443,7 +2468,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.4.1';
+const APP_VERSION = '2.5.0';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
