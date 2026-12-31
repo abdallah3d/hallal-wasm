@@ -1243,7 +1243,8 @@ function prefsHTML(){
     <b style="font-size:15px">منطقة الخطر</b>
     <p class="hint">يمسح كل الحلال من هذا الجهاز. إذا كنت مسجل دخول، بياناتك تبقى في السحابة وترجع لما تدخل.</p>
     <button class="btn btn-danger btn-block" type="button" data-act="wipe-1">مسح كل البيانات من هذا الجهاز</button>
-  </div>`;
+  </div>
+  <p class="hint" style="text-align:center;margin-top:18px">وسم · الإصدار ${APP_VERSION}</p>`;
 }
 let wipeCloudFlag = false;
 function wipeStep1(){
@@ -2245,6 +2246,8 @@ function hideWelcome(){
   const bar = document.getElementById('authBar');
   if (!bar) document.body.style.paddingTop = '';
 }
+// رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
+const APP_VERSION = '2.1.0';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
@@ -2275,6 +2278,7 @@ function showWelcome(){
         '<button id="wGoogle" type="button" style="width:100%;padding:12px;border-radius:12px;background:#fff;color:#111;border:none;font-weight:600">تسجيل الدخول بـ Google</button>' +
         '<button id="wLink" type="button" style="margin-top:8px;background:none;border:none;color:#a79e8a;font-size:13px;width:100%">أرسل لي رابط دخول بدل كلمة المرور</button>' +
       '</div>' +
+      '<div style="margin-top:14px;font-size:12px;color:#7a7263">الإصدار ' + APP_VERSION + '</div>' +
     '</div>';
   w.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wMode = b.dataset.w; showWelcome(); });
   const mail = () => w.querySelector('#wMail').value.trim();
