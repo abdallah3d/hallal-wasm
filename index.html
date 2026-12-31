@@ -408,6 +408,9 @@ h2{font-weight:800;letter-spacing:.1px}
 .tab{font-size:12px}
 /* ترتيب النماذج */
 .lnk{min-height:42px;display:inline-flex;align-items:center}
+input[list]::-webkit-calendar-picker-indicator{display:none!important}
+.f input:focus,.f select:focus,.f textarea:focus{box-shadow:0 0 0 3px rgba(232,189,106,.14);border-color:rgba(232,189,106,.7)}
+.lnk{min-height:42px;display:inline-flex;align-items:center}
 
 /* ===== ترتيب النماذج والتواريخ ===== */
 .f{margin-bottom:18px;gap:8px}
@@ -2493,7 +2496,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.6.1';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
