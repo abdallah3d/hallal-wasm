@@ -588,7 +588,7 @@ function normA(id, x){
   if (!Number.isInteger(a.no)) a.no = parseInt(a.no, 10) || 0;
   if (a.sex !== 'm' && a.sex !== 'f') a.sex = 'u';
   if (!Array.isArray(a.events)) a.events = [];
-  for (const k of ['name','breed','color','official','notes','mother','father','statusNote']) if (typeof a[k] !== 'string') a[k] = '';
+  for (const k of ['name','breed','color','official','notes','mother','father','statusNote','line']) if (typeof a[k] !== 'string') a[k] = '';
   a.birth = okDate(a.birth);
   if (!STATUS[a.status]) a.status = 'active';
   const ph = x.photo;
@@ -671,10 +671,20 @@ function dueText(p){
   if (!p || !p.due) return 'موعد الولادة غير معروف';
   return p.days < 0 ? `كان متوقع ${fmtDate(p.due)} (تأخرت ${dayWord(-p.days)})` : `${fmtDate(p.due)} (${rel(p.due)})`;
 }
+// الرقم التسلسلي = خط النسب + رقم الحلال، مثل 01-011
+const serialOf = a => (a.line ? a.line + '-' : '') + pad(a.no);
+const cleanLine = v => String(v || '').replace(/[^0-9A-Za-z\u0600-\u06FF]/g, '').slice(0, 6);
+// يحوّل الرقم التسلسلي المكتوب إلى معرّف الحلال، ويرجع null إذا ما لقاه
+function resolveSerial(v){
+  const t = String(v || '').trim();
+  if (!t) return '';
+  const hit = all().find(x => serialOf(x) === t);
+  return hit ? hit.id : null;
+}
 function newAnimal(o){
   return {
     no:o.no, name:o.name || '', sex:o.sex === 'm' || o.sex === 'f' ? o.sex : 'u', breed:o.breed || '', color:o.color || '',
-    birth:o.birth || null, birthApprox:!!o.birthApprox, mother:o.mother || '', father:o.father || '',
+    birth:o.birth || null, birthApprox:!!o.birthApprox, mother:o.mother || '', father:o.father || '', line:o.line || '',
     official:o.official || '', notes:o.notes || '', status:'active', statusDate:null, statusNote:'', price:null,
     events:[], createdAt:o.createdAt || nowISO(), updatedAt:nowISO()
   };
@@ -1003,6 +1013,7 @@ function animalHTML(a){
       ${kv('العمر', a.birth ? esc(ageText(a)) : '—')}
       ${kv('الأم', mom ? linkTo(mom) : (a.mother ? 'محذوفة من السجل' : 'غير مسجلة'))}
       ${kv('الأب', dad ? linkTo(dad) : (a.father ? 'محذوف من السجل' : 'غير مسجل'))}
+      ${kv('الرقم التسلسلي', esc(serialOf(a)))}
       ${kv('رقم الوزارة', a.official ? esc(a.official) : '—')}
       ${kv('آخر وزن', lastW ? `${fmtNum(lastW.kg)} كجم<small>${esc(fmtDate(lastW.date))}</small>` : '—')}
       ${a.sex === 'f' ? kv('مواليدها', kids.length ? String(kids.length) : 'لا يوجد') : kv('مواليده', sired ? String(sired) : 'لا يوجد')}
@@ -1317,8 +1328,12 @@ function animalFormHTML(a){
     <div class="f" id="a-bk"${bm === 'k' ? '' : ' hidden'}><label for="a-birth">التاريخ</label><input id="a-birth" type="date" max="${today()}" value="${e && a.birth && !a.birthApprox ? a.birth : ''}"></div>
     <div class="row2" id="a-ba"${bm === 'a' ? '' : ' hidden'}><div class="f"><label for="a-ay">العمر بالسنوات</label><input id="a-ay" type="number" inputmode="numeric" min="0" max="20" value="${ay}"></div><div class="f"><label for="a-am">وشهور</label><input id="a-am" type="number" inputmode="numeric" min="0" max="11" value="${am}"></div></div>
     <p class="err" id="a-birth-err"></p>
-    <div class="row2"><div class="f"><label for="a-mother">الأم</label><select id="a-mother"><option value="">غير مسجلة</option>${others.filter(x => x.sex === 'f').map(x => opt(x, e ? a.mother : '')).join('')}</select></div>
-    <div class="f"><label for="a-father">الأب</label><select id="a-father"><option value="">غير مسجل</option>${others.filter(x => x.sex === 'm').map(x => opt(x, e ? a.father : '')).join('')}</select></div></div>
+    <div class="row2"><div class="f"><label for="a-line">خط النسب</label><input id="a-line" type="text" maxlength="6" list="lines" autocomplete="off" value="${e ? esc(a.line || '') : ''}" placeholder="مثلاً 01"></div>
+    <div class="f"><span class="lb">النسب</span><div class="seg">${radio('a-lm', 'manual', 'يدوي', (S.prefs.lineMode || 'manual') !== 'auto')}${radio('a-lm', 'auto', 'يرث من الأم', S.prefs.lineMode === 'auto')}</div></div></div>
+    <datalist id="lines">${[...new Set(all().map(x => x.line).filter(Boolean))].map(l => `<option value="${esc(l)}"></option>`).join('')}</datalist>
+    <div class="row2"><div class="f"><label for="a-mother">الأم (الرقم التسلسلي)</label><input id="a-mother" type="text" list="serials" autocomplete="off" placeholder="مثلاً 01-011" value="${e && a.mother && S.animals.get(a.mother) ? esc(serialOf(S.animals.get(a.mother))) : ''}"></div>
+    <div class="f"><label for="a-father">الأب (الرقم التسلسلي)</label><input id="a-father" type="text" list="serials" autocomplete="off" placeholder="مثلاً 02-005" value="${e && a.father && S.animals.get(a.father) ? esc(serialOf(S.animals.get(a.father))) : ''}"></div></div>
+    <datalist id="serials">${others.map(x => `<option value="${esc(serialOf(x))}"></option>`).join('')}</datalist>
     <div class="f"><label for="a-off">رقم الوزارة (إذا مرقّم رسمياً)</label><input id="a-off" type="text" inputmode="numeric" maxlength="20" value="${e ? esc(a.official) : ''}" placeholder="اختياري"></div>
     <div class="f"><label for="a-notes">ملاحظات</label><textarea id="a-notes" maxlength="500" placeholder="اختياري">${e ? esc(a.notes) : ''}</textarea></div>
     ${e ? '<div class="actions"><button class="btn btn-gold" type="submit">حفظ التعديل</button><button class="btn" type="button" data-act="save-next">حفظ والتالي</button></div>' : '<button class="btn btn-gold btn-block" type="submit">إضافة الراس</button>'}
@@ -1692,9 +1707,17 @@ async function submitAnimal(form, next){
     birth = (ex && ex.birthApprox && ex.birth && ageMonths(ex.birth) === months) ? ex.birth : addMonths(today(), -months);
     approx = true;
   }
+  // النسب: قراءة الأم والأب من الأرقام التسلسلية
+  const momId = resolveSerial($('#a-mother').value);
+  const fatherId = resolveSerial($('#a-father').value);
+  if (momId === null || fatherId === null) { toast('ما لقينا الأم أو الأب بهذا الرقم التسلسلي. تأكد من الرقم أو اتركه فاضي.', true); return; }
+  const lm = document.querySelector('input[name="a-lm"]:checked')?.value === 'auto' ? 'auto' : 'manual';
+  if (lm !== (S.prefs.lineMode || 'manual')) { S.prefs = { ...S.prefs, lineMode: lm }; Promise.resolve(savePrefs(S.prefs)).catch(() => {}); }
+  const momA = momId && S.animals.get(momId);
+  const line = lm === 'auto' && momA ? (momA.line || '') : cleanLine($('#a-line').value);
   const f = {
     no, name:$('#a-name').value.trim(), sex:['f','m'].includes(val('a-sex')) ? val('a-sex') : 'u', breed:rememberBreed($('#a-breed').value),
-    color:$('#a-color').value.trim(), birth, birthApprox:approx, mother:$('#a-mother').value, father:$('#a-father').value,
+    color:$('#a-color').value.trim(), birth, birthApprox:approx, mother:momId, father:fatherId, line,
     official:digits($('#a-off').value.trim()), notes:$('#a-notes').value.trim(), updatedAt:nowISO()
   };
   const btns = form.querySelectorAll('button'); btns.forEach(b => { b.disabled = true; });
@@ -1895,7 +1918,7 @@ async function submitBirth(form){
   try {
     for (const l of lambs) {
       const ref = S.db.collection('animals').doc();
-      await write(() => ref.set(newAnimal({...l, breed:mom.breed || '', birth:date, birthApprox:false, mother:mom.id, father})));
+      await write(() => ref.set(newAnimal({...l, breed:mom.breed || '', birth:date, birthApprox:false, mother:mom.id, father, line:mom.line || ''})));
     }
     closeSheet();
     const nums = lambs.map(l => pad(l.no)).join(' و');
@@ -1999,7 +2022,7 @@ function cleanAnimal(a){
   if (!Number.isInteger(no) || no < 1) return null;
   const price = (a.price === null || a.price === '' || a.price === undefined || !isFinite(Number(a.price))) ? null : Number(a.price);
   return {no, name:str(a.name, 40), sex:['m','f'].includes(a.sex) ? a.sex : 'u', breed:str(a.breed, 30), color:str(a.color, 30), birth:okDate(a.birth), birthApprox:!!a.birthApprox,
-    mother:str(a.mother, 120), father:str(a.father, 120), official:str(a.official, 20), notes:str(a.notes, 500),
+    mother:str(a.mother, 120), father:str(a.father, 120), line:str(a.line, 6), official:str(a.official, 20), notes:str(a.notes, 500),
     status:STATUS[a.status] ? a.status : 'active', statusDate:okDate(a.statusDate), statusNote:str(a.statusNote, 120), price,
     events:(Array.isArray(a.events) ? a.events : []).slice(0, 1000).map(cleanEvent).filter(Boolean), createdAt:str(a.createdAt, 40) || nowISO(), updatedAt:nowISO(),
     photo:(a.photo && okId(a.photo.id)) ? {id:a.photo.id, thumb:okId(a.photo.thumb) ? a.photo.thumb : a.photo.id} : null};
@@ -2542,7 +2565,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.8.0';
+const APP_VERSION = '2.9.0';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
