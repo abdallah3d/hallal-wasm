@@ -2100,13 +2100,13 @@ const LocalDB = (() => {
     sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
     sb.auth.onAuthStateChange((evt, session) => {
       sbUser = session ? session.user : null;
-      if (evt === 'SIGNED_IN') { pull().catch(() => {}); }
+      if (evt === 'SIGNED_IN' && sbUser) { ensureOwner(sbUser.id).then(() => pull()).catch(() => {}); }
       if (evt === 'PASSWORD_RECOVERY' && typeof window.onRecovery === 'function') window.onRecovery();
       if (typeof window.onAuthChanged === 'function') window.onAuthChanged();
     });
     const { data } = await sb.auth.getSession();
     sbUser = data.session ? data.session.user : null;
-    if (sbUser) pull().catch(() => {});
+    if (sbUser) { await ensureOwner(sbUser.id).catch(() => {}); pull().catch(() => {}); }
     window.addEventListener('online', () => flush());
     return sbUser;
   }
@@ -2138,6 +2138,15 @@ const LocalDB = (() => {
     return true;
   }
   const pending = () => outbox.length;
+  // مالك البيانات المحلية: إذا دخل حساب غير المالك (أو ما له مالك مسجّل)، يُمسح الكاش قبل سحب بيانات الحساب الجديد
+  const OWNER_KEY = 'hallal-owner';
+  async function ensureOwner(uid){
+    let cur = null;
+    try { cur = localStorage.getItem(OWNER_KEY); } catch (e) {}
+    if (cur === uid) return;
+    await clearLocal();
+    try { localStorage.setItem(OWNER_KEY, uid); } catch (e) {}
+  }
   async function signInPassword(email, password){
     if (!sb) throw new Error('المزامنة غير متاحة الحين');
     const { error } = await sb.auth.signInWithPassword({ email, password });
