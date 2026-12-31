@@ -422,6 +422,16 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85) sepia(.5)
 .seg span{min-height:48px;border-radius:14px;font-weight:600}
 .sheet-h{padding-bottom:14px}
 .sec-t{letter-spacing:.2px}
+.tree-g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:8px 0}
+.tn{min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;background:rgba(255,255,255,.03);display:grid;gap:3px;justify-items:center;overflow-wrap:anywhere}
+.tn small{color:var(--ink-2);font-size:11px}
+.tn-s{direction:ltr}
+.tn-empty{color:var(--ink-2);font-size:12px}
+.tn-self{border-color:#c9973d;padding:12px;max-width:220px;width:100%;margin:0 auto}
+.tn-self b{font-size:22px;color:#f2cf82}
+.tree-warn{background:rgba(227,183,94,.1);border:1px solid rgba(227,183,94,.35);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:10px}
+.tree-lbl{grid-column:1/-1;color:var(--ink-2);font-size:12px}
+.tree-kids{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1412">
@@ -992,6 +1002,49 @@ function shareText(a){
     S.prefs.herdName
   ].filter(Boolean).join('\n');
 }
+// خريطة الأسلاف حتى جيل معيّن: id -> أقرب جيل
+function ancestorMap(id, maxGen){
+  const m = new Map();
+  const walk = (x, g) => {
+    const an = x && S.animals.get(x);
+    if (!an || g > maxGen) return;
+    if (m.has(x) && m.get(x) <= g) return;
+    m.set(x, g);
+    walk(an.mother, g + 1); walk(an.father, g + 1);
+  };
+  walk(id, 0);
+  return m;
+}
+// الأسلاف المشتركين بين الأم والأب (حتى 3 أجيال) = تنبيه قرابة
+function inbreedInfo(mom, dad){
+  if (!mom || !dad) return [];
+  const mm = ancestorMap(mom.id, 3), dm = ancestorMap(dad.id, 3);
+  const out = [];
+  for (const [id] of mm) if (dm.has(id)) out.push(S.animals.get(id));
+  return out.filter(Boolean);
+}
+function nodeHTML(id, role){
+  const x = id ? S.animals.get(id) : null;
+  if (x) return `<div class="tn"><small>${esc(role)}</small>${linkTo(x)}<small class="tn-s">${esc(serialOf(x))}</small></div>`;
+  return `<div class="tn tn-empty"><small>${esc(role)}</small>${id ? 'محذوف من السجل' : 'غير مسجل'}</div>`;
+}
+function treeBlock(a){
+  const mom = a.mother ? S.animals.get(a.mother) : null;
+  const dad = a.father ? S.animals.get(a.father) : null;
+  const kids = kidsOf(a.id);
+  const shared = inbreedInfo(mom, dad);
+  const g2 = [
+    [mom ? mom.mother : '', 'أم الأم'], [mom ? mom.father : '', 'أب الأم'],
+    [dad ? dad.mother : '', 'أم الأب'], [dad ? dad.father : '', 'أب الأب']
+  ];
+  return `<h2>شجرة النسب</h2><section class="panel">
+    ${shared.length ? `<div class="tree-warn"><b>تنبيه قرابة:</b> الأم والأب يشتركان في سلف (${shared.map(x => esc(labelOf(x))).join('، ')}). تزاوج الأقارب يضعف النسل، فراجع قبل التلقيح.</div>` : ''}
+    <div class="tree-g">${g2.map(([id, r]) => nodeHTML(id, r)).join('')}</div>
+    <div class="tree-g">${nodeHTML(a.mother, 'الأم')}${nodeHTML(a.father, 'الأب')}</div>
+    <div class="tree-g"><div class="tn tn-self"><small>هذا الراس</small><b>${pad(a.no)}</b><small class="tn-s">${esc(serialOf(a))}</small></div></div>
+    ${kids.length ? `<div class="tree-g tree-kids"><small class="tree-lbl">الأبناء (${kids.length})</small>${kids.map(k => nodeHTML(k.id, k.sex === 'f' ? 'أنثى' : k.sex === 'm' ? 'ذكر' : 'بدون جنس')).join('')}</div>` : ''}
+  </section>`;
+}
 function animalHTML(a){
   const act = isActive(a), ro = !S.canWrite;
   const rs = act ? reminders(a) : [];
@@ -1022,6 +1075,7 @@ function animalHTML(a){
     </div>
     ${a.notes ? `<p class="note-box">${esc(a.notes)}</p>` : ''}
   </section>
+  ${treeBlock(a)}
   ${ro ? '' : `<div class="acts">
     <button class="btn" type="button" data-act="vax">تطعيم</button>
     <button class="btn" type="button" data-act="treat">علاج</button>
