@@ -1,5 +1,5 @@
-const CACHE = 'hallal-v2';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png', './vendor/qrcode.js', './vendor/jspdf.umd.min.js'];
+const CACHE = 'hallal-v3';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png', './vendor/qrcode.js', './vendor/jspdf.umd.min.js', './vendor/supabase.js', './vendor/fonts/cairo-arabic-400-normal.woff2', './vendor/fonts/cairo-arabic-700-normal.woff2', './vendor/fonts/tajawal-arabic-400-normal.woff2', './vendor/fonts/tajawal-arabic-700-normal.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

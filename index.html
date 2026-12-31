@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>وسم لترقيم الحلال</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=Tajawal:wght@400;500;700&amp;display=swap">
 <style>
+/* خطوط عربية محلية: تشتغل بدون نت بعد أول تحميل */
+@font-face{font-family:"Cairo";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/cairo-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/cairo-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/cairo-arabic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/cairo-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Cairo";font-style:normal;font-weight:800;font-display:swap;src:url(vendor/fonts/cairo-arabic-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/tajawal-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/tajawal-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/tajawal-arabic-700-normal.woff2) format("woff2")}
 :root{
   --bg:#100e0b;
   --ink:#f3eee4;
@@ -81,6 +87,13 @@ h2{font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.
 .tag{position:relative;flex:none;display:inline-grid;place-items:center;min-width:56px;height:42px;padding:9px 8px 1px;border-radius:9px 9px 15px 15px;background:linear-gradient(180deg,#f2cf82,#d8a548);color:var(--gold-ink);font-family:var(--font-display);font-weight:800;font-size:16px;line-height:1;font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
 .tag::before{content:"";position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#2a2217;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
 .tag.off{filter:grayscale(1);opacity:.55}
+/* وسم الأذن: ثقب صغير في الأعلى مثل الوسم الحقيقي */
+.tag{padding-top:12px;border:1px solid rgba(255,255,255,.22)}
+.tag::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:rgba(34,24,10,.4);box-shadow:inset 0 1px 1px rgba(0,0,0,.35)}
+.row{transition:background .15s ease,transform .12s ease}
+.row:active{transform:scale(.985);background:rgba(255,255,255,.07)}
+.row-name{font-family:var(--font-display);font-weight:700;font-size:16.5px;letter-spacing:.1px}
+.row-meta{font-size:13px;color:var(--ink-2)}
 .tag.big{min-width:92px;height:70px;font-size:29px;padding-top:17px;border-radius:12px 12px 22px 22px}
 .tag.big::before{width:10px;height:10px;margin-left:-5px;top:6px}
 .pill{flex:none;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -135,6 +148,8 @@ h2{font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.
 .grp-t{font-weight:700;font-size:16px}
 .grp-d{font-size:13.5px;color:var(--ink-2)}
 .nums{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.qr-box{display:grid;justify-items:center;gap:8px;flex:none}
+.qr-no{font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1;padding:6px 16px 5px;border-radius:9px 9px 14px 14px;background:linear-gradient(180deg,#f2cf82,#d8a548);color:var(--gold-ink);font-variant-numeric:tabular-nums;letter-spacing:1px}
 .num{font-family:var(--font-display);font-weight:700;font-size:13.5px;padding:3px 9px 2px;border-radius:7px 7px 11px 11px;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(227,183,94,.3);font-variant-numeric:tabular-nums}
 .tool{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:right}
 .tool:last-child{border-bottom:0}
@@ -152,6 +167,12 @@ h2{font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.
 .sheet{width:100%;max-width:560px;max-height:92%;overflow-y:auto;overscroll-behavior:contain;background:rgba(30,27,21,.95);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border:1px solid var(--line-2);border-bottom:0;border-radius:22px 22px 0 0;padding:0 16px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease-out;outline:none}
 .sheet-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 12px;background:rgb(30,27,21)}
 .sheet-h h3{margin:0;font-family:var(--font-display);font-weight:700;font-size:19px}
+/* النوافذ المنبثقة: مقبض سحب، وحد ذهبي علوي، وظل أوضح عشان تنلفت النظر */
+.sheet-wrap{background:rgba(5,4,3,.74)}
+.sheet{border-top:2px solid rgba(227,183,94,.55);box-shadow:0 -14px 44px rgba(0,0,0,.5)}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:var(--line-2);margin:10px auto 0}
+.sheet-h{padding-top:8px}
+.sheet-h h3{color:var(--gold)}
 .icon-btn{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
 @media (min-width:640px){.sheet-wrap{align-items:center}.sheet{border-radius:22px;border-bottom:1px solid var(--line-2);max-height:86%}}
@@ -766,7 +787,7 @@ function animalHTML(a){
   <h2>السجل</h2>
   <section class="panel">${timelineHTML(a, kids, mom)}</section>
   <h2>رمز QR والمشاركة</h2>
-  <section class="panel qr">${qrSVG(deepLink(a.no), 124)}
+  <section class="panel qr"><div class="qr-box">${qrSVG(deepLink(a.no), 124)}<span class="qr-no">${pad(a.no)}</span></div>
     <div style="display:grid;gap:8px;min-width:0;flex:1"><p class="hint">امسحه بكاميرا الجوال يفتح ملف الراس ${pad(a.no)} على طول.</p>
     <button class="btn btn-sm" type="button" data-act="label">تحميل الملصق</button>
     <button class="btn btn-sm" type="button" data-act="copylink">نسخ الرابط</button>
@@ -1206,7 +1227,44 @@ function prefsHTML(){
     <div class="f"><label for="p-breeds">السلالات (كل سلالة في سطر)</label><textarea id="p-breeds" rows="5">${esc(p.breeds.join('\n'))}</textarea></div>
     <p class="err" id="p-err"></p>
     <button class="btn btn-gold btn-block" type="submit">حفظ الإعدادات</button>
-  </form>`;
+  </form>
+  <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px">
+    <b style="font-size:15px">منطقة الخطر</b>
+    <p class="hint">يمسح كل الحلال من هذا الجهاز. إذا كنت مسجل دخول، بياناتك تبقى في السحابة وترجع لما تدخل.</p>
+    <button class="btn btn-danger btn-block" type="button" data-act="wipe-1">مسح كل البيانات من هذا الجهاز</button>
+  </div>`;
+}
+function wipeStep1(){
+  openSheet('مسح كل البيانات (1 من 2)', `<div style="display:grid;gap:10px">
+    <p class="hint">قبل ما تكمل، تبي تحمّل نسخة احتياطية؟ ينفعك لو احتجت ترجع البيانات.</p>
+    <button class="btn btn-gold" type="button" data-act="wipe-backup">حمّل نسخة احتياطية وكمّل</button>
+    <button class="btn" type="button" data-act="wipe-skip">كمّل بدون نسخة</button>
+    <button class="btn" type="button" data-act="close">إلغاء</button>
+  </div>`);
+}
+function wipeStep2(){
+  openSheet('تأكيد أخير (2 من 2)', `<div style="display:grid;gap:10px">
+    <p class="hint">هذي الخطوة ما ترجع. اكتب <b>امسح</b> في المربع تحت عشان تكمل.</p>
+    <input id="wipe-word" type="text" autocomplete="off" placeholder="امسح" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:inherit">
+    <p class="err" id="wipe-err"></p>
+    <button class="btn btn-danger btn-block" type="button" data-act="wipe-go">امسح الكل نهائياً من هذا الجهاز</button>
+    <button class="btn btn-block" type="button" data-act="close">إلغاء</button>
+  </div>`);
+}
+async function wipeGo(){
+  const word = (($('#wipe-word') || {}).value || '').trim();
+  const err = $('#wipe-err');
+  if (word !== 'امسح') { if (err) err.textContent = 'اكتب كلمة «امسح» بالضبط عشان تكمل.'; return; }
+  try {
+    if (LocalDB.account()) {
+      const done = await LocalDB.signOut();
+      if (!done) { if (err) err.textContent = 'فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.'; return; }
+    } else {
+      await LocalDB.clearLocal();
+    }
+    closeSheet(); toast('انمسحت البيانات من هذا الجهاز');
+    setTimeout(() => location.reload(), 800);
+  } catch (e) { toast(errMsg(e), true); }
 }
 function backupHTML(){
   return `<div style="display:grid;gap:10px">
@@ -1815,6 +1873,10 @@ document.addEventListener('click', e => {
     case 'camps': openCamps(); break;
     case 'delcamp': delCampFlow(ds.id); break;
     case 'prefs': openSheet('الإعدادات', prefsHTML()); break;
+    case 'wipe-1': wipeStep1(); break;
+    case 'wipe-backup': exportJSON(); wipeStep2(); break;
+    case 'wipe-skip': wipeStep2(); break;
+    case 'wipe-go': wipeGo(); break;
     case 'vax': if (a) openSheet('تطعيم الراس ' + pad(a.no), vaxFormHTML({mode:'one', aid:a.id})); break;
     case 'treat': if (a) openSheet('علاج الراس ' + pad(a.no), evFormHTML('treat')); break;
     case 'weight': if (a) openSheet('وزن الراس ' + pad(a.no), evFormHTML('weight')); break;
@@ -2023,7 +2085,29 @@ const LocalDB = (() => {
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
     if (error) throw error;
   }
-  async function signOut(){ if (sb) await sb.auth.signOut(); sbUser = null; }
+  async function signInGoogle(){
+    if (!sb) throw new Error('المزامنة غير متاحة الحين');
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    if (error) throw error;
+  }
+  // مسح بيانات الجهاز المحلية (البيانات تبقى في السحابة)
+  async function clearLocal(){
+    mem.clear();
+    if (idb) await new Promise((res, rej) => { const tx = idb.transaction(STORE, 'readwrite'); tx.objectStore(STORE).clear(); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+    try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith(PFX)) localStorage.removeItem(k); } } catch (e) {}
+    outbox = []; saveOutbox(); notify();
+  }
+  // يرفع التغييرات المعلّقة أولاً، ثم يسجل الخروج ويمسح الجهاز. يرجع false إذا بقي شي ما انرفع.
+  async function signOut(){
+    if (!sb) return false;
+    await flush();
+    if (outbox.length) return false;
+    await sb.auth.signOut();
+    sbUser = null;
+    await clearLocal();
+    return true;
+  }
+  const pending = () => outbox.length;
   const account = () => sbUser ? (sbUser.email || 'حساب') : null;
   function snapshotFor(s){
     if (s.kind === 'col') {
@@ -2051,10 +2135,13 @@ const LocalDB = (() => {
     };
   }
   const db = { collection: colRef, doc: docRef };
-  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signOut, account };
+  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInGoogle, signOut, clearLocal, account, pending };
 })();
 function authBar(){
   if (window.claude) return;
+  const acc = LocalDB.account();
+  if (!acc) { showWelcome(); return; }
+  hideWelcome();
   let bar = document.getElementById('authBar');
   if (!bar) {
     bar = document.createElement('div');
@@ -2063,19 +2150,56 @@ function authBar(){
     document.body.appendChild(bar);
   }
   document.body.style.paddingTop = '52px';
-  const acc = LocalDB.account();
-  if (acc) {
-    bar.innerHTML = '<span style="flex:1">المزامنة مفعّلة: ' + acc.replace(/</g, '') + '</span><button id="authOut" style="padding:6px 10px;border-radius:10px;background:none;border:1px solid #3a342a;color:inherit">خروج</button>';
-    bar.querySelector('#authOut').onclick = async () => { await LocalDB.signOut(); authBar(); toast('طلعت من المزامنة'); };
-  } else {
-    bar.innerHTML = '<input id="authMail" type="email" placeholder="بريدك للمزامنة بين الأجهزة" style="flex:1;min-width:0;padding:8px;border-radius:10px;border:1px solid #3a342a;background:#15130f;color:inherit"><button id="authGo" style="padding:8px 12px;border-radius:10px;background:#c9a24a;border:none;color:#111">أرسل الرابط</button>';
-    bar.querySelector('#authGo').onclick = async () => {
-      const m = bar.querySelector('#authMail').value.trim();
-      if (!m) return toast('اكتب البريد أولاً', true);
-      try { await LocalDB.signIn(m); toast('أرسلنا رابط الدخول على بريدك'); }
-      catch (e) { toast(errMsg(e), true); }
-    };
+  bar.innerHTML = '<span style="flex:1">المزامنة مفعّلة: ' + acc.replace(/</g, '') + '</span><button id="authOut" style="padding:6px 10px;border-radius:10px;background:none;border:1px solid #3a342a;color:inherit">خروج</button>';
+  bar.querySelector('#authOut').onclick = async () => {
+    const msg = 'عند تسجيل الخروج:\n• يُرفع أي تغيير ما انحفظ في السحابة.\n• يُمسح الحلال المحفوظ على هذا الجهاز.\n• بياناتك تبقى في حسابك، وترجع تشوفها لما تسجل دخول بنفس البريد أو Google.\n\nتبي تطلع؟';
+    if (!confirm(msg)) return;
+    try {
+      const done = await LocalDB.signOut();
+      if (!done) toast('فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.', true);
+      else toast('طلعت، وتم مسح البيانات من هذا الجهاز');
+    } catch (e) { toast(errMsg(e), true); }
+  };
+}
+function hideWelcome(){
+  const w = document.getElementById('welcome');
+  if (w) w.remove();
+  const bar = document.getElementById('authBar');
+  if (!bar) document.body.style.paddingTop = '';
+}
+function showWelcome(){
+  const old = document.getElementById('authBar');
+  if (old) old.remove();
+  document.body.style.paddingTop = '';
+  let w = document.getElementById('welcome');
+  if (!w) {
+    w = document.createElement('div');
+    w.id = 'welcome';
+    w.style.cssText = 'position:fixed;inset:0;z-index:95;background:#15130f;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;font-size:15px';
+    document.body.appendChild(w);
   }
+  w.innerHTML =
+    '<div style="max-width:380px;width:100%;text-align:center;color:#f3ead7">' +
+      '<div style="font-size:36px;font-weight:700;color:#c9a24a">وسم</div>' +
+      '<div style="margin:4px 0 20px;color:#a79e8a">ترقيم الحلال وسجل كل رأس في مكان واحد</div>' +
+      '<div style="background:#221f19;border:1px solid #3a342a;border-radius:16px;padding:18px;text-align:right">' +
+        '<p style="margin:0 0 14px;line-height:1.7">سجّل دخولك عشان تُحفظ بياناتك في حسابك، وتشوفها من أي جهاز.</p>' +
+        '<button id="wGoogle" style="width:100%;padding:12px;border-radius:12px;background:#fff;color:#111;border:none;font-weight:600">تسجيل الدخول بـ Google</button>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin:14px 0;color:#7a7263;font-size:13px"><span style="flex:1;height:1px;background:#3a342a"></span>أو<span style="flex:1;height:1px;background:#3a342a"></span></div>' +
+        '<input id="wMail" type="email" placeholder="بريدك الإلكتروني" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #3a342a;background:#15130f;color:inherit;margin-bottom:8px">' +
+        '<button id="wMailGo" style="width:100%;padding:12px;border-radius:12px;background:#c9a24a;color:#111;border:none;font-weight:600">أرسل رابط الدخول</button>' +
+        '<p style="margin:12px 0 0;font-size:12px;color:#7a7263;line-height:1.6">رابط الدخول يوصل على بريدك، افتحه من نفس الجهاز.</p>' +
+      '</div>' +
+    '</div>';
+  w.querySelector('#wGoogle').onclick = async () => {
+    try { await LocalDB.signInGoogle(); } catch (e) { toast(errMsg(e), true); }
+  };
+  w.querySelector('#wMailGo').onclick = async () => {
+    const m = w.querySelector('#wMail').value.trim();
+    if (!m) return toast('اكتب البريد أولاً', true);
+    try { await LocalDB.signIn(m); toast('أرسلنا رابط الدخول على بريدك'); }
+    catch (e) { toast(errMsg(e), true); }
+  };
 }
 async function init(){
   route();
