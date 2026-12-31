@@ -1234,6 +1234,11 @@ function prefsHTML(){
     <p class="err" id="p-err"></p>
     <button class="btn btn-gold btn-block" type="submit">حفظ الإعدادات</button>
   </form>
+  ${LocalDB.account() ? `<div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px">
+    <b style="font-size:15px">الحساب</b>
+    <p class="hint">مسجل باسم: ${esc(LocalDB.account())}</p>
+    <button class="btn btn-block" type="button" data-act="setpw">تعيين أو تغيير كلمة المرور</button>
+  </div>` : ''}
   <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px">
     <b style="font-size:15px">منطقة الخطر</b>
     <p class="hint">يمسح كل الحلال من هذا الجهاز. إذا كنت مسجل دخول، بياناتك تبقى في السحابة وترجع لما تدخل.</p>
@@ -1879,6 +1884,18 @@ document.addEventListener('click', e => {
     case 'camps': openCamps(); break;
     case 'delcamp': delCampFlow(ds.id); break;
     case 'prefs': openSheet('الإعدادات', prefsHTML()); break;
+    case 'setpw': openSheet('كلمة المرور', `<div style="display:grid;gap:10px">
+      <p class="hint">بعد ما تعيّنها تقدر تدخل بالإيميل وكلمة المرور بدون ما تنتظر الرابط.</p>
+      <input id="pw-new" type="password" autocomplete="new-password" placeholder="كلمة المرور (6 أحرف أو أكثر)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:inherit">
+      <p class="err" id="pw-err"></p>
+      <button class="btn btn-gold btn-block" type="button" data-act="setpw-save">حفظ كلمة المرور</button>
+    </div>`); break;
+    case 'setpw-save': {
+      const v = (($('#pw-new') || {}).value || ''), err = $('#pw-err');
+      if (v.length < 6) { if (err) err.textContent = 'لازم تكون 6 أحرف أو أكثر.'; break; }
+      LocalDB.setPassword(v).then(() => { closeSheet(); toast('تم حفظ كلمة المرور'); }).catch(e => { if (err) err.textContent = errMsg(e); });
+      break;
+    }
     case 'wipe-1': wipeStep1(); break;
     case 'wipe-backup': exportJSON(); wipeStep2(); break;
     case 'wipe-skip': wipeStep2(); break;
@@ -2084,6 +2101,7 @@ const LocalDB = (() => {
     sb.auth.onAuthStateChange((evt, session) => {
       sbUser = session ? session.user : null;
       if (evt === 'SIGNED_IN') { pull().catch(() => {}); }
+      if (evt === 'PASSWORD_RECOVERY' && typeof window.onRecovery === 'function') window.onRecovery();
       if (typeof window.onAuthChanged === 'function') window.onAuthChanged();
     });
     const { data } = await sb.auth.getSession();
@@ -2120,6 +2138,27 @@ const LocalDB = (() => {
     return true;
   }
   const pending = () => outbox.length;
+  async function signInPassword(email, password){
+    if (!sb) throw new Error('المزامنة غير متاحة الحين');
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  }
+  async function signUpPassword(email, password){
+    if (!sb) throw new Error('المزامنة غير متاحة الحين');
+    const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) throw error;
+    return data;
+  }
+  async function resetPassword(email){
+    if (!sb) throw new Error('المزامنة غير متاحة الحين');
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    if (error) throw error;
+  }
+  async function setPassword(password){
+    if (!sb) throw new Error('المزامنة غير متاحة الحين');
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) throw error;
+  }
   const account = () => sbUser ? (sbUser.email || 'حساب') : null;
   function snapshotFor(s){
     if (s.kind === 'col') {
@@ -2147,7 +2186,7 @@ const LocalDB = (() => {
     };
   }
   const db = { collection: colRef, doc: docRef };
-  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInGoogle, signOut, clearLocal, account, pending };
+  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInGoogle, signInPassword, signUpPassword, resetPassword, setPassword, signOut, clearLocal, account, pending };
 })();
 function authBar(){
   if (window.claude) return;
@@ -2179,6 +2218,7 @@ function hideWelcome(){
   const bar = document.getElementById('authBar');
   if (!bar) document.body.style.paddingTop = '';
 }
+let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
   if (old) old.remove();
@@ -2190,27 +2230,80 @@ function showWelcome(){
     w.style.cssText = 'position:fixed;inset:0;z-index:95;background:#15130f;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;font-size:15px';
     document.body.appendChild(w);
   }
+  const inp = 'width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #3a342a;background:#15130f;color:inherit;margin-bottom:8px';
+  const tab = (k, l) => '<button type="button" data-w="' + k + '" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:600;background:' + (wMode === k ? '#c9a24a' : 'transparent') + ';color:' + (wMode === k ? '#111' : '#a79e8a') + '">' + l + '</button>';
   w.innerHTML =
     '<div style="max-width:380px;width:100%;text-align:center;color:#f3ead7">' +
       '<div style="font-size:36px;font-weight:700;color:#c9a24a">وسم</div>' +
       '<div style="margin:4px 0 20px;color:#a79e8a">ترقيم الحلال وسجل كل رأس في مكان واحد</div>' +
       '<div style="background:#221f19;border:1px solid #3a342a;border-radius:16px;padding:18px;text-align:right">' +
-        '<p style="margin:0 0 14px;line-height:1.7">سجّل دخولك عشان تُحفظ بياناتك في حسابك، وتشوفها من أي جهاز.</p>' +
-        '<button id="wGoogle" style="width:100%;padding:12px;border-radius:12px;background:#fff;color:#111;border:none;font-weight:600">تسجيل الدخول بـ Google</button>' +
+        '<div style="display:flex;gap:6px;background:#15130f;border-radius:12px;padding:4px;margin-bottom:14px">' + tab('in', 'تسجيل الدخول') + tab('up', 'حساب جديد') + '</div>' +
+        '<input id="wMail" type="email" placeholder="بريدك الإلكتروني" style="' + inp + '">' +
+        '<input id="wPass" type="password" placeholder="كلمة المرور" style="' + inp + '">' +
+        '<button id="wGo" type="button" style="width:100%;padding:12px;border-radius:12px;background:#c9a24a;color:#111;border:none;font-weight:600">' + (wMode === 'in' ? 'دخول' : 'إنشاء الحساب') + '</button>' +
+        (wMode === 'in'
+          ? '<button id="wForgot" type="button" style="margin-top:8px;background:none;border:none;color:#c9a24a;font-size:13px;width:100%">نسيت كلمة المرور؟</button>'
+          : '<p style="margin:8px 0 0;font-size:12px;color:#7a7263;line-height:1.6">كلمة المرور 6 أحرف أو أكثر. بيوصلك إيميل تأكيد.</p>') +
         '<div style="display:flex;align-items:center;gap:8px;margin:14px 0;color:#7a7263;font-size:13px"><span style="flex:1;height:1px;background:#3a342a"></span>أو<span style="flex:1;height:1px;background:#3a342a"></span></div>' +
-        '<input id="wMail" type="email" placeholder="بريدك الإلكتروني" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #3a342a;background:#15130f;color:inherit;margin-bottom:8px">' +
-        '<button id="wMailGo" style="width:100%;padding:12px;border-radius:12px;background:#c9a24a;color:#111;border:none;font-weight:600">أرسل رابط الدخول</button>' +
-        '<p style="margin:12px 0 0;font-size:12px;color:#7a7263;line-height:1.6">رابط الدخول يوصل على بريدك، افتحه من نفس الجهاز.</p>' +
+        '<button id="wGoogle" type="button" style="width:100%;padding:12px;border-radius:12px;background:#fff;color:#111;border:none;font-weight:600">تسجيل الدخول بـ Google</button>' +
+        '<button id="wLink" type="button" style="margin-top:8px;background:none;border:none;color:#a79e8a;font-size:13px;width:100%">أرسل لي رابط دخول بدل كلمة المرور</button>' +
       '</div>' +
     '</div>';
+  w.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wMode = b.dataset.w; showWelcome(); });
+  const mail = () => w.querySelector('#wMail').value.trim();
+  const pass = () => w.querySelector('#wPass').value;
+  w.querySelector('#wGo').onclick = async () => {
+    if (!mail()) return toast('اكتب الإيميل أولاً', true);
+    if (!pass()) return toast('اكتب كلمة المرور', true);
+    try {
+      if (wMode === 'in') await LocalDB.signInPassword(mail(), pass());
+      else {
+        const r = await LocalDB.signUpPassword(mail(), pass());
+        toast(r && r.session ? 'تم إنشاء الحساب' : 'أرسلنا رابط تأكيد على إيميلك. افتحه ثم ارجع وادخل.');
+      }
+    } catch (e) { toast(errMsg(e), true); }
+  };
+  const forgot = w.querySelector('#wForgot');
+  if (forgot) forgot.onclick = async () => {
+    if (!mail()) return toast('اكتب الإيميل أولاً', true);
+    try { await LocalDB.resetPassword(mail()); toast('أرسلنا رابط تغيير كلمة المرور على إيميلك'); }
+    catch (e) { toast(errMsg(e), true); }
+  };
+  w.querySelector('#wLink').onclick = async () => {
+    if (!mail()) return toast('اكتب الإيميل أولاً', true);
+    try { await LocalDB.signIn(mail()); toast('أرسلنا رابط الدخول على إيميلك'); }
+    catch (e) { toast(errMsg(e), true); }
+  };
   w.querySelector('#wGoogle').onclick = async () => {
     try { await LocalDB.signInGoogle(); } catch (e) { toast(errMsg(e), true); }
   };
-  w.querySelector('#wMailGo').onclick = async () => {
-    const m = w.querySelector('#wMail').value.trim();
-    if (!m) return toast('اكتب البريد أولاً', true);
-    try { await LocalDB.signIn(m); toast('أرسلنا رابط الدخول على بريدك'); }
-    catch (e) { toast(errMsg(e), true); }
+}
+// شاشة تعيين كلمة مرور جديدة (بعد فتح رابط نسيت كلمة المرور)
+function showNewPassword(){
+  let w = document.getElementById('newpw');
+  if (!w) {
+    w = document.createElement('div');
+    w.id = 'newpw';
+    w.style.cssText = 'position:fixed;inset:0;z-index:96;background:#15130f;display:flex;align-items:center;justify-content:center;padding:24px;font-size:15px';
+    document.body.appendChild(w);
+  }
+  const inp = 'width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #3a342a;background:#15130f;color:inherit;margin-bottom:8px';
+  w.innerHTML =
+    '<div style="max-width:380px;width:100%;text-align:center;color:#f3ead7">' +
+      '<div style="font-size:24px;font-weight:700;color:#c9a24a;margin-bottom:14px">عيّن كلمة مرور جديدة</div>' +
+      '<div style="background:#221f19;border:1px solid #3a342a;border-radius:16px;padding:18px;text-align:right">' +
+        '<input id="npw1" type="password" placeholder="كلمة المرور الجديدة" autocomplete="new-password" style="' + inp + '">' +
+        '<input id="npw2" type="password" placeholder="أعد كتابتها" autocomplete="new-password" style="' + inp + '">' +
+        '<p id="npwErr" style="color:#f37a7a;font-size:13px;min-height:18px;margin:4px 0 8px"></p>' +
+        '<button id="npwGo" type="button" style="width:100%;padding:12px;border-radius:12px;background:#c9a24a;color:#111;border:none;font-weight:600">حفظ كلمة المرور</button>' +
+      '</div>' +
+    '</div>';
+  w.querySelector('#npwGo').onclick = async () => {
+    const a = w.querySelector('#npw1').value, b = w.querySelector('#npw2').value, err = w.querySelector('#npwErr');
+    if (a.length < 6) { err.textContent = 'كلمة المرور لازم تكون 6 أحرف أو أكثر.'; return; }
+    if (a !== b) { err.textContent = 'الكلمتين ما تطابقون.'; return; }
+    try { await LocalDB.setPassword(a); w.remove(); toast('تم حفظ كلمة المرور'); }
+    catch (e) { err.textContent = errMsg(e); }
   };
 }
 async function init(){
@@ -2225,6 +2318,7 @@ async function init(){
   if (!window.claude) {
     try { await LocalDB.connect(); } catch (e) {}
     window.onAuthChanged = authBar;
+    window.onRecovery = showNewPassword;
     authBar();
   }
   if (user && typeof user.can === 'function') {
