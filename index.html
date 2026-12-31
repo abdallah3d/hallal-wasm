@@ -481,6 +481,8 @@ const IC = {
   prefs:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   edit:'<path d="M4 20h4.5L19.5 9a2.1 2.1 0 0 0-3-3L5.5 17z"/><path d="M14 7l3 3"/>',
   report:'<path d="M3.5 20.5h17"/><rect x="5.5" y="11" width="3" height="7.5" rx="1"/><rect x="10.5" y="6.5" width="3" height="12" rx="1"/><rect x="15.5" y="9" width="3" height="9.5" rx="1"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
   mate:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>'
 };
 const svg = (n, s=22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
@@ -1192,6 +1194,7 @@ function toolsHTML(){
     ${ro || !ewes ? '' : tool('bulkmate', 'تلقيح جماعي', 'سجّل إطلاق الفحل مع مجموعة نعاج، والولادة تنحسب تلقائياً', 'mate')}
     ${n ? tool('labels', 'ملصقات الأرقام مع QR', 'ملف PDF جاهز للطباعة', 'qr') : ''}
     ${n ? tool('csv', 'تصدير Excel', 'جدول بكل الرؤوس وبياناتها (CSV)', 'export') : ''}
+    ${LocalDB.account() ? tool('account', 'الحساب', 'الإيميل، المزامنة، كلمة المرور، وتسجيل الخروج', 'user') : ''}
     ${tool('backup', 'نسخة احتياطية', 'حفظ كل البيانات في ملف واسترجاعها', 'backup')}
     ${S.camps.size ? tool('camps', 'السجلات الجماعية السابقة', S.camps.size + ' تسجيل: تطعيم وتلقيح', 'history') : ''}
     ${ro ? '' : tool('prefs', 'الإعدادات', 'اسم الحلال، التطعيمات، السلالات، التقويم', 'prefs')}
@@ -1394,6 +1397,29 @@ function labelsSum(){
   const n = active().filter(x => x.no >= a && x.no <= b).length;
   el.textContent = n ? `بيطلع ${n} ملصق في ${unit(Math.ceil(n / per), 'صفحة', 'صفحتين', 'صفحات', 'صفحة')}` : 'ما فيه رؤوس في الحلال بهالأرقام.';
 }
+function accountHTML(){
+  const acc = LocalDB.account();
+  const pend = LocalDB.pending();
+  if (!acc) return `<div style="display:grid;gap:12px">
+    <p class="hint">أنت تستخدم التطبيق بدون حساب. البيانات تبقى على هذا الجهاز فقط.</p>
+    <button class="btn btn-gold btn-block" type="button" data-act="login">تسجيل الدخول أو إنشاء حساب</button>
+  </div>`;
+  const initial = esc(acc.trim().charAt(0).toUpperCase() || '?');
+  const row = (k, v) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)"><span style="color:var(--ink-2)">${k}</span><span style="text-align:left;overflow-wrap:anywhere">${v}</span></div>`;
+  return `<div style="display:grid;gap:14px">
+    <div style="display:flex;align-items:center;gap:14px;padding:6px 2px">
+      <span style="flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#f7d98e,#d9a449);color:#1d1407;font-family:var(--font-display);font-weight:800;font-size:22px">${initial}</span>
+      <div style="min-width:0"><b style="display:block;font-size:16px;overflow-wrap:anywhere">${esc(acc)}</b><span class="hint">حسابك في وسم</span></div>
+    </div>
+    <div class="panel" style="overflow:hidden">
+      ${row('المزامنة', '<span style="color:var(--ok)">● مفعلة</span>')}
+      ${row('تغييرات بانتظار الرفع', pend ? esc(pend) : 'ما فيه')}
+    </div>
+    <p class="hint" style="line-height:1.7">بياناتك تُحفظ على هذا الجهاز أولاً، وترفع للسحابة تلقائياً عند توفر النت، فتقدر تستخدمها من أي جهاز تسجل فيه بنفس الإيميل.</p>
+    <button class="btn btn-block" type="button" data-act="setpw">تعيين أو تغيير كلمة المرور</button>
+    <button class="btn btn-danger btn-block" type="button" data-act="logout">تسجيل الخروج</button>
+  </div>`;
+}
 function prefsHTML(){
   const p = S.prefs;
   return `<form id="prefsForm" novalidate>
@@ -1405,11 +1431,6 @@ function prefsHTML(){
     <p class="err" id="p-err"></p>
     <button class="btn btn-gold btn-block" type="submit">حفظ الإعدادات</button>
   </form>
-  ${LocalDB.account() ? `<div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px">
-    <b style="font-size:15px">الحساب</b>
-    <p class="hint">مسجل باسم: ${esc(LocalDB.account())}</p>
-    <button class="btn btn-block" type="button" data-act="setpw">تعيين أو تغيير كلمة المرور</button>
-  </div>` : ''}
   <div id="whatsNew" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:10px">
     <b style="font-size:15px">ما الجديد</b>
     <p class="hint">جاري التحميل…</p>
@@ -2065,6 +2086,9 @@ document.addEventListener('click', e => {
     case 'camps': openCamps(); break;
     case 'delcamp': delCampFlow(ds.id); break;
     case 'prefs': openSheet('الإعدادات', prefsHTML()); loadWhatsNew(); break;
+    case 'account': openSheet('الحساب', accountHTML()); break;
+    case 'logout': signOutFlow(); break;
+    case 'login': closeSheet(); showWelcome(); break;
     case 'setpw': openSheet('كلمة المرور', `<div style="display:grid;gap:10px">
       <p class="hint">بعد ما تعيّنها تقدر تدخل بالإيميل وكلمة المرور بدون ما تنتظر الرابط.</p>
       <input id="pw-new" type="password" autocomplete="new-password" placeholder="كلمة المرور (6 أحرف أو أكثر)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:inherit">
@@ -2398,24 +2422,19 @@ function authBar(){
   const acc = LocalDB.account();
   if (!acc) { showWelcome(); return; }
   hideWelcome();
-  let bar = document.getElementById('authBar');
-  if (!bar) {
-    bar = document.createElement('div');
-    bar.id = 'authBar';
-    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:80;background:#221f19;border-bottom:1px solid #3a342a;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;gap:8px;align-items:center;font-size:14px';
-    document.body.appendChild(bar);
-  }
-  document.body.style.paddingTop = 'calc(52px + env(safe-area-inset-top))';
-  bar.innerHTML = '<span style="flex:1">المزامنة مفعّلة: ' + acc.replace(/</g, '') + '</span><button id="authOut" style="padding:6px 10px;border-radius:10px;background:none;border:1px solid #3a342a;color:inherit">خروج</button>';
-  bar.querySelector('#authOut').onclick = async () => {
-    const msg = 'عند تسجيل الخروج:\n• يُرفع أي تغيير ما انحفظ في السحابة.\n• يُمسح الحلال المحفوظ على هذا الجهاز.\n• بياناتك تبقى في حسابك، وترجع تشوفها لما تسجل دخول بنفس البريد.\n\nتبي تطلع؟';
-    if (!confirm(msg)) return;
-    try {
-      const done = await LocalDB.signOut();
-      if (!done) toast('فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.', true);
-      else toast('طلعت، وتم مسح البيانات من هذا الجهاز');
-    } catch (e) { toast(errMsg(e), true); }
-  };
+  // الحساب صار له قسم خاص في الأدوات، فما فيه شريط علوي
+  document.getElementById('authBar')?.remove();
+  document.body.style.paddingTop = '';
+}
+// تسجيل الخروج (يُستدعى من قسم الحساب)
+async function signOutFlow(){
+  const msg = 'عند تسجيل الخروج:\n• يُرفع أي تغيير ما انحفظ في السحابة.\n• يُمسح الحلال المحفوظ على هذا الجهاز.\n• بياناتك تبقى في حسابك، وترجع تشوفها لما تسجل دخول بنفس البريد.\n\nتبي تطلع؟';
+  if (!confirm(msg)) return;
+  try {
+    const done = await LocalDB.signOut();
+    if (!done) toast('فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.', true);
+    else { closeSheet(); toast('طلعت، وتم مسح البيانات من هذا الجهاز'); }
+  } catch (e) { toast(errMsg(e), true); }
 }
 function hideWelcome(){
   const w = document.getElementById('welcome');
@@ -2424,7 +2443,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
