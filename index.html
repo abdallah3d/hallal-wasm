@@ -2329,7 +2329,7 @@ const LocalDB = (() => {
   // سجل التحديثات (جدول عام للقراءة فقط)
   async function releases(){
     if (!sb) return null;
-    const { data, error } = await sb.from('hallal_releases').select('version,released_on,title,notes').order('released_on', { ascending: false }).limit(30);
+    const { data, error } = await sb.from('hallal_releases').select('version,released_on,title,notes').order('released_on', { ascending: false }).order('version', { ascending: false }).limit(30);
     if (error) return null;
     return data || [];
   }
@@ -2443,7 +2443,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.4.1';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
