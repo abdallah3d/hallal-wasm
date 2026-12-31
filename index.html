@@ -103,6 +103,10 @@ h2{font-family:var(--font-display);font-weight:700;font-size:18px;line-height:1.
 .p-none{background:var(--glass-2);color:var(--ink-2);font-weight:500}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:13px;border:1px solid var(--line-2);background:rgba(255,255,255,.06);font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);text-align:center}
 .btn:hover{background:rgba(255,255,255,.1)}
+/* تفاعل الضغط: تصغير خفيف فوراً عشان يحس المستخدم إن الضغطة انسجلت */
+.btn,.chip,.tag-btn,.icon-btn,.row,.tab,button[data-act],button[data-tab],button[data-filter]{transition:transform .12s ease,background .15s ease,box-shadow .15s ease,filter .15s ease}
+.btn:active,.chip:active,.icon-btn:active,button[data-act]:active,button[data-tab]:active,button[data-filter]:active{transform:scale(.95)}
+.btn-gold:active,.btn-danger:active{box-shadow:0 0 0 3px rgba(227,183,94,.18)}
 .btn-gold{background:linear-gradient(180deg,#f2cf82,#dba94c);color:var(--gold-ink);border-color:transparent;font-weight:700}
 .btn-gold:hover{background:linear-gradient(180deg,#f5d690,#e0b056)}
 .btn-danger{color:var(--late);border-color:rgba(243,122,122,.35)}
@@ -1911,6 +1915,12 @@ document.addEventListener('error', e => {
   if (t && t.tagName === 'IMG' && !t.dataset.broken) { t.dataset.broken = '1'; if (t.classList.contains('photo')) t.style.display = 'none'; else t.style.visibility = 'hidden'; }
 }, true);
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+// اهتزاز خفيف عند الضغط على الأزرار (يشتغل على أغلب أجهزة أندرويد؛ آيفون يتجاهله بهدوء)
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest && e.target.closest('button, .btn, .chip, .row, a.btn');
+  if (!el || el.disabled) return;
+  if (navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
+}, { passive: true });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
   if (e.key === 'Enter' && e.target.id === 'q') { e.preventDefault(); openExact(); }
