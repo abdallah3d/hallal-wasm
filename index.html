@@ -2646,6 +2646,12 @@ async function publicView(uid, no){
         <h2 style="margin:0">${esc(a.name || 'حلال ' + pad(a.no))}</h2>
       </section>
       <section class="panel" style="overflow:hidden">${rows.map(([k, v]) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)"><span style="color:var(--ink-2)">${k}</span><b style="text-align:left;overflow-wrap:anywhere">${esc(String(v))}</b></div>`).join('')}</section>
+      <section class="panel" style="padding:18px 16px;display:grid;gap:10px">
+        <b style="font-size:16px">طلب نسخة خاصة لك</b>
+        <p class="hint" style="line-height:1.7">تبي وسم لحلالك؟ تواصل معي مباشرة:</p>
+        <a class="btn btn-gold btn-block" href="https://wa.me/966531273297?text=${encodeURIComponent('أبي نسخة من وسم لحلالي')}" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn btn-block" href="mailto:abdallah3d.h1@gmail.com?subject=${encodeURIComponent('طلب نسخة من وسم')}">إيميل</a>
+      </section>
       <p class="hint" style="text-align:center">بيانات للعرض فقط.</p>
     </div>`;
   } catch (e) {
