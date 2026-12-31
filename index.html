@@ -406,6 +406,18 @@ h2{font-weight:800;letter-spacing:.1px}
 /* خمسة تبويبات */
 .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .tab{font-size:12px}
+/* ترتيب النماذج */
+
+/* ===== ترتيب النماذج والتواريخ ===== */
+.f{margin-bottom:18px;gap:8px}
+.f>label,.f>.lb{font-size:14.5px;font-weight:600;color:var(--ink)}
+.row2{gap:12px}
+input[type=date]{color-scheme:dark;min-height:50px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85) sepia(.5) saturate(4) hue-rotate(5deg);opacity:.95;cursor:pointer;padding:6px;margin-inline-start:4px}
+.f input:not([type=radio]):not([type=checkbox]),.f select,.f textarea{min-height:50px;border-radius:14px}
+.seg span{min-height:48px;border-radius:14px;font-weight:600}
+.sheet-h{padding-bottom:14px}
+.sec-t{letter-spacing:.2px}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f1412">
@@ -1207,6 +1219,18 @@ function toolsHTML(){
 
 /* ---------- forms ---------- */
 const radio = (name, value, label, checked) => `<label><input type="radio" id="${name}-${value}" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
+// قائمة السلالات المقترحة، وأي سلالة يكتبها المستخدم تنضاف تلقائياً للقائمة
+function breedDatalist(){
+  return '<datalist id="breedList">' + S.prefs.breeds.map(b => '<option value="' + esc(b) + '"></option>').join('') + '</datalist>';
+}
+function rememberBreed(v){
+  const n = String(v || '').trim().slice(0, 30);
+  if (n && !S.prefs.breeds.includes(n)) {
+    S.prefs = { ...S.prefs, breeds: [...S.prefs.breeds, n] };
+    Promise.resolve(savePrefs(S.prefs)).catch(() => {});
+  }
+  return n;
+}
 function breedOptions(sel){
   const L = S.prefs.breeds.slice();
   if (sel && !L.includes(sel)) L.push(sel);
@@ -1218,7 +1242,7 @@ function batchFormHTML(count, start){
     <div class="f"><label for="b-start">يبدأ من الرقم</label><input id="b-start" type="number" inputmode="numeric" min="1" value="${start}"></div></div>
     <p class="hint" id="b-range" style="margin:-6px 0 12px">${rangeText(count, start)}</p>
     <div class="f"><span class="lb">الجنس</span><div class="seg">${radio('b-sex', 'u', 'غير محدد', true)}${radio('b-sex', 'f', 'إناث')}${radio('b-sex', 'm', 'ذكور')}</div></div>
-    <div class="f"><label for="b-breed">السلالة</label><select id="b-breed">${breedOptions('')}</select></div>
+    <div class="f"><label for="b-breed">السلالة</label><input id="b-breed" list="breedList" autocomplete="off" placeholder="اختر أو اكتب سلالة جديدة">${breedDatalist()}</div>
     <div class="f"><span class="lb">العمر</span><div class="seg">${radio('b-age', 'u', 'غير معروف', true)}${radio('b-age', 'a', 'تقريبي')}</div></div>
     <div class="row2" id="b-agebox" hidden><div class="f"><label for="b-ay">سنوات</label><input id="b-ay" type="number" inputmode="numeric" min="0" max="20" value="1"></div><div class="f"><label for="b-am">شهور</label><input id="b-am" type="number" inputmode="numeric" min="0" max="11" value="0"></div></div>
     <p class="err" id="b-err"></p>
@@ -1244,7 +1268,7 @@ function animalFormHTML(a){
     <div class="f"><label for="a-name">اللقب أو الاسم</label><input id="a-name" type="text" maxlength="40" value="${e ? esc(a.name) : ''}" placeholder="اختياري"></div></div>
     <p class="err" id="a-no-err"></p>
     <div class="f"><span class="lb">الجنس</span><div class="seg">${radio('a-sex', 'u', 'غير محدد', !e || a.sex === 'u')}${radio('a-sex', 'f', 'أنثى', e && a.sex === 'f')}${radio('a-sex', 'm', 'ذكر', e && a.sex === 'm')}</div></div>
-    <div class="row2"><div class="f"><label for="a-breed">السلالة</label><select id="a-breed">${breedOptions(e ? a.breed : '')}</select></div>
+    <div class="row2"><div class="f"><label for="a-breed">السلالة</label><input id="a-breed" list="breedList" autocomplete="off" placeholder="اختر أو اكتب سلالة جديدة" value="${esc(e ? a.breed || '' : '')}">${breedDatalist()}</div>
     <div class="f"><label for="a-color">اللون</label><input id="a-color" type="text" maxlength="30" list="colors" value="${e ? esc(a.color) : ''}" placeholder="مثلاً: أبيض"></div></div>
     <datalist id="colors">${['أبيض', 'أسود', 'بني', 'أحمر', 'أبيض برأس بني', 'أسود برأس أبيض', 'أشقر', 'مبقّع'].map(c => `<option value="${c}"></option>`).join('')}</datalist>
     <div class="f"><span class="lb">تاريخ الميلاد</span><div class="seg">${radio('a-bm', 'k', 'معروف', bm === 'k')}${radio('a-bm', 'a', 'تقريبي', bm === 'a')}${radio('a-bm', 'u', 'غير معروف', bm === 'u')}</div></div>
@@ -1320,7 +1344,7 @@ function bulkEditHTML(){
     <p class="hint" style="margin:0 0 14px">حدد الأرقام، وغيّر اللي تبيه بس. اللي تخليه «بدون تغيير» ما ينمس.</p>
     ${pickBlock('be-pick', active().sort(cmpNo), null)}
     <div class="f" style="margin-top:14px"><span class="lb">الجنس</span><div class="seg">${radio('be-sex', 'keep', 'بدون تغيير', true)}${radio('be-sex', 'f', 'أنثى')}${radio('be-sex', 'm', 'ذكر')}${radio('be-sex', 'u', 'غير محدد')}</div></div>
-    <div class="f"><label for="be-breed">السلالة</label><select id="be-breed"><option value="__keep">بدون تغيير</option>${breedOptions('')}</select></div>
+    <div class="f"><label for="be-breed">السلالة</label><input id="be-breed" list="breedList" autocomplete="off" placeholder="بدون تغيير (أو اكتب سلالة جديدة)">${breedDatalist()}</div>
     <div class="f"><span class="lb">العمر</span><div class="seg">${radio('be-age', 'keep', 'بدون تغيير', true)}${radio('be-age', 'a', 'تقريبي')}${radio('be-age', 'u', 'غير معروف')}</div></div>
     <div class="row2" id="be-agebox" hidden><div class="f"><label for="be-ay">سنوات</label><input id="be-ay" type="number" inputmode="numeric" min="0" max="20" value="1"></div><div class="f"><label for="be-am">شهور</label><input id="be-am" type="number" inputmode="numeric" min="0" max="11" value="0"></div></div>
     <div class="f"><label for="be-color">اللون</label><input id="be-color" type="text" maxlength="30" list="colors-be" placeholder="خلّه فاضي إذا ما تبي تغيّره"></div>
@@ -1587,7 +1611,7 @@ async function submitBatch(){
     if (y < 0 || y > 20 || m < 0 || m > 11 || (y === 0 && m === 0)) { err.textContent = 'اكتب عمر تقريبي صحيح بالسنوات والشهور.'; return; }
     birth = addMonths(today(), -(y * 12 + m)); approx = true;
   }
-  const sex = ['f','m'].includes(val('b-sex')) ? val('b-sex') : 'u', breed = $('#b-breed').value, createdAt = nowISO();
+  const sex = ['f','m'].includes(val('b-sex')) ? val('b-sex') : 'u', breed = rememberBreed($('#b-breed').value), createdAt = nowISO();
   const btn = $('#b-go'); btn.disabled = true;
   const nums = Array.from({length:count}, (_, i) => start + i);
   let done = 0, failed = 0, lastErr = null;
@@ -1627,7 +1651,7 @@ async function submitAnimal(form, next){
     approx = true;
   }
   const f = {
-    no, name:$('#a-name').value.trim(), sex:['f','m'].includes(val('a-sex')) ? val('a-sex') : 'u', breed:$('#a-breed').value,
+    no, name:$('#a-name').value.trim(), sex:['f','m'].includes(val('a-sex')) ? val('a-sex') : 'u', breed:rememberBreed($('#a-breed').value),
     color:$('#a-color').value.trim(), birth, birthApprox:approx, mother:$('#a-mother').value, father:$('#a-father').value,
     official:digits($('#a-off').value.trim()), notes:$('#a-notes').value.trim(), updatedAt:nowISO()
   };
@@ -1681,7 +1705,7 @@ async function submitBulkEdit(){
   if (!ids.length) { err.textContent = 'حدد راس واحد على الأقل.'; return; }
   const f = {};
   const sx = val('be-sex'); if (sx === 'f' || sx === 'm' || sx === 'u') f.sex = sx;
-  const br = $('#be-breed').value; if (br !== '__keep') f.breed = br;
+  const br = rememberBreed($('#be-breed').value); if (br) f.breed = br;
   const ag = val('be-age');
   if (ag === 'u') { f.birth = null; f.birthApprox = false; }
   else if (ag === 'a') {
@@ -2468,7 +2492,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
