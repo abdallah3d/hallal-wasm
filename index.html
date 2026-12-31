@@ -717,6 +717,20 @@ function addEvent(id, ev){
 function savePrefs(p){ return serial('meta/prefs', () => write(() => S.db.doc('meta/prefs').set(p))); }
 
 /* ---------- top, banners, tabs ---------- */
+async function loadWhatsNew(){
+  const box = document.getElementById('whatsNew');
+  if (!box) return;
+  const list = await LocalDB.releases().catch(() => null);
+  if (!document.getElementById('whatsNew')) return;
+  const head = '<b style="font-size:15px">ما الجديد</b>';
+  if (!list) { box.innerHTML = head + '<p class="hint">ما قدرنا نحمّل السجل الحين. تأكد من النت.</p>'; return; }
+  if (!list.length) { box.innerHTML = head + '<p class="hint">ما فيه تحديثات مسجلة بعد.</p>'; return; }
+  box.innerHTML = head + list.map(r => `<div style="display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:var(--gold)">الإصدار ${esc(r.version)}</b><span class="hint">${esc(r.released_on)}</span></div>
+    <div style="font-weight:600">${esc(r.title)}</div>
+    ${(r.notes || []).length ? '<ul style="margin:4px 0 0;padding-right:18px;color:var(--ink-2);font-size:14px;line-height:1.7">' + r.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : ''}
+  </div>`).join('');
+}
 function renderTop(){
   $('#herdName').textContent = S.prefs.herdName || 'سجل الحلال';
   const el = $('#sync');
@@ -1396,6 +1410,10 @@ function prefsHTML(){
     <p class="hint">مسجل باسم: ${esc(LocalDB.account())}</p>
     <button class="btn btn-block" type="button" data-act="setpw">تعيين أو تغيير كلمة المرور</button>
   </div>` : ''}
+  <div id="whatsNew" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:10px">
+    <b style="font-size:15px">ما الجديد</b>
+    <p class="hint">جاري التحميل…</p>
+  </div>
   <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px">
     <b style="font-size:15px">منطقة الخطر</b>
     <p class="hint">يمسح كل الحلال من هذا الجهاز. إذا كنت مسجل دخول، بياناتك تبقى في السحابة وترجع لما تدخل.</p>
@@ -2046,7 +2064,7 @@ document.addEventListener('click', e => {
     case 'do-import': doImport(); break;
     case 'camps': openCamps(); break;
     case 'delcamp': delCampFlow(ds.id); break;
-    case 'prefs': openSheet('الإعدادات', prefsHTML()); break;
+    case 'prefs': openSheet('الإعدادات', prefsHTML()); loadWhatsNew(); break;
     case 'setpw': openSheet('كلمة المرور', `<div style="display:grid;gap:10px">
       <p class="hint">بعد ما تعيّنها تقدر تدخل بالإيميل وكلمة المرور بدون ما تنتظر الرابط.</p>
       <input id="pw-new" type="password" autocomplete="new-password" placeholder="كلمة المرور (6 أحرف أو أكثر)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:inherit">
@@ -2284,6 +2302,13 @@ const LocalDB = (() => {
     if (error) throw error;
   }
   // مسح بيانات الجهاز المحلية (البيانات تبقى في السحابة)
+  // سجل التحديثات (جدول عام للقراءة فقط)
+  async function releases(){
+    if (!sb) return null;
+    const { data, error } = await sb.from('hallal_releases').select('version,released_on,title,notes').order('released_on', { ascending: false }).limit(30);
+    if (error) return null;
+    return data || [];
+  }
   async function clearLocal(){
     mem.clear();
     if (idb) await new Promise((res, rej) => { const tx = idb.transaction(STORE, 'readwrite'); tx.objectStore(STORE).clear(); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
@@ -2366,7 +2391,7 @@ const LocalDB = (() => {
     };
   }
   const db = { collection: colRef, doc: docRef };
-  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInPassword, signUpPassword, resetPassword, setPassword, signOut, clearLocal, wipeCloud, account, pending };
+  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInPassword, releases, signUpPassword, resetPassword, setPassword, signOut, clearLocal, wipeCloud, account, pending };
 })();
 function authBar(){
   if (window.claude) return;
@@ -2399,7 +2424,7 @@ function hideWelcome(){
   if (!bar) document.body.style.paddingTop = '';
 }
 // رقم النسخة: غيّره مع كل تحديث للموقع (MAJOR.MINOR.PATCH)
-const APP_VERSION = '2.2.1';
+const APP_VERSION = '2.3.0';
 let wMode = 'in';
 function showWelcome(){
   const old = document.getElementById('authBar');
