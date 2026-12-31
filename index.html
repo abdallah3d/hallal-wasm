@@ -1245,17 +1245,19 @@ function prefsHTML(){
     <button class="btn btn-danger btn-block" type="button" data-act="wipe-1">مسح كل البيانات من هذا الجهاز</button>
   </div>`;
 }
+let wipeCloudFlag = false;
 function wipeStep1(){
   openSheet('مسح كل البيانات (1 من 2)', `<div style="display:grid;gap:10px">
     <p class="hint">قبل ما تكمل، تبي تحمّل نسخة احتياطية؟ ينفعك لو احتجت ترجع البيانات.</p>
     <button class="btn btn-gold" type="button" data-act="wipe-backup">حمّل نسخة احتياطية وكمّل</button>
     <button class="btn" type="button" data-act="wipe-skip">كمّل بدون نسخة</button>
+    <button class="btn btn-danger" type="button" data-act="wipe-cloud">مسح الحساب نهائياً من السحابة أيضاً</button>
     <button class="btn" type="button" data-act="close">إلغاء</button>
   </div>`);
 }
 function wipeStep2(){
   openSheet('تأكيد أخير (2 من 2)', `<div style="display:grid;gap:10px">
-    <p class="hint">هذي الخطوة ما ترجع. اكتب <b>امسح</b> في المربع تحت عشان تكمل.</p>
+    <p class="hint">${wipeCloudFlag ? 'راح تنمسح كل بيانات الحساب من السحابة، وما ترجع. اكتب <b>امسح</b> عشان تكمل.' : 'هذي الخطوة ما ترجع. اكتب <b>امسح</b> في المربع تحت عشان تكمل.'}</p>
     <input id="wipe-word" type="text" autocomplete="off" placeholder="امسح" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:inherit">
     <p class="err" id="wipe-err"></p>
     <button class="btn btn-danger btn-block" type="button" data-act="wipe-go">امسح الكل نهائياً من هذا الجهاز</button>
@@ -1267,15 +1269,18 @@ async function wipeGo(){
   const err = $('#wipe-err');
   if (word !== 'امسح') { if (err) err.textContent = 'اكتب كلمة «امسح» بالضبط عشان تكمل.'; return; }
   try {
+    if (wipeCloudFlag) await LocalDB.wipeCloud();
     if (LocalDB.account()) {
       const done = await LocalDB.signOut();
       if (!done) { if (err) err.textContent = 'فيه ' + LocalDB.pending() + ' تغيير ما انرفع بعد. تأكد من النت وحاول مرة ثانية.'; return; }
     } else {
       await LocalDB.clearLocal();
     }
-    closeSheet(); toast('انمسحت البيانات من هذا الجهاز');
+    const fromCloud = wipeCloudFlag;
+    wipeCloudFlag = false;
+    closeSheet(); toast(fromCloud ? 'انمسحت البيانات من السحابة ومن الجهاز' : 'انمسحت البيانات من هذا الجهاز');
     setTimeout(() => location.reload(), 800);
-  } catch (e) { toast(errMsg(e), true); }
+  } catch (e) { if (err) err.textContent = errMsg(e); }
 }
 function backupHTML(){
   return `<div style="display:grid;gap:10px">
@@ -1899,6 +1904,11 @@ document.addEventListener('click', e => {
     case 'wipe-1': wipeStep1(); break;
     case 'wipe-backup': exportJSON(); wipeStep2(); break;
     case 'wipe-skip': wipeStep2(); break;
+    case 'wipe-cloud': {
+      if (!LocalDB.account()) { toast('لازم تسجل دخول عشان تمسح من السحابة', true); break; }
+      confirmSheet('مسح الحساب نهائياً', 'بيتمسح كل الحلال من السحابة. ما يرجع أبداً، وكل جهاز مسجل بهالحساب بيفقد بياناته. هل أنت متأكد؟', 'متأكد، امسح من السحابة').then(ok => { wipeCloudFlag = !!ok; if (ok) wipeStep2(); });
+      break;
+    }
     case 'wipe-go': wipeGo(); break;
     case 'vax': if (a) openSheet('تطعيم الراس ' + pad(a.no), vaxFormHTML({mode:'one', aid:a.id})); break;
     case 'treat': if (a) openSheet('علاج الراس ' + pad(a.no), evFormHTML('treat')); break;
@@ -2138,6 +2148,14 @@ const LocalDB = (() => {
     return true;
   }
   const pending = () => outbox.length;
+  // يمسح كل صفوف الحساب من السحابة (RLS يسمح للمستخدم بحذف صفوفه فقط)
+  async function wipeCloud(){
+    if (!sb || !sbUser) throw new Error('لازم تكون مسجل دخول عشان تمسح من السحابة.');
+    await flush();
+    if (outbox.length) throw new Error('فيه تغييرات ما انرفعت. تأكد من النت وحاول مرة ثانية.');
+    const { error } = await sb.from('hallal_docs').delete().gte('updated_at', '1970-01-01');
+    if (error) throw error;
+  }
   // مالك البيانات المحلية: إذا دخل حساب غير المالك (أو ما له مالك مسجّل)، يُمسح الكاش قبل سحب بيانات الحساب الجديد
   const OWNER_KEY = 'hallal-owner';
   async function ensureOwner(uid){
@@ -2195,7 +2213,7 @@ const LocalDB = (() => {
     };
   }
   const db = { collection: colRef, doc: docRef };
-  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInGoogle, signInPassword, signUpPassword, resetPassword, setPassword, signOut, clearLocal, account, pending };
+  return { use: async n => { await ready; return n === 'db' ? db : null; }, storage: () => idb ? 'indexeddb' : 'localstorage', connect, signIn, signInGoogle, signInPassword, signUpPassword, resetPassword, setPassword, signOut, clearLocal, wipeCloud, account, pending };
 })();
 function authBar(){
   if (window.claude) return;
